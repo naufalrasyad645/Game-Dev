@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cciiw5icl6gcd"
+path="res://.godot/imported/defaultfont.fnt-3fe029906364bb0f9d6bc7193060177a.fontdata"
+
+[deps]
+
+source_file="res://assets/mirage/ui/defaultfont.fnt"
+dest_files=["res://.godot/imported/defaultfont.fnt-3fe029906364bb0f9d6bc7193060177a.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

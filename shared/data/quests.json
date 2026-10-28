@@ -1,0 +1,57 @@
+{
+	"_source": "Our quests (the Mirage Realms wiki lists none), built on wiki monsters, items and places: one chain of three per region, covering kill, collect, deliver and visit (design spec §11).",
+	"town_1": {
+		"name": "Into Carlislian Fields", "chain": "emberton", "order": 1, "level": 1, "type": "visit", "map": "carlislian_fields",
+		"giver": "elder", "turn_in": "elder",
+		"text": "Take the south road out of Emberton and set foot in Carlislian Fields.",
+		"rewards": {"money": 50, "item": "health_vial"}
+	},
+	"town_2": {
+		"name": "A Letter for the Captain", "chain": "emberton", "order": 2, "level": 1, "type": "deliver", "item": "sealed_letter",
+		"prereq": "town_1", "giver": "elder", "turn_in": "ranger_captain",
+		"text": "Carry Elder Maren's sealed letter to Captain Rhea at the Carlislian Fields gate.",
+		"rewards": {"money": 100}
+	},
+	"town_3": {
+		"name": "Troll Pelts", "chain": "emberton", "order": 3, "level": 2, "type": "collect", "item": "troll_fur", "count": 5,
+		"consume": true, "prereq": "town_2", "giver": "elder", "turn_in": "elder",
+		"text": "Bring Elder Maren 5 Troll Fur from the trolls of Carlislian Fields.",
+		"rewards": {"money": 200, "item": "mana_vial"}
+	},
+	"field_1": {
+		"name": "Troll Trouble", "chain": "carlislian", "order": 1, "level": 2, "type": "kill", "mob": "troll", "count": 6,
+		"prereq": "town_2", "giver": "ranger_captain", "turn_in": "ranger_captain",
+		"text": "Trolls roam the fields. Defeat 6 of them.",
+		"rewards": {"money": 150, "item": "health_vial"}
+	},
+	"field_2": {
+		"name": "Rats Below", "chain": "carlislian", "order": 2, "level": 3, "type": "kill", "mob": "rat", "count": 8,
+		"prereq": "field_1", "giver": "ranger_captain", "turn_in": "ranger_captain",
+		"text": "Drop through one of the holes in Carlislian Fields into the tunnel below (B1) and clear out 8 rats.",
+		"rewards": {"money": 200, "item": "cheese"}
+	},
+	"field_3": {
+		"name": "The One-Eyed Giant", "chain": "carlislian", "order": 3, "level": 8, "type": "kill", "mob": "cyclops", "count": 1,
+		"prereq": "field_2", "giver": "ranger_captain", "turn_in": "ranger_captain",
+		"text": "Cyclopes roam Carlislian Fields and the Cyclopian Lands to the south-west. Bring one down.",
+		"rewards": {"money": 500, "item": "plain_ring"}
+	},
+	"castle_1": {
+		"name": "Steel and Bone", "chain": "wolverton", "order": 1, "level": 10, "type": "kill", "mob": "troll_knight", "count": 3,
+		"prereq": "field_3", "giver": "castle_knight", "turn_in": "castle_knight",
+		"text": "Break the Troll Knights guarding the courtyard: defeat 3.",
+		"rewards": {"money": 600, "item": "health_flask"}
+	},
+	"castle_2": {
+		"name": "Hedge Wizards", "chain": "wolverton", "order": 2, "level": 12, "type": "kill", "mob": "troll_mage", "count": 3,
+		"prereq": "castle_1", "giver": "castle_knight", "turn_in": "castle_knight",
+		"text": "Troll Mages chant among the ruins of Castle Wolverton. Silence 3 of them.",
+		"rewards": {"money": 800, "item": "mana_flask"}
+	},
+	"castle_3": {
+		"name": "The Warlord's Fall", "chain": "wolverton", "order": 3, "level": 15, "type": "kill", "mob": "troll_warlord", "count": 1,
+		"prereq": "castle_2", "giver": "castle_knight", "turn_in": "castle_knight",
+		"text": "The Troll Warlord rules the underground castle beneath Castle Wolverton (B2). End him and the castle is free.",
+		"rewards": {"money": 2000, "item": "tarnished_necklace"}
+	}
+}

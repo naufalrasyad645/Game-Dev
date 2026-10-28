@@ -1,0 +1,1917 @@
+{
+	"_source": "Shopkeepers, ferrymen, stores, stock, prices and locations from the Mirage Realms wiki (Category:Shopkeepers, Category:Ferrys; cells read from each NPC's wiki world-map screenshot). Sprites matched pixel-for-pixel to each NPC's wiki portrait. Quest givers, the banker, the temple healer, the crier and the piglet are ours (the wiki lists no quests or banks).",
+	"char": {
+		"name": "Char",
+		"type": "shop",
+		"store": "Health & Magic Supplies",
+		"sprite": "res://assets/mirage/sprites/sprite-69.png",
+		"cell": [
+			480,
+			281
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"health_vial",
+					50
+				],
+				[
+					"health_flask",
+					30
+				],
+				[
+					"health_bottle",
+					20
+				],
+				[
+					"health_flagon",
+					10
+				],
+				[
+					"health_ewer",
+					6
+				],
+				[
+					"health_amphora",
+					3
+				],
+				[
+					"mana_vial",
+					50
+				],
+				[
+					"mana_flask",
+					30
+				],
+				[
+					"mana_bottle",
+					20
+				],
+				[
+					"mana_flagon",
+					10
+				],
+				[
+					"mana_ewer",
+					6
+				],
+				[
+					"mana_amphora",
+					3
+				],
+				[
+					"soul_vial",
+					20
+				],
+				[
+					"soul_flask",
+					10
+				],
+				[
+					"soul_bottle",
+					6
+				],
+				[
+					"soul_flagon",
+					4
+				],
+				[
+					"soul_ewer",
+					2
+				],
+				[
+					"soul_amphora",
+					1
+				],
+				[
+					"blank_rune",
+					50
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Health, mana and soul potions, and blank runes for your conjuring."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"fitch": {
+		"name": "Fitch",
+		"type": "shop",
+		"store": "Weapons",
+		"sprite": "res://assets/mirage/sprites/sprite-71.png",
+		"cell": [
+			503,
+			280
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 300,
+			"repair": true,
+			"stock": [
+				[
+					"primitive_sword",
+					2
+				],
+				[
+					"spiked_club",
+					5
+				],
+				[
+					"training_club",
+					5
+				],
+				[
+					"wooden_shield",
+					5
+				],
+				[
+					"training_bow",
+					5
+				],
+				[
+					"wooden_bow",
+					5
+				],
+				[
+					"primitive_bow",
+					2
+				],
+				[
+					"warped_staff",
+					5
+				],
+				[
+					"training_staff",
+					5
+				],
+				[
+					"amber_staff",
+					2
+				],
+				[
+					"cracked_rod",
+					5
+				],
+				[
+					"nature_rod",
+					2
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Blades, clubs, bows and staves. Bring them back worn and I'll mend them."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Repair everything",
+						"do": "repair"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"sam": {
+		"name": "Sam",
+		"type": "shop",
+		"store": "Armour",
+		"sprite": "res://assets/mirage/sprites/sprite-15.png",
+		"cell": [
+			504,
+			279
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 300,
+			"stock": [
+				[
+					"bandana",
+					5
+				],
+				[
+					"belted_armour",
+					3
+				],
+				[
+					"leather_vest",
+					3
+				],
+				[
+					"ragged_cloak",
+					3
+				],
+				[
+					"cloth_shirt",
+					5
+				],
+				[
+					"sandals",
+					5
+				],
+				[
+					"old_gloves",
+					5
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Armour for every walk of life: cloaks for casters, leather for archers, belts and plate for knights."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"marc": {
+		"name": "Marc",
+		"type": "shop",
+		"store": "Archery Supplies",
+		"sprite": "res://assets/mirage/sprites/sprite-72.png",
+		"cell": [
+			497,
+			298
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"wooden_arrow",
+					20
+				],
+				[
+					"stone_arrow",
+					10
+				],
+				[
+					"flint_arrow",
+					10
+				],
+				[
+					"tin_arrow",
+					5
+				],
+				[
+					"iron_arrow",
+					5
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Arrows by the hundred. A bow is only as good as what you nock on it."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"cyntia": {
+		"name": "Cyntia",
+		"type": "shop",
+		"store": "Food",
+		"sprite": "res://assets/mirage/sprites/sprite-15.png",
+		"cell": [
+			455,
+			296
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"apple",
+					20
+				],
+				[
+					"tomato",
+					20
+				],
+				[
+					"cherries",
+					20
+				],
+				[
+					"mushroom",
+					20
+				],
+				[
+					"carrot",
+					20
+				],
+				[
+					"grapes",
+					20
+				],
+				[
+					"egg",
+					20
+				],
+				[
+					"banana",
+					20
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Hungry travellers don't heal. Six for twenty-five copper."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"hudson": {
+		"name": "Hudson",
+		"type": "shop",
+		"store": "The Sleeping Orc",
+		"sprite": "res://assets/mirage/sprites/sprite-18.png",
+		"cell": [
+			483,
+			299
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"mead",
+					20
+				],
+				[
+					"wine",
+					20
+				],
+				[
+					"water",
+					40
+				],
+				[
+					"ale",
+					20
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Welcome to the Sleeping Orc. Pull up a stool."
+				],
+				"choices": [
+					{
+						"text": "Order a drink",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"arik": {
+		"name": "Arik",
+		"type": "shop",
+		"store": "Charms",
+		"sprite": "res://assets/mirage/sprites/sprite-51.png",
+		"cell": [
+			481,
+			252
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 600,
+			"stock": [
+				[
+					"charm_of_fate",
+					3
+				],
+				[
+					"charm_of_loss",
+					2
+				],
+				[
+					"charm_of_war",
+					1
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"A charm takes the sting out of death... once. It crumbles to dust when it does its work."
+				],
+				"choices": [
+					{
+						"text": "Browse charms",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"temple": {
+		"name": "Temple Keeper",
+		"type": "healer",
+		"sprite": "res://assets/mirage/sprites/sprite-76.png",
+		"cell": [
+			481,
+			318
+		],
+		"facing": [
+			0,
+			1
+		],
+		"dialogue": [
+			{
+				"pages": [
+					"Welcome to the temple. Would you like to make it your home? You will wake here whenever you fall.",
+					"The temple also restores the weary. It is free while you are still learning the realm."
+				],
+				"choices": [
+					{
+						"text": "Yes Please",
+						"do": "bind"
+					},
+					{
+						"text": "Heal me",
+						"do": "heal"
+					},
+					{
+						"text": "No Thanks"
+					}
+				]
+			}
+		]
+	},
+	"banker": {
+		"name": "Banker Osric",
+		"type": "banker",
+		"sprite": "res://assets/mirage/sprites/sprite-70.png",
+		"cell": [
+			467,
+			264
+		],
+		"facing": [
+			0,
+			1
+		],
+		"dialogue": [
+			{
+				"pages": [
+					"Your vault is safe with the Bank of Emberton."
+				],
+				"choices": [
+					{
+						"text": "Open my vault",
+						"do": "bank"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"elder": {
+		"name": "Elder Maren",
+		"type": "quest",
+		"sprite": "res://assets/mirage/sprites/sprite-113.png",
+		"cell": [
+			486,
+			290
+		],
+		"facing": [
+			0,
+			1
+		],
+		"dialogue": [
+			{
+				"if": {
+					"level_min": 10
+				},
+				"pages": [
+					"Ten summers on the road already? Castle Wolverton waits for heroes like you."
+				]
+			},
+			{
+				"if": {
+					"item": "giant_toe"
+				},
+				"pages": [
+					"A cyclops toe! They say a blind ferryman takes those as fare to Braconis."
+				]
+			},
+			{
+				"pages": [
+					"Welcome to Emberton, the first town of the realm. Carlislian Fields lies to the south.",
+					"Char sells potions, Fitch weapons, Sam armour, Marc arrows and Cyntia food. Eat well: the hungry do not heal."
+				]
+			}
+		]
+	},
+	"ranger_captain": {
+		"name": "Captain Rhea",
+		"type": "quest",
+		"sprite": "res://assets/mirage/sprites/sprite-74.png",
+		"cell": [
+			496,
+			350
+		],
+		"facing": [
+			0,
+			1
+		],
+		"dialogue": [
+			{
+				"pages": [
+					"Trolls in the grass, rats in the tunnel under the hole, and a cyclops or two. Mind your step in Carlislian Fields."
+				]
+			}
+		]
+	},
+	"castle_knight": {
+		"name": "Sir Aldric",
+		"type": "quest",
+		"sprite": "res://assets/mirage/sprites/sprite-73.png",
+		"cell": [
+			572,
+			441
+		],
+		"facing": [
+			1,
+			0
+		],
+		"dialogue": [
+			{
+				"pages": [
+					"Castle Wolverton fell to the trolls. Their Warlord rules the underground castle, two floors down."
+				]
+			}
+		]
+	},
+	"crier": {
+		"name": "Town Crier",
+		"type": "signpost",
+		"sprite": "res://assets/mirage/sprites/sprite-78.png",
+		"cell": [
+			415,
+			309
+		],
+		"facing": [
+			0,
+			1
+		],
+		"dialogue": [
+			{
+				"pages": [
+					"Hear ye! Welcome to Journey's Dawn, where every adventurer wakes. The team that built this realm waits beside you.",
+					"The only way out is the hole to the south-west: it drops into Emberton Sewers, and the ladders lead up into Emberton.",
+					"Walk up to a teammate to read their card. Press G beside them to pin it.",
+					"Carlislian Fields lies south of Emberton. Kel sails to Gilead from the dock house on Emberton's south-east shore. Space attacks your target, Tab or a click picks one, 1-8 use items and Q, E, R, F cast spells.",
+					"Or speak a spell's words in chat. I: inventory. C: equipment. Z: stats. K: spellbook. J: quests."
+				]
+			}
+		]
+	},
+	"piglet": {
+		"name": "Piglet",
+		"type": "decorative",
+		"sprite": "res://assets/mirage/sprites/sprite-75.png",
+		"cell": [
+			470,
+			300
+		],
+		"facing": [
+			0,
+			1
+		],
+		"wander": true
+	},
+	"greg": {
+		"name": "Greg",
+		"type": "shop",
+		"store": "Weapons and Armour",
+		"sprite": "res://assets/mirage/sprites/sprite-71.png",
+		"cell": [
+			553,
+			710
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 300,
+			"repair": true,
+			"stock": [
+				[
+					"primitive_sword",
+					2
+				],
+				[
+					"spiked_club",
+					5
+				],
+				[
+					"training_club",
+					5
+				],
+				[
+					"wooden_shield",
+					5
+				],
+				[
+					"training_bow",
+					5
+				],
+				[
+					"wooden_bow",
+					5
+				],
+				[
+					"primitive_bow",
+					2
+				],
+				[
+					"warped_staff",
+					5
+				],
+				[
+					"training_staff",
+					5
+				],
+				[
+					"amber_staff",
+					2
+				],
+				[
+					"cracked_rod",
+					5
+				],
+				[
+					"nature_rod",
+					2
+				],
+				[
+					"bandana",
+					5
+				],
+				[
+					"belted_armour",
+					3
+				],
+				[
+					"leather_vest",
+					3
+				],
+				[
+					"ragged_cloak",
+					3
+				],
+				[
+					"cloth_shirt",
+					5
+				],
+				[
+					"sandals",
+					5
+				],
+				[
+					"old_gloves",
+					5
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Weapons and armour, all in one shop. Gilead is far from the forges of Emberton."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Repair my gear",
+						"do": "repair"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"greenland": {
+		"name": "Greenland",
+		"type": "shop",
+		"store": "Food",
+		"sprite": "res://assets/mirage/sprites/sprite-27.png",
+		"cell": [
+			552,
+			696
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"apple",
+					20
+				],
+				[
+					"tomato",
+					20
+				],
+				[
+					"cherries",
+					20
+				],
+				[
+					"mushroom",
+					20
+				],
+				[
+					"carrot",
+					20
+				],
+				[
+					"grapes",
+					20
+				],
+				[
+					"egg",
+					20
+				],
+				[
+					"banana",
+					20
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Fresh from the wilds. Six for twenty-five copper."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"jeff": {
+		"name": "Jeff",
+		"type": "shop",
+		"store": "The Soggy Hedgehog",
+		"sprite": "res://assets/mirage/sprites/sprite-18.png",
+		"cell": [
+			565,
+			722
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"mead",
+					20
+				],
+				[
+					"wine",
+					20
+				],
+				[
+					"water",
+					40
+				],
+				[
+					"ale",
+					20
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Welcome to the Soggy Hedgehog. Mind the puddles."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"mieke": {
+		"name": "Mieke",
+		"type": "shop",
+		"store": "Health & Magic Supplies",
+		"sprite": "res://assets/mirage/sprites/sprite-54.png",
+		"cell": [
+			537,
+			706
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"health_vial",
+					50
+				],
+				[
+					"health_flask",
+					30
+				],
+				[
+					"health_bottle",
+					20
+				],
+				[
+					"health_flagon",
+					10
+				],
+				[
+					"health_ewer",
+					6
+				],
+				[
+					"health_amphora",
+					3
+				],
+				[
+					"mana_vial",
+					50
+				],
+				[
+					"mana_flask",
+					30
+				],
+				[
+					"mana_bottle",
+					20
+				],
+				[
+					"mana_flagon",
+					10
+				],
+				[
+					"mana_ewer",
+					6
+				],
+				[
+					"mana_amphora",
+					3
+				],
+				[
+					"soul_vial",
+					20
+				],
+				[
+					"soul_flask",
+					10
+				],
+				[
+					"soul_bottle",
+					6
+				],
+				[
+					"soul_flagon",
+					4
+				],
+				[
+					"soul_ewer",
+					2
+				],
+				[
+					"soul_amphora",
+					1
+				],
+				[
+					"blank_rune",
+					50
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Potions and blank runes. Squeak if you need help."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"trevor": {
+		"name": "Trevor",
+		"type": "shop",
+		"store": "Archery Supplies",
+		"sprite": "res://assets/mirage/sprites/sprite-72.png",
+		"cell": [
+			577,
+			695
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"wooden_arrow",
+					20
+				],
+				[
+					"stone_arrow",
+					10
+				],
+				[
+					"flint_arrow",
+					10
+				],
+				[
+					"tin_arrow",
+					5
+				],
+				[
+					"iron_arrow",
+					5
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Arrows by the hundred, same as Marc sells up north."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"kel": {
+		"name": "Kel",
+		"type": "ferry",
+		"sprite": "res://assets/mirage/sprites/sprite-15.png",
+		"cell": [
+			516,
+			319
+		],
+		"facing": [
+			0,
+			1
+		],
+		"ferry": {
+			"gilead": {
+				"cost": 500,
+				"cell": [
+					559,
+					742
+				],
+				"level": 10
+			},
+			"jericho": {
+				"cost": 1500,
+				"cell": [
+					569,
+					335
+				],
+				"level": 85
+			}
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Where to? The fare is paid up front.",
+					"The routes to Farthing Wood and Isle of Conquest are closed for now."
+				],
+				"choices": [
+					{
+						"text": "Gilead (5 silver)",
+						"do": "ferry:gilead"
+					},
+					{
+						"text": "Jericho (15 silver)",
+						"do": "ferry:jericho"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"lisa": {
+		"name": "Lisa",
+		"type": "ferry",
+		"sprite": "res://assets/mirage/sprites/sprite-15.png",
+		"cell": [
+			559,
+			743
+		],
+		"facing": [
+			0,
+			1
+		],
+		"ferry": {
+			"emberton": {
+				"cost": 500,
+				"cell": [
+					516,
+					320
+				],
+				"level": 10
+			}
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Where to? The fare is paid up front.",
+					"The routes to Lorule Fortress and King's End and Isle of Conquest are closed for now."
+				],
+				"choices": [
+					{
+						"text": "Emberton (5 silver)",
+						"do": "ferry:emberton"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"captain_owo": {
+		"name": "Captain Owo",
+		"type": "ferry",
+		"sprite": "res://assets/mirage/sprites/sprite-72.png",
+		"cell": [
+			569,
+			334
+		],
+		"facing": [
+			0,
+			1
+		],
+		"ferry": {
+			"emberton": {
+				"cost": 500,
+				"cell": [
+					516,
+					320
+				],
+				"level": 10
+			}
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Where to? The fare is paid up front.",
+					"The routes to Farthing Wood are closed for now."
+				],
+				"choices": [
+					{
+						"text": "Emberton (5 silver)",
+						"do": "ferry:emberton"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"temple_jd": {
+		"name": "Temple Keeper",
+		"type": "healer",
+		"sprite": "res://assets/mirage/sprites/sprite-76.png",
+		"cell": [
+			411,
+			306
+		],
+		"facing": [
+			0,
+			1
+		],
+		"dialogue": [
+			{
+				"pages": [
+					"Welcome to the temple. Would you like to make it your home? You will wake here whenever you fall.",
+					"The temple also restores the weary. It is free while you are still learning the realm."
+				],
+				"choices": [
+					{
+						"text": "Yes Please",
+						"do": "bind"
+					},
+					{
+						"text": "Heal me",
+						"do": "heal"
+					},
+					{
+						"text": "No Thanks"
+					}
+				]
+			}
+		]
+	},
+	"temple_gilead": {
+		"name": "Temple Keeper",
+		"type": "healer",
+		"sprite": "res://assets/mirage/sprites/sprite-76.png",
+		"cell": [
+			563,
+			697
+		],
+		"facing": [
+			0,
+			1
+		],
+		"dialogue": [
+			{
+				"pages": [
+					"Welcome to the temple. Would you like to make it your home? You will wake here whenever you fall.",
+					"The temple also restores the weary. It is free while you are still learning the realm."
+				],
+				"choices": [
+					{
+						"text": "Yes Please",
+						"do": "bind"
+					},
+					{
+						"text": "Heal me",
+						"do": "heal"
+					},
+					{
+						"text": "No Thanks"
+					}
+				]
+			}
+		]
+	},
+	"hog": {
+		"name": "Hog",
+		"type": "enchanter",
+		"sprite": "res://assets/mirage/sprites/sprite-57.png",
+		"cell": [
+			386,
+			449
+		],
+		"facing": [
+			0,
+			1
+		],
+		"enchant": {
+			"element": "ice",
+			"min_level": 30,
+			"max_level": 100,
+			"materials": {
+				"main_hand": "ice_shard",
+				"head": "blue_ear",
+				"body": "broken_staff",
+				"feet": "razor_claws",
+				"hands": "minotaur_horn"
+			}
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Brrr. Ice is my trade. Bring me what the Cyclopes leave behind and I will freeze it into your gear."
+				],
+				"choices": [
+					{
+						"text": "Enchant",
+						"do": "enchant"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"karon": {
+		"name": "Karon",
+		"type": "ferry",
+		"sprite": "res://assets/mirage/sprites/sprite-67.png",
+		"cell": [
+			4495,
+			559
+		],
+		"facing": [
+			0,
+			1
+		],
+		"ferry": {
+			"realm_of_loss": {
+				"cost": 5,
+				"item": "chaos_fragments",
+				"cell": [
+					9434,
+					284
+				],
+				"level": 130
+			},
+			"realm_of_fury": {
+				"cost": 0,
+				"cell": [
+					9379,
+					531
+				],
+				"level": 110
+			},
+			"realm_of_wrath": {
+				"cost": 0,
+				"cell": [
+					9507,
+					418
+				],
+				"level": 120
+			}
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Where to? The fare is paid up front.",
+					"The Mirage is no place for the weak. Step into a realm's portal to come back to me."
+				],
+				"choices": [
+					{
+						"text": "Realm of Loss (5 Chaos Fragments)",
+						"do": "ferry:realm_of_loss"
+					},
+					{
+						"text": "Realm of Fury",
+						"do": "ferry:realm_of_fury"
+					},
+					{
+						"text": "Realm of Wrath",
+						"do": "ferry:realm_of_wrath"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"christo": {
+		"name": "Christo",
+		"type": "shop",
+		"store": "Weapons",
+		"sprite": "res://assets/mirage/sprites/sprite-62.png",
+		"cell": [
+			3436,
+			377
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"primitive_sword",
+					20
+				],
+				[
+					"spiked_club",
+					20
+				],
+				[
+					"training_club",
+					20
+				],
+				[
+					"wooden_shield",
+					20
+				],
+				[
+					"training_bow",
+					20
+				],
+				[
+					"wooden_bow",
+					20
+				],
+				[
+					"primitive_bow",
+					20
+				],
+				[
+					"warped_staff",
+					20
+				],
+				[
+					"training_staff",
+					20
+				],
+				[
+					"amber_staff",
+					20
+				],
+				[
+					"cracked_rod",
+					20
+				],
+				[
+					"nature_rod",
+					20
+				],
+				[
+					"bandana",
+					20
+				],
+				[
+					"belted_armour",
+					20
+				],
+				[
+					"leather_vest",
+					20
+				],
+				[
+					"ragged_cloak",
+					20
+				],
+				[
+					"cloth_shirt",
+					20
+				],
+				[
+					"sandals",
+					20
+				],
+				[
+					"old_gloves",
+					20
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Welcome to Weapons."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"phil": {
+		"name": "Phil",
+		"type": "shop",
+		"store": "Archery Supplies",
+		"sprite": "res://assets/mirage/sprites/sprite-21.png",
+		"cell": [
+			3437,
+			377
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"wooden_arrow",
+					20
+				],
+				[
+					"stone_arrow",
+					20
+				],
+				[
+					"flint_arrow",
+					20
+				],
+				[
+					"tin_arrow",
+					20
+				],
+				[
+					"iron_arrow",
+					20
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Welcome to Archery Supplies."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"kenji": {
+		"name": "Kenji",
+		"type": "shop",
+		"store": "Health & Magic Supplies",
+		"sprite": "res://assets/mirage/sprites/sprite-20.png",
+		"cell": [
+			3442,
+			363
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"blank_rune",
+					20
+				],
+				[
+					"health_vial",
+					20
+				],
+				[
+					"health_flask",
+					20
+				],
+				[
+					"health_bottle",
+					20
+				],
+				[
+					"health_flagon",
+					20
+				],
+				[
+					"health_ewer",
+					20
+				],
+				[
+					"health_amphora",
+					20
+				],
+				[
+					"mana_vial",
+					20
+				],
+				[
+					"mana_flask",
+					20
+				],
+				[
+					"mana_bottle",
+					20
+				],
+				[
+					"mana_flagon",
+					20
+				],
+				[
+					"mana_ewer",
+					20
+				],
+				[
+					"mana_amphora",
+					20
+				],
+				[
+					"soul_vial",
+					20
+				],
+				[
+					"soul_flask",
+					20
+				],
+				[
+					"soul_bottle",
+					20
+				],
+				[
+					"soul_flagon",
+					20
+				],
+				[
+					"soul_ewer",
+					20
+				],
+				[
+					"soul_amphora",
+					20
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Welcome to Health & Magic Supplies."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"shane": {
+		"name": "Shane",
+		"type": "shop",
+		"store": "Food",
+		"sprite": "res://assets/mirage/sprites/sprite-66.png",
+		"cell": [
+			3456,
+			385
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"apple",
+					20
+				],
+				[
+					"tomato",
+					20
+				],
+				[
+					"cherries",
+					20
+				],
+				[
+					"mushroom",
+					20
+				],
+				[
+					"carrot",
+					20
+				],
+				[
+					"grapes",
+					20
+				],
+				[
+					"egg",
+					20
+				],
+				[
+					"banana",
+					20
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Welcome to Food."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"thadeus": {
+		"name": "Thadeus",
+		"type": "shop",
+		"store": "The Limp Hobnob",
+		"sprite": "res://assets/mirage/sprites/sprite-32.png",
+		"cell": [
+			3465,
+			406
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"mead",
+					20
+				],
+				[
+					"wine",
+					20
+				],
+				[
+					"water",
+					20
+				],
+				[
+					"ale",
+					20
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Welcome to The Limp Hobnob."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"hector": {
+		"name": "Hector",
+		"type": "shop",
+		"store": "Cheese",
+		"sprite": "res://assets/mirage/sprites/sprite-54.png",
+		"cell": [
+			3772,
+			734
+		],
+		"facing": [
+			0,
+			1
+		],
+		"shop": {
+			"restock_sec": 120,
+			"stock": [
+				[
+					"cheese",
+					20
+				]
+			]
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Welcome to Cheese."
+				],
+				"choices": [
+					{
+						"text": "Browse wares",
+						"do": "shop"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"harvey": {
+		"name": "Harvey",
+		"type": "enchanter",
+		"sprite": "res://assets/mirage/sprites/sprite-19.png",
+		"cell": [
+			3349,
+			458
+		],
+		"facing": [
+			0,
+			1
+		],
+		"enchant": {
+			"element": "physical",
+			"min_level": 30,
+			"max_level": 100,
+			"materials": {
+				"head": "metal_plate",
+				"body": "giant_horn",
+				"feet": "blue_goo",
+				"hands": "giant_eye"
+			}
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Physical is my trade. Bring me the right materials and I will bind it into your gear."
+				],
+				"choices": [
+					{
+						"text": "Enchant",
+						"do": "enchant"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"squidge": {
+		"name": "Squidge",
+		"type": "enchanter",
+		"sprite": "res://assets/mirage/sprites/sprite-20.png",
+		"cell": [
+			3405,
+			549
+		],
+		"facing": [
+			0,
+			1
+		],
+		"enchant": {
+			"element": "mana",
+			"min_level": 30,
+			"max_level": 100,
+			"materials": {
+				"head": "bone",
+				"body": "hoof",
+				"feet": "green_leather",
+				"hands": "ponytail"
+			}
+		},
+		"dialogue": [
+			{
+				"pages": [
+					"Mana is my trade. Bring me the right materials and I will bind it into your gear."
+				],
+				"choices": [
+					{
+						"text": "Enchant",
+						"do": "enchant"
+					},
+					{
+						"text": "Goodbye"
+					}
+				]
+			}
+		]
+	},
+	"tartarus_temple": {
+		"name": "Temple Keeper",
+		"type": "healer",
+		"sprite": "res://assets/mirage/sprites/sprite-76.png",
+		"cell": [
+			3457,
+			349
+		],
+		"facing": [
+			0,
+			1
+		],
+		"dialogue": [
+			{
+				"pages": [
+					"Welcome to the temple. Would you like to make it your home? You will wake here whenever you fall.",
+					"The temple also restores the weary. It is free while you are still learning the realm."
+				],
+				"choices": [
+					{
+						"text": "Yes Please",
+						"do": "bind"
+					},
+					{
+						"text": "Heal me",
+						"do": "heal"
+					},
+					{
+						"text": "No Thanks"
+					}
+				]
+			}
+		]
+	}
+}

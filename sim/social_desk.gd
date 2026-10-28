@@ -1,0 +1,603 @@
+class_name SocialDesk
+extends RefCounted
+## Chat channels, parties, trades and guilds (design spec §12, §8 trade).
+## Chat: local (20 tiles, with a bubble), /g global, /p party, /w name whisper, /gc guild, system.
+## Party: max 6 (Mirage Realms), leader invites, XP shared within 20 tiles weighted by level, loot round-robin.
+## Trade: two-party window, both confirm, atomic swap, cancelled after 10 s without a change.
+## Guild: name, 4-character tag, ranks member / officer / leader, guild chat; saved by the server.
+
+const GUILD_PATH := "user://guilds.json"
+const INVITE_S := 30.0
+const RANKS: Array[String] = ["member", "officer", "leader"]
+const MEMBER := 0
+const OFFICER := 1
+const LEADER := 2
+const GUILD_NAME_LEN := Vector2i(3, 16)
+
+var _sim
+## party id -> {leader, members: Array[int]}
+var _parties: Dictionary[int, Dictionary] = {}
+var _next_party := 1
+## invitee player id -> {kind: party | guild | trade, from, until}
+var _invites: Dictionary[int, Dictionary] = {}
+## trade id -> {a, b, offers: {id: {items: {index: count}, money}}, ok: {id: bool}, touched}
+var _trades: Dictionary[int, Dictionary] = {}
+var _trade_of: Dictionary[int, int] = {}
+var _next_trade := 1
+## guild name -> {tag, members: {member_id: rank}}
+var _guilds: Dictionary = {}
+
+
+func _init(sim: Node) -> void:
+	_sim = sim
+	if FileAccess.file_exists(GUILD_PATH):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(GUILD_PATH))
+		if parsed is Dictionary:
+			_guilds = parsed
+
+
+func update() -> void:
+	for invitee: int in _invites.keys():
+		if _sim.tick >= int(_invites[invitee].until):
+			_invites.erase(invitee)
+	for trade_id: int in _trades.keys():
+		var t: Dictionary = _trades[trade_id]
+		var a: SimEntity = _sim.entities.get(t.a)
+		var b: SimEntity = _sim.entities.get(t.b)
+		if a == null or b == null or not _in_trade_range(a, b):
+			_close_trade(trade_id, "Trade cancelled: too far apart.")
+		elif _sim.tick - int(t.touched) > Constants.ticks(Constants.TRADE_TIMEOUT_S):
+			_close_trade(trade_id, "Trade timed out.")
+
+
+func on_join(e: SimEntity) -> void:
+	for guild_name: String in _guilds:
+		if (_guilds[guild_name].members as Dictionary).has(e.member_id):
+			e.guild = guild_name
+	send_guild(e)
+
+
+func on_leave(e: SimEntity) -> void:
+	_invites.erase(e.id)
+	if _trade_of.has(e.id):
+		_close_trade(_trade_of[e.id], "Trade cancelled: %s left." % e.display_name)
+	if e.party != 0:
+		leave_party(e)
+
+
+func is_party_leader(e: SimEntity) -> bool:
+	return e.party != 0 and _parties.has(e.party) and int(_parties[e.party].leader) == e.id
+
+
+func tag_of(e: SimEntity) -> String:
+	return str(_guilds.get(e.guild, {}).get("tag", ""))
+
+
+# --- chat ---
+
+func chat(e: SimEntity, text: String) -> void:
+	var clean := text.strip_edges().left(Constants.CHAT_MAX_CHARS)
+	if clean.is_empty():
+		return
+	if not clean.begins_with("/"):
+		_send_chat(e, "local", clean, _sim.players_near(e.cell, Constants.LOCAL_CHAT_TILES))
+		return
+	var parts := clean.split(" ", false, 1)
+	var command := parts[0].to_lower()
+	var rest := parts[1].strip_edges() if parts.size() > 1 else ""
+	match command:
+		"/g":
+			if not rest.is_empty():
+				_send_chat(e, "global", rest, _sim.players_on_map(""))
+		"/p":
+			if e.party == 0:
+				_sim.system(e.id, "You are not in a party.")
+			elif not rest.is_empty():
+				_send_chat(e, "party", rest, _parties[e.party].members.duplicate())
+		"/gc":
+			if e.guild.is_empty():
+				_sim.system(e.id, "You are not in a guild.")
+			elif not rest.is_empty():
+				_send_chat(e, "guild", rest, _online_guild_ids(e.guild))
+		"/w":
+			_whisper(e, rest)
+		"/invite":
+			_with_player(e, rest, invite_party)
+		"/kick":
+			_with_player(e, rest, kick)
+		"/leave":
+			leave_party(e)
+		"/trade":
+			_with_player(e, rest, request_trade)
+		"/accept":
+			accept(e)
+		"/decline":
+			if _invites.erase(e.id):
+				_sim.system(e.id, "Invitation declined.")
+		"/guild":
+			_guild_command(e, rest)
+		"/who":
+			var names: Array = []
+			for other: SimEntity in _sim.entities.values():
+				if other.is_player():
+					names.append("%s (Lv %d)" % [other.display_name, other.level])
+			_sim.system(e.id, "Online: %s" % ", ".join(names))
+		"/help":
+			_sim.system(e.id, "/g /p /w name /gc  /invite name /accept /leave /kick name  /trade name  /guild create Name TAG|invite|leave|promote|demote|info")
+		_:
+			_sim.system(e.id, "Unknown command %s. Try /help." % command)
+
+
+func _send_chat(e: SimEntity, channel: String, text: String, recipients: Array) -> void:
+	_sim.emit_event(&"chat", [e.id, channel, e.display_name, text], Sim.Scope.LIST, e.id, recipients)
+
+
+func _whisper(e: SimEntity, rest: String) -> void:
+	var found := _find_player(rest)
+	var target: SimEntity = found[0]
+	var message: String = found[1]
+	if target == null or message.is_empty():
+		_sim.system(e.id, "Usage: /w name message")
+		return
+	_sim.emit_event(&"chat", [e.id, "whisper", "From %s" % e.display_name, message], Sim.Scope.OWNER, target.id)
+	_sim.emit_event(&"chat", [e.id, "whisper", "To %s" % target.display_name, message], Sim.Scope.OWNER, e.id)
+
+
+## Names have spaces, so a player matches by their full name or by its first word, case-insensitive.
+## Returns [player or null, the text after the name].
+func _find_player(text: String) -> Array:
+	var lower := text.to_lower()
+	var best: SimEntity = null
+	var best_length := 0
+	for other: SimEntity in _sim.entities.values():
+		if not other.is_player():
+			continue
+		for candidate: String in [other.display_name.to_lower(), other.display_name.to_lower().get_slice(" ", 0)]:
+			if lower.begins_with(candidate) and candidate.length() > best_length \
+					and (lower.length() == candidate.length() or lower[candidate.length()] == " "):
+				best = other
+				best_length = candidate.length()
+	return [best, text.substr(best_length).strip_edges() if best != null else ""]
+
+
+func _with_player(e: SimEntity, text: String, action: Callable) -> void:
+	var target: SimEntity = _find_player(text)[0]
+	if target == null:
+		_sim.system(e.id, "No player called '%s' is online." % text)
+	elif target == e:
+		_sim.system(e.id, "That's you.")
+	else:
+		action.call(e, target)
+
+
+func _invite(e: SimEntity, target: SimEntity, kind: String, what: String) -> void:
+	_invites[target.id] = {"kind": kind, "from": e.id, "until": _sim.tick + Constants.ticks(INVITE_S)}
+	_sim.emit_event(&"invite", [kind, e.display_name], Sim.Scope.OWNER, target.id)
+	_sim.system(target.id, "%s invites you to %s. Type /accept or /decline." % [e.display_name, what])
+	_sim.system(e.id, "Invitation sent to %s." % target.display_name)
+
+
+func accept(e: SimEntity) -> void:
+	var invite: Dictionary = _invites.get(e.id, {})
+	_invites.erase(e.id)
+	var from: SimEntity = _sim.entities.get(int(invite.get("from", 0)))
+	if invite.is_empty() or from == null:
+		_sim.system(e.id, "You have no pending invitation.")
+		return
+	match str(invite.kind):
+		"party":
+			_join_party(e, from)
+		"guild":
+			_join_guild(e, from)
+		"trade":
+			_open_trade(from, e)
+
+
+# --- party ---
+
+func invite_party(e: SimEntity, target: SimEntity) -> void:
+	if target.party != 0:
+		_sim.system(e.id, "%s is already in a party." % target.display_name)
+	elif e.party != 0 and _parties[e.party].leader != e.id:
+		_sim.system(e.id, "Only the party leader can invite.")
+	elif e.party != 0 and (_parties[e.party].members as Array).size() >= Constants.PARTY_MAX:
+		_sim.system(e.id, "The party is full (max %d)." % Constants.PARTY_MAX)
+	else:
+		_invite(e, target, "party", "a party")
+
+
+func _join_party(e: SimEntity, leader: SimEntity) -> void:
+	if e.party != 0:
+		leave_party(e)
+	if leader.party == 0:
+		_parties[_next_party] = {"leader": leader.id, "members": [leader.id]}
+		leader.party = _next_party
+		_next_party += 1
+	var party: Dictionary = _parties[leader.party]
+	if (party.members as Array).size() >= Constants.PARTY_MAX:
+		_sim.system(e.id, "The party is full.")
+		return
+	party.members.append(e.id)
+	e.party = leader.party
+	_party_notice(e.party, "%s joined the party." % e.display_name)
+	send_party(e.party)
+
+
+## §12.2: the party disbands when its last member leaves; a leaving leader hands over to the next member.
+func leave_party(e: SimEntity) -> void:
+	if e.party == 0:
+		return
+	var party_id := e.party
+	var party: Dictionary = _parties[party_id]
+	party.members.erase(e.id)
+	e.party = 0
+	_sim.emit_event(&"party", [{}], Sim.Scope.OWNER, e.id)
+	if (party.members as Array).is_empty():
+		_parties.erase(party_id)
+		return
+	if party.leader == e.id:
+		party.leader = party.members[0]
+	_party_notice(party_id, "%s left the party." % e.display_name)
+	send_party(party_id)
+
+
+func kick(e: SimEntity, target: SimEntity) -> void:
+	if e.party == 0 or _parties[e.party].leader != e.id or target.party != e.party:
+		_sim.system(e.id, "You can't do that.")
+		return
+	leave_party(target)
+
+
+func _party_notice(party_id: int, text: String) -> void:
+	_sim.emit_event(&"system", [text], Sim.Scope.LIST, 0, _parties[party_id].members.duplicate())
+
+
+func send_party(party_id: int) -> void:
+	var party: Dictionary = _parties.get(party_id, {})
+	if party.is_empty():
+		return
+	var members: Array = []
+	for id: int in party.members:
+		var m: SimEntity = _sim.entities.get(id)
+		if m != null:
+			members.append({"id": id, "name": m.display_name, "level": m.level, "class": m.class_id,
+					"hp": m.hp, "max_hp": m.max_hp(), "mp": m.mp, "max_mp": m.max_mp()})
+	var state := {"leader": party.leader, "members": members}
+	_sim.emit_event(&"party", [state], Sim.Scope.LIST, 0, party.members.duplicate())
+
+
+func on_vitals(e: SimEntity) -> void:
+	if e.is_player() and e.party != 0:
+		send_party(e.party)
+
+
+## Living party members on the caster's map within `radius`, always including the caster.
+func party_members_near(e: SimEntity, radius: int) -> Array[SimEntity]:
+	var members: Array[SimEntity] = [e]
+	if e.party == 0:
+		return members
+	for id: int in _parties[e.party].members:
+		var m: SimEntity = _sim.entities.get(id)
+		if m != null and m != e and m.is_alive() and Grid.map_id_at(m.cell) == Grid.map_id_at(e.cell) \
+				and Grid.chebyshev(m.cell, e.cell) <= radius:
+			members.append(m)
+	return members
+
+
+## §10/§12.2: XP shared among party members within 20 tiles, weighted by level.
+func share_xp(killer: SimEntity, xp: int) -> void:
+	var members := party_members_near(killer, Constants.PARTY_XP_TILES)
+	var total_levels := 0
+	for m in members:
+		total_levels += m.level
+	for m in members:
+		_sim.grant_xp(m, roundi(float(xp) * m.level / total_levels))
+
+
+## Who rolls loot for a kill (Mirage: "everyone gets a loot roll" in a party): the killer alone, or
+## every party member near enough to share the experience.
+func loot_rollers(killer: SimEntity) -> Array[SimEntity]:
+	if killer.party == 0:
+		return [killer]
+	return party_members_near(killer, Constants.PARTY_XP_TILES)
+
+
+# --- trade (§8) ---
+
+func _in_trade_range(a: SimEntity, b: SimEntity) -> bool:
+	return Grid.map_id_at(a.cell) == Grid.map_id_at(b.cell) and Grid.chebyshev(a.cell, b.cell) <= Constants.LOCAL_CHAT_TILES
+
+
+func request_trade(e: SimEntity, target: SimEntity) -> void:
+	if _trade_of.has(e.id) or _trade_of.has(target.id):
+		_sim.system(e.id, "One of you is already trading.")
+	elif not _in_trade_range(e, target):
+		_sim.system(e.id, "%s is too far away to trade." % target.display_name)
+	else:
+		_invite(e, target, "trade", "trade")
+
+
+func _open_trade(a: SimEntity, b: SimEntity) -> void:
+	if _trade_of.has(a.id) or _trade_of.has(b.id) or not _in_trade_range(a, b):
+		return
+	var trade_id := _next_trade
+	_next_trade += 1
+	_trades[trade_id] = {
+		"a": a.id, "b": b.id, "touched": _sim.tick,
+		"offers": {a.id: {"items": {}, "money": 0}, b.id: {"items": {}, "money": 0}},
+		"ok": {a.id: false, b.id: false},
+	}
+	_trade_of[a.id] = trade_id
+	_trade_of[b.id] = trade_id
+	_send_trade(trade_id)
+
+
+func _touch(trade_id: int) -> void:
+	var t: Dictionary = _trades[trade_id]
+	t.touched = _sim.tick
+	for id: int in t.ok:
+		t.ok[id] = false
+	_send_trade(trade_id)
+
+
+## Toggles a backpack slot in or out of the offer. Any change clears both confirmations.
+func offer_item(e: SimEntity, index: int) -> void:
+	if not _trade_of.has(e.id) or not e.inventory.at(index) is Dictionary:
+		return
+	if e.inventory.at(index).get("soulbound", false):
+		_sim.system(e.id, "That is bound to you.")
+		return
+	var trade_id := _trade_of[e.id]
+	var items: Dictionary = _trades[trade_id].offers[e.id].items
+	if items.has(index):
+		items.erase(index)
+	else:
+		items[index] = int(e.inventory.at(index).count)
+	_touch(trade_id)
+
+
+func offer_money(e: SimEntity, amount: int) -> void:
+	if not _trade_of.has(e.id):
+		return
+	var trade_id := _trade_of[e.id]
+	_trades[trade_id].offers[e.id].money = clampi(amount, 0, e.money)
+	_touch(trade_id)
+
+
+func confirm_trade(e: SimEntity) -> void:
+	if not _trade_of.has(e.id):
+		return
+	var trade_id := _trade_of[e.id]
+	var t: Dictionary = _trades[trade_id]
+	t.ok[e.id] = true
+	t.touched = _sim.tick
+	if t.ok.values().all(func(v: bool) -> bool: return v):
+		_execute_trade(trade_id)
+	else:
+		_send_trade(trade_id)
+
+
+func cancel_trade(e: SimEntity) -> void:
+	if _trade_of.has(e.id):
+		_close_trade(_trade_of[e.id], "%s cancelled the trade." % e.display_name)
+
+
+## The swap is atomic: both sides are checked (items still there, money, room) before anything moves.
+func _execute_trade(trade_id: int) -> void:
+	var t: Dictionary = _trades[trade_id]
+	var a: SimEntity = _sim.entities[t.a]
+	var b: SimEntity = _sim.entities[t.b]
+	var from_a: Variant = _offered(a, t.offers[a.id])
+	var from_b: Variant = _offered(b, t.offers[b.id])
+	if from_a == null or from_b == null or a.money < int(t.offers[a.id].money) or b.money < int(t.offers[b.id].money):
+		_close_trade(trade_id, "Trade failed: an offer changed.")
+		return
+	var a_after: Variant = _after_swap(a, t.offers[a.id], from_b)
+	var b_after: Variant = _after_swap(b, t.offers[b.id], from_a)
+	if a_after == null or b_after == null:
+		_close_trade(trade_id, "Trade failed: not enough room in someone's bags.")
+		return
+	a.inventory = a_after
+	b.inventory = b_after
+	var money_a := int(t.offers[a.id].money)
+	var money_b := int(t.offers[b.id].money)
+	a.money += money_b - money_a
+	b.money += money_a - money_b
+	for side: SimEntity in [a, b]:
+		_sim.items.inventory_changed(side)
+		# §13: trade completion writes both inventories.
+		_sim.save_player(side)
+	_close_trade(trade_id, "Trade complete.")
+
+
+func _offered(e: SimEntity, offer: Dictionary) -> Variant:
+	var list: Array = []
+	for index: int in offer.items:
+		var slot: Variant = e.inventory.at(index)
+		if not slot is Dictionary or int(slot.count) < int(offer.items[index]) or slot.get("soulbound", false):
+			return null
+		list.append(slot)
+	return list
+
+
+func _after_swap(e: SimEntity, offer: Dictionary, incoming: Array) -> Variant:
+	var copy := Inventory.new(e.inventory.size())
+	copy.slots = e.inventory.to_array()
+	for index: int in offer.items:
+		copy.take_at(index, int(offer.items[index]))
+	for instance: Dictionary in incoming:
+		if copy.add(instance.duplicate(true)) > 0:
+			return null
+	return copy
+
+
+func _close_trade(trade_id: int, reason: String) -> void:
+	var t: Dictionary = _trades.get(trade_id, {})
+	if t.is_empty():
+		return
+	_trades.erase(trade_id)
+	for id: int in [t.a, t.b]:
+		_trade_of.erase(id)
+		_sim.emit_event(&"trade", [{}], Sim.Scope.OWNER, id)
+		_sim.system(id, reason)
+
+
+func _send_trade(trade_id: int) -> void:
+	var t: Dictionary = _trades[trade_id]
+	for pair: Array in [[t.a, t.b], [t.b, t.a]]:
+		var me: SimEntity = _sim.entities.get(pair[0])
+		var them: SimEntity = _sim.entities.get(pair[1])
+		if me == null or them == null:
+			continue
+		_sim.emit_event(&"trade", [{
+			"partner": them.display_name,
+			"mine": _offer_view(me, t.offers[me.id]), "theirs": _offer_view(them, t.offers[them.id]),
+			"my_money": t.offers[me.id].money, "their_money": t.offers[them.id].money,
+			"my_ok": t.ok[me.id], "their_ok": t.ok[them.id],
+		}], Sim.Scope.OWNER, me.id)
+
+
+func _offer_view(e: SimEntity, offer: Dictionary) -> Array:
+	var view: Array = []
+	for index: int in offer.items:
+		var slot: Variant = e.inventory.at(index)
+		if slot is Dictionary:
+			view.append({"index": index, "item": slot})
+	return view
+
+
+# --- guilds (§12.3) ---
+
+func _guild_command(e: SimEntity, rest: String) -> void:
+	var parts := rest.split(" ", false, 1)
+	var verb := parts[0].to_lower() if parts.size() > 0 else "info"
+	var arg := parts[1].strip_edges() if parts.size() > 1 else ""
+	match verb:
+		"create":
+			var words := arg.split(" ", false)
+			if words.size() < 2:
+				_sim.system(e.id, "Usage: /guild create Name TAG")
+			else:
+				create_guild(e, " ".join(words.slice(0, words.size() - 1)), words[words.size() - 1])
+		"invite":
+			_with_player(e, arg, invite_guild)
+		"leave":
+			leave_guild(e)
+		"promote":
+			_with_player(e, arg, func(me: SimEntity, other: SimEntity) -> void: set_rank(me, other, 1))
+		"demote":
+			_with_player(e, arg, func(me: SimEntity, other: SimEntity) -> void: set_rank(me, other, -1))
+		_:
+			_guild_info(e)
+
+
+func create_guild(e: SimEntity, guild_name: String, tag: String) -> void:
+	tag = tag.to_upper()
+	if not e.guild.is_empty():
+		_sim.system(e.id, "Leave your guild first.")
+	elif guild_name.length() < GUILD_NAME_LEN.x or guild_name.length() > GUILD_NAME_LEN.y:
+		_sim.system(e.id, "Guild names are %d-%d characters." % [GUILD_NAME_LEN.x, GUILD_NAME_LEN.y])
+	elif tag.length() < 1 or tag.length() > Constants.GUILD_TAG_LEN or not tag.is_valid_identifier() and not tag.is_valid_int():
+		_sim.system(e.id, "Tags are 1-%d letters or digits." % Constants.GUILD_TAG_LEN)
+	elif _guilds.has(guild_name) or _guilds.values().any(func(g: Dictionary) -> bool: return g.tag == tag):
+		_sim.system(e.id, "That guild name or tag is taken.")
+	else:
+		_guilds[guild_name] = {"tag": tag, "members": {e.member_id: LEADER}}
+		e.guild = guild_name
+		_save_guilds()
+		_sim.system(e.id, "Guild %s [%s] founded." % [guild_name, tag])
+		send_guild(e)
+
+
+func invite_guild(e: SimEntity, target: SimEntity) -> void:
+	if e.guild.is_empty() or _rank(e) < OFFICER:
+		_sim.system(e.id, "Only officers and the leader can invite.")
+	elif not target.guild.is_empty():
+		_sim.system(e.id, "%s already has a guild." % target.display_name)
+	else:
+		_invite(e, target, "guild", "the guild %s" % e.guild)
+
+
+func _join_guild(e: SimEntity, inviter: SimEntity) -> void:
+	if not e.guild.is_empty() or inviter.guild.is_empty() or not _guilds.has(inviter.guild):
+		return
+	_guilds[inviter.guild].members[e.member_id] = MEMBER
+	e.guild = inviter.guild
+	_save_guilds()
+	_send_chat_to_guild(e.guild, "%s joined the guild." % e.display_name)
+	send_guild(e)
+
+
+func leave_guild(e: SimEntity) -> void:
+	if e.guild.is_empty():
+		return
+	var guild_name := e.guild
+	var members: Dictionary = _guilds[guild_name].members
+	var was_leader := int(members.get(e.member_id, 0)) == LEADER
+	members.erase(e.member_id)
+	e.guild = ""
+	if members.is_empty():
+		_guilds.erase(guild_name)
+	elif was_leader:
+		var heir: String = members.keys().reduce(func(best: String, m: String) -> String:
+			return m if int(members[m]) > int(members.get(best, -1)) else best, members.keys()[0])
+		members[heir] = LEADER
+	_save_guilds()
+	_sim.system(e.id, "You left %s." % guild_name)
+	send_guild(e)
+	if _guilds.has(guild_name):
+		_send_chat_to_guild(guild_name, "%s left the guild." % e.display_name)
+
+
+## Leader only: member <-> officer.
+func set_rank(e: SimEntity, target: SimEntity, delta: int) -> void:
+	if e.guild.is_empty() or _rank(e) != LEADER or target.guild != e.guild or target == e:
+		_sim.system(e.id, "Only the guild leader can do that.")
+		return
+	var members: Dictionary = _guilds[e.guild].members
+	members[target.member_id] = clampi(int(members[target.member_id]) + delta, MEMBER, OFFICER)
+	_save_guilds()
+	_send_chat_to_guild(e.guild, "%s is now %s." % [target.display_name, RANKS[int(members[target.member_id])]])
+
+
+func _rank(e: SimEntity) -> int:
+	return int(_guilds.get(e.guild, {}).get("members", {}).get(e.member_id, -1))
+
+
+func _guild_info(e: SimEntity) -> void:
+	if e.guild.is_empty():
+		_sim.system(e.id, "You are not in a guild. /guild create Name TAG")
+		return
+	var guild: Dictionary = _guilds[e.guild]
+	var lines: Array = []
+	for member_id: String in guild.members:
+		var index := Session.member_index(member_id)
+		var member_name: String = Session.members[index].name if index >= 0 else member_id
+		lines.append("%s (%s)" % [member_name, RANKS[int(guild.members[member_id])]])
+	_sim.system(e.id, "%s [%s]: %s" % [e.guild, guild.tag, ", ".join(lines)])
+
+
+func _online_guild_ids(guild_name: String) -> Array:
+	var ids: Array = []
+	for other: SimEntity in _sim.entities.values():
+		if other.is_player() and other.guild == guild_name:
+			ids.append(other.id)
+	return ids
+
+
+func _send_chat_to_guild(guild_name: String, text: String) -> void:
+	_sim.emit_event(&"system", [text], Sim.Scope.LIST, 0, _online_guild_ids(guild_name))
+
+
+## Guild state for the owner, and the [TAG] everyone sees on the name tag.
+func send_guild(e: SimEntity) -> void:
+	var guild: Dictionary = _guilds.get(e.guild, {})
+	_sim.emit_event(&"guild", [{"name": e.guild, "tag": guild.get("tag", ""), "rank": RANKS[_rank(e)] if _rank(e) >= 0 else ""}],
+			Sim.Scope.OWNER, e.id)
+	_sim.emit_event(&"guild_tag", [e.id, tag_of(e)], Sim.Scope.VISIBLE, e.id)
+
+
+func _save_guilds() -> void:
+	var file := FileAccess.open(GUILD_PATH, FileAccess.WRITE)
+	if file:
+		file.store_string(JSON.stringify(_guilds, "\t"))

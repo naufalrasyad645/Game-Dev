@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://c6hdascrqpgkt"
+path="res://.godot/imported/mapfont.fnt-3c8ed18d1b776b7ed1e374adeb513963.fontdata"
+
+[deps]
+
+source_file="res://assets/mirage/ui/mapfont.fnt"
+dest_files=["res://.godot/imported/mapfont.fnt-3c8ed18d1b776b7ed1e374adeb513963.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

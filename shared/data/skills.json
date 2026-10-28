@@ -1,0 +1,1282 @@
+{
+	"throwing_axe": {
+		"name": "Throwing Axe",
+		"incantation": "Animus",
+		"classes": [
+			"knight"
+		],
+		"level": 5,
+		"mana": 20,
+		"cooldown_ticks": 120,
+		"effect": "damage",
+		"power": 0.25,
+		"range": 4,
+		"shape": "single",
+		"icon": "axe-0"
+	},
+	"devastate": {
+		"name": "Devastate",
+		"incantation": "Evasto",
+		"classes": [
+			"knight"
+		],
+		"level": 10,
+		"mana": 10,
+		"cooldown_ticks": 80,
+		"effect": "damage",
+		"power": 0.3,
+		"range": 1,
+		"shape": "single",
+		"icon": "spell-devastate",
+		"skill_exp": {
+			"melee": 1
+		}
+	},
+	"execute": {
+		"name": "Execute",
+		"incantation": "Exequor",
+		"classes": [
+			"knight"
+		],
+		"level": 15,
+		"mana": 50,
+		"cooldown_ticks": 300,
+		"effect": "damage",
+		"power": 3.0,
+		"range": 1,
+		"shape": "single",
+		"icon": "spell-execute",
+		"execute": 0.2
+	},
+	"devastate_r1": {
+		"name": "Devastate R1",
+		"incantation": "Evasto Fortis",
+		"classes": [
+			"knight"
+		],
+		"level": 20,
+		"mana": 15,
+		"cooldown_ticks": 80,
+		"effect": "damage",
+		"power": 0.5,
+		"range": 1,
+		"shape": "single",
+		"icon": "spell-devastate-rank-1",
+		"skill_exp": {
+			"melee": 1
+		}
+	},
+	"whirlwind": {
+		"name": "Whirlwind",
+		"incantation": "Vortice",
+		"classes": [
+			"knight"
+		],
+		"level": 25,
+		"mana": 50,
+		"cooldown_ticks": 600,
+		"effect": "damage",
+		"power": 1.0,
+		"range": 0,
+		"shape": "adjacent",
+		"icon": "spell-whirlwind"
+	},
+	"devastate_r2": {
+		"name": "Devastate R2",
+		"incantation": "Evasto Firmus",
+		"classes": [
+			"knight"
+		],
+		"level": 30,
+		"mana": 20,
+		"cooldown_ticks": 80,
+		"effect": "damage",
+		"power": 0.75,
+		"range": 1,
+		"shape": "single",
+		"icon": "spell-devastate-rank-2",
+		"skill_exp": {
+			"melee": 1
+		}
+	},
+	"challenging_throw": {
+		"name": "Challenging Throw",
+		"incantation": "Animus Attentus",
+		"classes": [
+			"knight"
+		],
+		"level": 35,
+		"mana": 30,
+		"cooldown_ticks": 120,
+		"effect": "taunt",
+		"power": 0.25,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-challenging-throw"
+	},
+	"whirlwind_r1": {
+		"name": "Whirlwind R1",
+		"incantation": "Vortice Potens",
+		"classes": [
+			"knight"
+		],
+		"level": 40,
+		"mana": 75,
+		"cooldown_ticks": 600,
+		"effect": "damage",
+		"power": 2.0,
+		"range": 0,
+		"shape": "adjacent",
+		"icon": "spell-whirlwind-rank-1"
+	},
+	"execute_r1": {
+		"name": "Execute R1",
+		"incantation": "Exequor Finalem",
+		"classes": [
+			"knight"
+		],
+		"level": 45,
+		"mana": 75,
+		"cooldown_ticks": 300,
+		"effect": "damage",
+		"power": 4.0,
+		"range": 1,
+		"shape": "single",
+		"icon": "spell-execute-rank-1",
+		"execute": 0.2
+	},
+	"whirlwind_r2": {
+		"name": "Whirlwind R2",
+		"incantation": "Vortice Brutus",
+		"classes": [
+			"knight"
+		],
+		"level": 50,
+		"mana": 100,
+		"cooldown_ticks": 600,
+		"effect": "damage",
+		"power": 3.0,
+		"range": 0,
+		"shape": "adjacent",
+		"icon": "spell-whirlwind-rank-2"
+	},
+	"conjure_wooden_arrows": {
+		"name": "Conjure Wooden Arrows",
+		"incantation": "Partum Ligna Telum",
+		"classes": [
+			"ranger"
+		],
+		"level": 5,
+		"mana": 15,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-wooden-arrows",
+		"conjure": {
+			"item": "wooden_arrow",
+			"count": 35
+		}
+	},
+	"volley": {
+		"name": "Volley",
+		"incantation": "Plures",
+		"classes": [
+			"ranger"
+		],
+		"level": 10,
+		"mana": 20,
+		"cooldown_ticks": 120,
+		"effect": "damage",
+		"power": 0.2,
+		"range": 4,
+		"shape": "volley",
+		"icon": "spell-volley",
+		"arrows": 3
+	},
+	"conjure_stone_arrows": {
+		"name": "Conjure Stone Arrows",
+		"incantation": "Partum Lapis Telum",
+		"classes": [
+			"ranger"
+		],
+		"level": 10,
+		"mana": 20,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-stone-arrows",
+		"conjure": {
+			"item": "stone_arrow",
+			"count": 35
+		},
+		"skill_exp": {
+			"magic": 1
+		}
+	},
+	"conjure_flint_arrows": {
+		"name": "Conjure Flint Arrows",
+		"incantation": "Partum Silex Telum",
+		"classes": [
+			"ranger"
+		],
+		"level": 15,
+		"mana": 25,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-flint-arrows",
+		"conjure": {
+			"item": "flint_arrow",
+			"count": 35
+		},
+		"skill_exp": {
+			"magic": 1
+		}
+	},
+	"concussive_shot": {
+		"name": "Concussive Shot",
+		"incantation": "Perturbo",
+		"classes": [
+			"ranger"
+		],
+		"level": 15,
+		"mana": 50,
+		"cooldown_ticks": 300,
+		"effect": "distract",
+		"power": 0,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-concussive-shot",
+		"arrows": 1
+	},
+	"conjure_tin_arrows": {
+		"name": "Conjure Tin Arrows",
+		"incantation": "Partum Stagni Telum",
+		"classes": [
+			"ranger"
+		],
+		"level": 20,
+		"mana": 30,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-tin-arrows",
+		"conjure": {
+			"item": "tin_arrow",
+			"count": 35
+		},
+		"skill_exp": {
+			"magic": 1
+		}
+	},
+	"headshot": {
+		"name": "Headshot",
+		"incantation": "Exactus",
+		"classes": [
+			"ranger"
+		],
+		"level": 20,
+		"mana": 50,
+		"cooldown_ticks": 300,
+		"effect": "damage",
+		"power": 3.0,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-headshot",
+		"execute": 0.2,
+		"arrows": 1
+	},
+	"volley_r1": {
+		"name": "Volley R1",
+		"incantation": "Plures Fuga",
+		"classes": [
+			"ranger"
+		],
+		"level": 25,
+		"mana": 30,
+		"cooldown_ticks": 120,
+		"effect": "damage",
+		"power": 0.4,
+		"range": 4,
+		"shape": "volley",
+		"icon": "spell-volley-rank-1",
+		"arrows": 3
+	},
+	"conjure_iron_arrows": {
+		"name": "Conjure Iron Arrows",
+		"incantation": "Partum Ferrum Telum",
+		"classes": [
+			"ranger"
+		],
+		"level": 30,
+		"mana": 35,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-iron-arrows",
+		"conjure": {
+			"item": "iron_arrow",
+			"count": 35
+		},
+		"skill_exp": {
+			"magic": 1
+		}
+	},
+	"scatter_shot": {
+		"name": "Scatter Shot",
+		"incantation": "Discedo",
+		"classes": [
+			"ranger"
+		],
+		"level": 30,
+		"mana": 75,
+		"cooldown_ticks": 600,
+		"effect": "damage",
+		"power": 1.0,
+		"range": 4,
+		"shape": "scatter",
+		"icon": "spell-scatter",
+		"max_targets": 25
+	},
+	"headshot_r1": {
+		"name": "Headshot R1",
+		"incantation": "Exactus Acredo",
+		"classes": [
+			"ranger"
+		],
+		"level": 35,
+		"mana": 75,
+		"cooldown_ticks": 300,
+		"effect": "damage",
+		"power": 4.0,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-headshot-rank-1",
+		"execute": 0.2,
+		"arrows": 1
+	},
+	"scatter_shot_r1": {
+		"name": "Scatter Shot R1",
+		"incantation": "Discedo Atrox",
+		"classes": [
+			"ranger"
+		],
+		"level": 40,
+		"mana": 90,
+		"cooldown_ticks": 600,
+		"effect": "damage",
+		"power": 1.75,
+		"range": 4,
+		"shape": "scatter",
+		"icon": "spell-scatter-rank-1",
+		"max_targets": 25
+	},
+	"volley_r2": {
+		"name": "Volley R2",
+		"incantation": "Plures Velox",
+		"classes": [
+			"ranger"
+		],
+		"level": 45,
+		"mana": 40,
+		"cooldown_ticks": 120,
+		"effect": "damage",
+		"power": 0.6,
+		"range": 4,
+		"shape": "volley",
+		"icon": "spell-volley-rank-2",
+		"arrows": 3
+	},
+	"scatter_shot_r2": {
+		"name": "Scatter Shot R2",
+		"incantation": "Discedo Ferox",
+		"classes": [
+			"ranger"
+		],
+		"level": 50,
+		"mana": 100,
+		"cooldown_ticks": 600,
+		"effect": "damage",
+		"power": 2.5,
+		"range": 4,
+		"shape": "scatter",
+		"icon": "spell-scatter-rank-2",
+		"max_targets": 25
+	},
+	"elemental_strike": {
+		"name": "Elemental Strike",
+		"incantation": "Incutio",
+		"classes": [
+			"mage"
+		],
+		"level": 5,
+		"mana": 10,
+		"cooldown_ticks": 80,
+		"effect": "damage",
+		"power": 0.25,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-elemental-strike"
+	},
+	"conjure_light_mana_missile": {
+		"name": "Conjure Light Mana Missile",
+		"incantation": "Partum Em Minima",
+		"classes": [
+			"mage",
+			"shaman"
+		],
+		"level": 10,
+		"mana": 100,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-light-mana-missile",
+		"conjure": {
+			"item": "light_mana_missile",
+			"count": 3,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 5
+		}
+	},
+	"mind_games": {
+		"name": "Mind Games",
+		"incantation": "Confundo",
+		"classes": [
+			"mage",
+			"shaman"
+		],
+		"level": 10,
+		"mana": 50,
+		"cooldown_ticks": 300,
+		"effect": "distract",
+		"power": 0,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-mind-games"
+	},
+	"conjure_light_ice_missile": {
+		"name": "Conjure Light Ice Missile",
+		"incantation": "Partum Glacio Minima",
+		"classes": [
+			"mage"
+		],
+		"level": 15,
+		"mana": 100,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-light-ice-missile",
+		"conjure": {
+			"item": "light_ice_missile",
+			"count": 3,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 5
+		}
+	},
+	"conjure_light_fire_missile": {
+		"name": "Conjure Light Fire Missile",
+		"incantation": "Partum Ignis Minima",
+		"classes": [
+			"mage"
+		],
+		"level": 20,
+		"mana": 100,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-light-fire-missile",
+		"conjure": {
+			"item": "light_fire_missile",
+			"count": 3,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 5
+		}
+	},
+	"elemental_strike_r1": {
+		"name": "Elemental Strike R1",
+		"incantation": "Incutio Potius",
+		"classes": [
+			"mage"
+		],
+		"level": 20,
+		"mana": 15,
+		"cooldown_ticks": 80,
+		"effect": "damage",
+		"power": 0.5,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-elemental-strike-rank-1"
+	},
+	"explosion": {
+		"name": "Explosion",
+		"incantation": "Eversio",
+		"classes": [
+			"mage"
+		],
+		"level": 25,
+		"mana": 75,
+		"cooldown_ticks": 600,
+		"effect": "damage",
+		"power": 1.0,
+		"range": 4,
+		"shape": "explosion",
+		"icon": "spell-explosion"
+	},
+	"conjure_light_energy_missile": {
+		"name": "Conjure Light Energy Missile",
+		"incantation": "Partum Vis Minima",
+		"classes": [
+			"mage"
+		],
+		"level": 25,
+		"mana": 100,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-light-energy-missile",
+		"conjure": {
+			"item": "light_energy_missile",
+			"count": 3,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 5
+		}
+	},
+	"conjure_light_death_missile": {
+		"name": "Conjure Light Death Missile",
+		"incantation": "Partum Nex Minima",
+		"classes": [
+			"mage"
+		],
+		"level": 30,
+		"mana": 400,
+		"cooldown_ticks": 12000,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-light-death-missile",
+		"conjure": {
+			"item": "light_death_missile",
+			"count": 3,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 20
+		}
+	},
+	"elemental_strike_r2": {
+		"name": "Elemental Strike R2",
+		"incantation": "Incutio Amplius",
+		"classes": [
+			"mage"
+		],
+		"level": 30,
+		"mana": 20,
+		"cooldown_ticks": 80,
+		"effect": "damage",
+		"power": 0.75,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-elemental-strike-rank-2"
+	},
+	"conjure_ice_missile": {
+		"name": "Conjure Ice Missile",
+		"incantation": "Partum Glacio",
+		"classes": [
+			"mage"
+		],
+		"level": 35,
+		"mana": 200,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-ice-missile",
+		"conjure": {
+			"item": "ice_missile",
+			"count": 2,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 10
+		}
+	},
+	"conjure_fire_missile": {
+		"name": "Conjure Fire Missile",
+		"incantation": "Partum Ignis",
+		"classes": [
+			"mage"
+		],
+		"level": 40,
+		"mana": 200,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-fire-missile",
+		"conjure": {
+			"item": "fire_missile",
+			"count": 2,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 10
+		}
+	},
+	"explosion_r1": {
+		"name": "Explosion R1",
+		"incantation": "Eversio Plas",
+		"classes": [
+			"mage"
+		],
+		"level": 40,
+		"mana": 100,
+		"cooldown_ticks": 600,
+		"effect": "damage",
+		"power": 2.0,
+		"range": 4,
+		"shape": "explosion",
+		"icon": "spell-explosion-rank-1"
+	},
+	"conjure_energy_missile": {
+		"name": "Conjure Energy Missile",
+		"incantation": "Partum Vis",
+		"classes": [
+			"mage"
+		],
+		"level": 45,
+		"mana": 200,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-energy-missile",
+		"conjure": {
+			"item": "energy_missile",
+			"count": 2,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 10
+		}
+	},
+	"elemental_strike_r3": {
+		"name": "Elemental Strike R3",
+		"incantation": "Incutio Magis",
+		"classes": [
+			"mage"
+		],
+		"level": 45,
+		"mana": 25,
+		"cooldown_ticks": 80,
+		"effect": "damage",
+		"power": 1.0,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-elemental-strike-rank-3"
+	},
+	"conjure_mana_missile": {
+		"name": "Conjure Mana Missile",
+		"incantation": "Partum Em",
+		"classes": [
+			"mage",
+			"shaman"
+		],
+		"level": 50,
+		"mana": 200,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-mana-missile",
+		"conjure": {
+			"item": "mana_missile",
+			"count": 2,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 10
+		}
+	},
+	"explosion_r2": {
+		"name": "Explosion R2",
+		"incantation": "Eversio Praeter",
+		"classes": [
+			"mage"
+		],
+		"level": 50,
+		"mana": 125,
+		"cooldown_ticks": 600,
+		"effect": "damage",
+		"power": 3.0,
+		"range": 4,
+		"shape": "explosion",
+		"icon": "spell-explosion-rank-2"
+	},
+	"healing_hands": {
+		"name": "Healing Hands",
+		"incantation": "Refectio Infirmis",
+		"classes": [
+			"shaman"
+		],
+		"level": 5,
+		"mana": 30,
+		"cooldown_ticks": 140,
+		"effect": "heal",
+		"power": 1.0,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-healing-hands"
+	},
+	"conjure_light_physical_missile": {
+		"name": "Conjure Light Physical Missile",
+		"incantation": "Partum Petram Minima",
+		"classes": [
+			"shaman"
+		],
+		"level": 15,
+		"mana": 100,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-light-physical-missile",
+		"conjure": {
+			"item": "light_physical_missile",
+			"count": 3,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 5
+		}
+	},
+	"conjure_light_nature_missile": {
+		"name": "Conjure Light Nature Missile",
+		"incantation": "Partum Fel Minima",
+		"classes": [
+			"shaman"
+		],
+		"level": 20,
+		"mana": 100,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-light-nature-missile",
+		"conjure": {
+			"item": "light_nature_missile",
+			"count": 3,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 5
+		}
+	},
+	"healing_hands_r1": {
+		"name": "Healing Hands R1",
+		"incantation": "Refectio",
+		"classes": [
+			"shaman"
+		],
+		"level": 20,
+		"mana": 60,
+		"cooldown_ticks": 140,
+		"effect": "heal",
+		"power": 2.0,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-healing-hands-rank-one"
+	},
+	"conjure_light_holy_missile": {
+		"name": "Conjure Light Holy Missile",
+		"incantation": "Partum Sanctus Minima",
+		"classes": [
+			"shaman"
+		],
+		"level": 25,
+		"mana": 100,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-light-holy-missile",
+		"conjure": {
+			"item": "light_holy_missile",
+			"count": 3,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 5
+		}
+	},
+	"divine_intervention": {
+		"name": "Divine Intervention",
+		"incantation": "Divinus",
+		"classes": [
+			"shaman"
+		],
+		"level": 25,
+		"mana": 120,
+		"cooldown_ticks": 300,
+		"effect": "heal",
+		"power": 2.0,
+		"range": 4,
+		"shape": "party",
+		"icon": "spell-divine-intervention"
+	},
+	"conjure_light_heal": {
+		"name": "Conjure Light Heal",
+		"incantation": "Partum Sana",
+		"classes": [
+			"shaman"
+		],
+		"level": 30,
+		"mana": 400,
+		"cooldown_ticks": 6000,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-light-heal-rune",
+		"conjure": {
+			"item": "light_heal",
+			"count": 3,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 20
+		}
+	},
+	"healing_hands_r2": {
+		"name": "Healing Hands R2",
+		"incantation": "Refectio Fortis",
+		"classes": [
+			"shaman"
+		],
+		"level": 30,
+		"mana": 90,
+		"cooldown_ticks": 140,
+		"effect": "heal",
+		"power": 3.0,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-healing-hands-rank-two"
+	},
+	"divine_intervention_r1": {
+		"name": "Divine Intervention R1",
+		"incantation": "Divinus Fortis",
+		"classes": [
+			"shaman"
+		],
+		"level": 40,
+		"mana": 180,
+		"cooldown_ticks": 300,
+		"effect": "heal",
+		"power": 3.0,
+		"range": 4,
+		"shape": "party",
+		"icon": "spell-divine-intervention-rank-one"
+	},
+	"healing_hands_r3": {
+		"name": "Healing Hands R3",
+		"incantation": "Refectio Infirmo",
+		"classes": [
+			"shaman"
+		],
+		"level": 45,
+		"mana": 120,
+		"cooldown_ticks": 140,
+		"effect": "heal",
+		"power": 4.0,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-healing-hands-rank-three"
+	},
+	"divine_intervention_r2": {
+		"name": "Divine Intervention R2",
+		"incantation": "Divinus Gravis",
+		"classes": [
+			"shaman"
+		],
+		"level": 50,
+		"mana": 240,
+		"cooldown_ticks": 300,
+		"effect": "heal",
+		"power": 4.0,
+		"range": 4,
+		"shape": "party",
+		"icon": "spell-divine-intervention-rank-two"
+	},
+	"divine_intervention_r3": {
+		"name": "Divine Intervention R3",
+		"incantation": "Divinus Ultimus",
+		"classes": [
+			"shaman"
+		],
+		"level": 70,
+		"mana": 300,
+		"cooldown_ticks": 300,
+		"effect": "heal",
+		"power": 5.0,
+		"range": 4,
+		"shape": "party",
+		"icon": "spell-divine-intervention-rank-three"
+	},
+	"split_shot": {
+		"name": "Split Shot",
+		"incantation": "Geminus",
+		"classes": [
+			"ranger"
+		],
+		"level": 10,
+		"mana": 105,
+		"cooldown_ticks": 200,
+		"effect": "damage",
+		"power": 1.5,
+		"range": 4,
+		"shape": "scatter",
+		"icon": "spell-scatter",
+		"max_targets": 2
+	},
+	"heal": {
+		"name": "Heal",
+		"incantation": "Sano",
+		"classes": [
+			"mage"
+		],
+		"level": 10,
+		"mana": 75,
+		"cooldown_ticks": 200,
+		"effect": "heal",
+		"power": 5.0,
+		"range": 4,
+		"shape": "single",
+		"icon": "spell-healing-hands"
+	},
+	"conjure_physical_missile": {
+		"name": "Conjure Physical Missile",
+		"incantation": "Partum Petram",
+		"classes": [
+			"shaman"
+		],
+		"level": 35,
+		"mana": 200,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-physical-missile",
+		"conjure": {
+			"item": "physical_missile",
+			"count": 2,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 10
+		}
+	},
+	"conjure_nature_missile": {
+		"name": "Conjure Nature Missile",
+		"incantation": "Partum Fel",
+		"classes": [
+			"shaman"
+		],
+		"level": 40,
+		"mana": 200,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-nature-missile",
+		"conjure": {
+			"item": "nature_missile",
+			"count": 2,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 10
+		}
+	},
+	"conjure_elven_arrows": {
+		"name": "Conjure Elven Arrows",
+		"incantation": "Partum Edhel Telum",
+		"classes": [
+			"ranger"
+		],
+		"level": 40,
+		"mana": 40,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-elven-arrows",
+		"conjure": {
+			"item": "elven_arrow",
+			"count": 35
+		},
+		"skill_exp": {
+			"magic": 1
+		}
+	},
+	"conjure_holy_missile": {
+		"name": "Conjure Holy Missile",
+		"incantation": "Partum Sanctus",
+		"classes": [
+			"shaman"
+		],
+		"level": 45,
+		"mana": 200,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-holy-missile",
+		"conjure": {
+			"item": "holy_missile",
+			"count": 2,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 10
+		}
+	},
+	"conjure_pearl_arrows": {
+		"name": "Conjure Pearl Arrows",
+		"incantation": "Partum Baca Telum",
+		"classes": [
+			"ranger"
+		],
+		"level": 50,
+		"mana": 45,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-pearl-arrows",
+		"conjure": {
+			"item": "pearl_arrow",
+			"count": 35
+		},
+		"skill_exp": {
+			"magic": 1
+		}
+	},
+	"conjure_death_missile": {
+		"name": "Conjure Death Missile",
+		"incantation": "Partum Nex",
+		"classes": [
+			"mage"
+		],
+		"level": 55,
+		"mana": 800,
+		"cooldown_ticks": 12000,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-death-missile",
+		"conjure": {
+			"item": "death_missile",
+			"count": 2,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 20
+		}
+	},
+	"conjure_heal": {
+		"name": "Conjure Heal",
+		"incantation": "Partum Consano",
+		"classes": [
+			"shaman"
+		],
+		"level": 55,
+		"mana": 800,
+		"cooldown_ticks": 6000,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-heal-rune",
+		"conjure": {
+			"item": "heal",
+			"count": 2,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 20
+		}
+	},
+	"conjure_spiked_arrows": {
+		"name": "Conjure Spiked Arrows",
+		"incantation": "Partum Spica Telum",
+		"classes": [
+			"ranger"
+		],
+		"level": 60,
+		"mana": 50,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-spiked-arrows",
+		"conjure": {
+			"item": "spiked_arrow",
+			"count": 35
+		},
+		"skill_exp": {
+			"magic": 1
+		}
+	},
+	"conjure_mythril_arrows": {
+		"name": "Conjure Mythril Arrows",
+		"incantation": "Partum Mythril Telum",
+		"classes": [
+			"ranger"
+		],
+		"level": 70,
+		"mana": 55,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-mythril-arrows",
+		"conjure": {
+			"item": "mythril_arrow",
+			"count": 35
+		},
+		"skill_exp": {
+			"magic": 1
+		}
+	},
+	"conjure_diamond_arrows": {
+		"name": "Conjure Diamond Arrows",
+		"incantation": "Partum Adamas Telum",
+		"classes": [
+			"ranger"
+		],
+		"level": 80,
+		"mana": 60,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-diamond-arrows",
+		"conjure": {
+			"item": "diamond_arrow",
+			"count": 35
+		},
+		"skill_exp": {
+			"magic": 1
+		}
+	},
+	"conjure_royal_arrows": {
+		"name": "Conjure Royal Arrows",
+		"incantation": "Partum Regius Telum",
+		"classes": [
+			"ranger"
+		],
+		"level": 90,
+		"mana": 65,
+		"cooldown_ticks": 1200,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-royal-arrows",
+		"conjure": {
+			"item": "royal_arrow",
+			"count": 35
+		},
+		"skill_exp": {
+			"magic": 1
+		}
+	},
+	"conjure_heavy_death_missile": {
+		"name": "Conjure Heavy Death Missile",
+		"incantation": "Partum Nex Gravis",
+		"classes": [
+			"mage"
+		],
+		"level": 100,
+		"mana": 1500,
+		"cooldown_ticks": 12000,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-heavy-death-missile",
+		"conjure": {
+			"item": "heavy_death_missile",
+			"count": 1,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 20
+		}
+	},
+	"conjure_heavy_heal": {
+		"name": "Conjure Heavy Heal",
+		"incantation": "Partum Percuro",
+		"classes": [
+			"shaman"
+		],
+		"level": 100,
+		"mana": 1500,
+		"cooldown_ticks": 6000,
+		"effect": "conjure",
+		"power": 0,
+		"range": 0,
+		"shape": "self",
+		"icon": "spell-conjure-heavy-heal-rune",
+		"conjure": {
+			"item": "heavy_heal",
+			"count": 1,
+			"blank_rune": true
+		},
+		"skill_exp": {
+			"magic": 20
+		}
+	}
+}

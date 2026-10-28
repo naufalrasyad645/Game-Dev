@@ -1,0 +1,1310 @@
+{
+	"_source": "Mirage Realms client appearance enums (tools/build_outfits.py). A character is back, body (tinted), skin and head (tinted) sheets sharing one frame; the back item draws on top only when facing north.",
+	"colours": [
+		"ffffff",
+		"ececec",
+		"dadada",
+		"c7c7c7",
+		"b4b4b4",
+		"989898",
+		"7b7b7b",
+		"5f5f5f",
+		"6d5252",
+		"7b4444",
+		"893737",
+		"932e2e",
+		"9d2525",
+		"b01313",
+		"c20a0a",
+		"d30000",
+		"d31600",
+		"d32d00",
+		"d34300",
+		"d34e00",
+		"d35900",
+		"c46302",
+		"b46c04",
+		"cd7203",
+		"e67801",
+		"ff7e00",
+		"ff9000",
+		"ffa200",
+		"ffb400",
+		"f7bd10",
+		"efc61f",
+		"e7cf2f",
+		"d2d92b",
+		"bde226",
+		"a7ec22",
+		"92f51d",
+		"70df20",
+		"4ec923",
+		"2bb225",
+		"099c28",
+		"08b02c",
+		"07c32f",
+		"26d74c",
+		"46eb69",
+		"65ff86",
+		"4dfca8",
+		"35f8cb",
+		"1df5ed",
+		"27e5ea",
+		"30d5e6",
+		"3ac5e3",
+		"2fb4df",
+		"24a3dc",
+		"1992d8",
+		"1184c6",
+		"0875b3",
+		"2a5bba",
+		"4c42c0",
+		"6e28c7",
+		"900ecd",
+		"9f16c9",
+		"af1fc4",
+		"be27c0",
+		"cb3ccd",
+		"d751d9",
+		"e466e6",
+		"eb78d6",
+		"f28ac6",
+		"f89cb6",
+		"ffaea6",
+		"ffbdb9",
+		"ffcccc"
+	],
+	"skins": {
+		"default": 0,
+		"shaman": 122
+	},
+	"default_heads": {
+		"male": 4,
+		"female": 81,
+		"shaman_male": 11,
+		"shaman_female": 88
+	},
+	"class_colours": {
+		"knight": "b4b4b4",
+		"mage": "5f5f5f",
+		"ranger": "07c32f",
+		"shaman": "d30000"
+	},
+	"heads": [
+		{
+			"id": "male_default",
+			"name": "Default",
+			"sprite": 4,
+			"gender": "male",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "male_one",
+			"name": "Medium Length",
+			"sprite": 5,
+			"gender": "male",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "male_two",
+			"name": "Long",
+			"sprite": 6,
+			"gender": "male",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "male_three",
+			"name": "Spiky",
+			"sprite": 7,
+			"gender": "male",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "male_four",
+			"name": "Smooth Mohawk",
+			"sprite": 8,
+			"gender": "male",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "male_five",
+			"name": "Bearded Default",
+			"sprite": 9,
+			"gender": "male",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "male_six",
+			"name": "Bearded Smooth Mohawk",
+			"sprite": 10,
+			"gender": "male",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "male_seven",
+			"name": "Bald Beard",
+			"sprite": 11,
+			"gender": "male",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "male_eight",
+			"name": "Funeral for a friend",
+			"sprite": 13,
+			"gender": "male",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "male_nine",
+			"name": "Bald",
+			"sprite": -1,
+			"gender": "male",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "pompadour",
+			"name": "Pompadour",
+			"sprite": 134,
+			"gender": "male",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "messy_male_hair",
+			"name": "Messy",
+			"sprite": 159,
+			"gender": "male",
+			"classes": [],
+			"level": 50
+		},
+		{
+			"id": "mohawk_beard",
+			"name": "Bearded Spiky Mohawk",
+			"sprite": 152,
+			"gender": "male",
+			"classes": [],
+			"level": 100
+		},
+		{
+			"id": "female_default",
+			"name": "Default",
+			"sprite": 81,
+			"gender": "female",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "female_one",
+			"name": "Long Puffy Hair",
+			"sprite": 82,
+			"gender": "female",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "female_two",
+			"name": "Long Sideburns",
+			"sprite": 83,
+			"gender": "female",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "female_three",
+			"name": "Cowlicks",
+			"sprite": 84,
+			"gender": "female",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "female_four",
+			"name": "Straight Hair",
+			"sprite": 85,
+			"gender": "female",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "female_five",
+			"name": "Cowlick Ponytail",
+			"sprite": 86,
+			"gender": "female",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "female_six",
+			"name": "Short Pigtails",
+			"sprite": 87,
+			"gender": "female",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "female_seven",
+			"name": "Braids",
+			"sprite": 88,
+			"gender": "female",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "female_eight",
+			"name": "Medium Puffy Hair",
+			"sprite": 89,
+			"gender": "female",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "female_nine",
+			"name": "Plain Ponytail",
+			"sprite": 90,
+			"gender": "female",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "squidboy_girl_hair",
+			"name": "Side Ponytail",
+			"sprite": 161,
+			"gender": "female",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "side_pigtail",
+			"name": "Side Pigtail",
+			"sprite": 160,
+			"gender": "female",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "bun",
+			"name": "Bun",
+			"sprite": 179,
+			"gender": "female",
+			"classes": [],
+			"level": 0
+		},
+		{
+			"id": "long_double_pigtails",
+			"name": "Long Double Pigtails",
+			"sprite": 162,
+			"gender": "female",
+			"classes": [],
+			"level": 50
+		},
+		{
+			"id": "uwu_ears",
+			"name": "\"UWU Ears\"",
+			"sprite": 165,
+			"gender": "female",
+			"classes": [],
+			"level": 100
+		},
+		{
+			"id": "top_hat",
+			"name": "Top Hat",
+			"sprite": 180,
+			"gender": "any",
+			"classes": [],
+			"level": 50
+		},
+		{
+			"id": "jingasa",
+			"name": "Jingasa",
+			"sprite": 167,
+			"gender": "any",
+			"classes": [],
+			"level": 125
+		},
+		{
+			"id": "paper_bag",
+			"name": "Paper Bag",
+			"sprite": 187,
+			"gender": "any",
+			"classes": [],
+			"level": 25
+		},
+		{
+			"id": "knight_helmet",
+			"name": "Knight Helmet",
+			"sprite": 37,
+			"gender": "any",
+			"classes": [
+				"knight"
+			],
+			"level": 40
+		},
+		{
+			"id": "skull",
+			"name": "Skull",
+			"sprite": 128,
+			"gender": "any",
+			"classes": [
+				"knight"
+			],
+			"level": 60
+		},
+		{
+			"id": "dragoon_helmet",
+			"name": "Dragoon Helmet",
+			"sprite": 154,
+			"gender": "any",
+			"classes": [
+				"knight"
+			],
+			"level": 75
+		},
+		{
+			"id": "skull_horns",
+			"name": "Broken Revenant Skull",
+			"sprite": 130,
+			"gender": "any",
+			"classes": [
+				"knight"
+			],
+			"level": 100
+		},
+		{
+			"id": "tutonic_helmet",
+			"name": "Tutonic Helmet",
+			"sprite": 182,
+			"gender": "any",
+			"classes": [
+				"knight"
+			],
+			"level": 125
+		},
+		{
+			"id": "barbarian_helmet",
+			"name": "Barbarian Helmet",
+			"sprite": 177,
+			"gender": "any",
+			"classes": [
+				"knight"
+			],
+			"level": 150
+		},
+		{
+			"id": "ranger_hat",
+			"name": "Ranger Helm",
+			"sprite": 43,
+			"gender": "any",
+			"classes": [
+				"ranger"
+			],
+			"level": 20
+		},
+		{
+			"id": "ranger_eyepatch",
+			"name": "Ranger Eyepatch",
+			"sprite": 92,
+			"gender": "any",
+			"classes": [
+				"ranger"
+			],
+			"level": 30
+		},
+		{
+			"id": "bandana",
+			"name": "Bandana",
+			"sprite": 166,
+			"gender": "any",
+			"classes": [
+				"ranger"
+			],
+			"level": 40
+		},
+		{
+			"id": "sheriff_hat",
+			"name": "Sheriff Hat",
+			"sprite": 172,
+			"gender": "any",
+			"classes": [
+				"ranger"
+			],
+			"level": 75
+		},
+		{
+			"id": "pirate_hat",
+			"name": "Pirate Hat",
+			"sprite": 170,
+			"gender": "any",
+			"classes": [
+				"ranger"
+			],
+			"level": 100
+		},
+		{
+			"id": "ranger_cloak",
+			"name": "Ranger Cloak",
+			"sprite": 175,
+			"gender": "any",
+			"classes": [
+				"ranger"
+			],
+			"level": 150
+		},
+		{
+			"id": "shaman_hat",
+			"name": "Turban",
+			"sprite": 124,
+			"gender": "any",
+			"classes": [
+				"shaman"
+			],
+			"level": 20
+		},
+		{
+			"id": "penguin_hat",
+			"name": "Penguin Hat",
+			"sprite": 174,
+			"gender": "any",
+			"classes": [
+				"shaman"
+			],
+			"level": 30
+		},
+		{
+			"id": "cat_hat",
+			"name": "Cat Hat",
+			"sprite": 169,
+			"gender": "any",
+			"classes": [
+				"shaman"
+			],
+			"level": 40
+		},
+		{
+			"id": "dog_hat",
+			"name": "Dog Hat",
+			"sprite": 173,
+			"gender": "any",
+			"classes": [
+				"shaman"
+			],
+			"level": 75
+		},
+		{
+			"id": "frog_hat",
+			"name": "Frog Hat",
+			"sprite": 171,
+			"gender": "any",
+			"classes": [
+				"shaman"
+			],
+			"level": 100
+		},
+		{
+			"id": "phoenix_hat",
+			"name": "Phoenix Hat",
+			"sprite": 168,
+			"gender": "any",
+			"classes": [
+				"shaman"
+			],
+			"level": 150
+		},
+		{
+			"id": "mage_hood",
+			"name": "Mage Hood",
+			"sprite": 12,
+			"gender": "any",
+			"classes": [
+				"mage"
+			],
+			"level": 20
+		},
+		{
+			"id": "horns",
+			"name": "Horns",
+			"sprite": 176,
+			"gender": "any",
+			"classes": [
+				"mage"
+			],
+			"level": 30
+		},
+		{
+			"id": "runic_mask",
+			"name": "Runic Mask",
+			"sprite": 150,
+			"gender": "any",
+			"classes": [
+				"mage"
+			],
+			"level": 40
+		},
+		{
+			"id": "straw_hat",
+			"name": "Straw Hat",
+			"sprite": 178,
+			"gender": "any",
+			"classes": [
+				"mage"
+			],
+			"level": 75
+		},
+		{
+			"id": "mage_hat",
+			"name": "Wizard Hat",
+			"sprite": 44,
+			"gender": "any",
+			"classes": [
+				"mage"
+			],
+			"level": 100
+		},
+		{
+			"id": "knight_squid_helmet",
+			"name": "Full Hood",
+			"sprite": 181,
+			"gender": "any",
+			"classes": [
+				"mage"
+			],
+			"level": 125
+		},
+		{
+			"id": "loki_helmet",
+			"name": "Loki",
+			"sprite": 164,
+			"gender": "any",
+			"classes": [
+				"mage"
+			],
+			"level": 150
+		},
+		{
+			"id": "pumpkin",
+			"name": "Pumpkin Hat",
+			"sprite": 29,
+			"gender": "any",
+			"classes": [],
+			"level": 0
+		}
+	],
+	"bodies": [
+		{
+			"id": "male_knight",
+			"name": "Knight",
+			"sprite": 1,
+			"classes": [
+				"knight"
+			]
+		},
+		{
+			"id": "male_mage",
+			"name": "Mage",
+			"sprite": 2,
+			"classes": [
+				"mage"
+			]
+		},
+		{
+			"id": "male_ranger",
+			"name": "Ranger",
+			"sprite": 3,
+			"classes": [
+				"ranger"
+			]
+		},
+		{
+			"id": "male_shaman",
+			"name": "Shaman",
+			"sprite": 123,
+			"classes": [
+				"shaman"
+			]
+		},
+		{
+			"id": "second_mage",
+			"name": "Alternate Mage Garb",
+			"sprite": 184,
+			"classes": [
+				"mage"
+			]
+		}
+	],
+	"backs": [
+		{
+			"id": "backpack",
+			"name": "Backpack",
+			"sprite": 93,
+			"classes": [],
+			"level": 0,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "royal_cape",
+			"name": "Royal Cape",
+			"sprite": 133,
+			"classes": [],
+			"level": 100,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "wings",
+			"name": "Wings",
+			"sprite": 148,
+			"classes": [],
+			"level": 200,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "defence_100",
+			"name": "Wooden Shield",
+			"sprite": 68,
+			"classes": [],
+			"level": 0,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 50
+		},
+		{
+			"id": "small_gold_shield",
+			"name": "Golden Shield",
+			"sprite": 155,
+			"classes": [],
+			"level": 0,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 100
+		},
+		{
+			"id": "srush_sword",
+			"name": "Red Golden Sword",
+			"sprite": 157,
+			"classes": [
+				"knight"
+			],
+			"level": 0,
+			"melee": 50,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "melee_100",
+			"name": "Dual Swords",
+			"sprite": 110,
+			"classes": [
+				"knight"
+			],
+			"level": 0,
+			"melee": 100,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "distance_50",
+			"name": "Curved Bow",
+			"sprite": 156,
+			"classes": [
+				"ranger"
+			],
+			"level": 0,
+			"melee": 0,
+			"distance": 50,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "distance_100",
+			"name": "Diamond Bow",
+			"sprite": 153,
+			"classes": [
+				"ranger"
+			],
+			"level": 0,
+			"melee": 0,
+			"distance": 100,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "srush_staff",
+			"name": "Lava Staff",
+			"sprite": 158,
+			"classes": [
+				"mage",
+				"shaman"
+			],
+			"level": 0,
+			"melee": 0,
+			"distance": 0,
+			"magic": 50,
+			"defence": 0
+		},
+		{
+			"id": "magic_100",
+			"name": "Fairy Blade",
+			"sprite": 140,
+			"classes": [
+				"mage",
+				"shaman"
+			],
+			"level": 0,
+			"melee": 0,
+			"distance": 0,
+			"magic": 100,
+			"defence": 0
+		},
+		{
+			"id": "wooden_sword",
+			"name": "Wooden Sword",
+			"sprite": 99,
+			"classes": [
+				"knight"
+			],
+			"level": 10,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "axe",
+			"name": "Axe",
+			"sprite": 109,
+			"classes": [
+				"knight"
+			],
+			"level": 20,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "sword",
+			"name": "Sword",
+			"sprite": 106,
+			"classes": [
+				"knight"
+			],
+			"level": 30,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "pike",
+			"name": "Pike",
+			"sprite": 129,
+			"classes": [
+				"knight"
+			],
+			"level": 40,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "classic_sword",
+			"name": "Classic Sword",
+			"sprite": 38,
+			"classes": [
+				"knight"
+			],
+			"level": 50,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "red_hilted_sword",
+			"name": "Red Hilted Sword",
+			"sprite": 135,
+			"classes": [
+				"knight"
+			],
+			"level": 60,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "classic_axe",
+			"name": "Classic Axe",
+			"sprite": 39,
+			"classes": [
+				"knight"
+			],
+			"level": 70,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "blue_angled_sword",
+			"name": "Blue Angled Sword",
+			"sprite": 136,
+			"classes": [
+				"knight"
+			],
+			"level": 80,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "golden_sword",
+			"name": "Golden Sword",
+			"sprite": 95,
+			"classes": [
+				"knight"
+			],
+			"level": 90,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "golden_axe",
+			"name": "Golden Axe",
+			"sprite": 96,
+			"classes": [
+				"knight"
+			],
+			"level": 100,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "royal_shield",
+			"name": "Royal Shield",
+			"sprite": 132,
+			"classes": [
+				"knight"
+			],
+			"level": 100,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "demonic_sword",
+			"name": "Demonic Sword",
+			"sprite": 151,
+			"classes": [
+				"knight"
+			],
+			"level": 110,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "retribution_axe",
+			"name": "Retribution Axe",
+			"sprite": 142,
+			"classes": [
+				"knight"
+			],
+			"level": 120,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "giant_sword",
+			"name": "Giant Sword",
+			"sprite": 186,
+			"classes": [
+				"knight"
+			],
+			"level": 130,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "purple_axe",
+			"name": "Purple Axe",
+			"sprite": 131,
+			"classes": [
+				"knight"
+			],
+			"level": 150,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "giant_paladin_shield",
+			"name": "Giant Paladin Shield",
+			"sprite": 146,
+			"classes": [
+				"knight"
+			],
+			"level": 175,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "bow",
+			"name": "Bow",
+			"sprite": 108,
+			"classes": [
+				"ranger"
+			],
+			"level": 10,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "longbow",
+			"name": "Longbow",
+			"sprite": 105,
+			"classes": [
+				"ranger"
+			],
+			"level": 20,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "classic_bow",
+			"name": "Classic Bow",
+			"sprite": 40,
+			"classes": [
+				"ranger"
+			],
+			"level": 30,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "large_pretty_bow",
+			"name": "Large Pretty Bow",
+			"sprite": 102,
+			"classes": [
+				"ranger"
+			],
+			"level": 50,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "blue_bow",
+			"name": "Blue Bow",
+			"sprite": 137,
+			"classes": [
+				"ranger"
+			],
+			"level": 60,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "crossbow",
+			"name": "Crossbow",
+			"sprite": 103,
+			"classes": [
+				"ranger"
+			],
+			"level": 70,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "red_bow",
+			"name": "Red Bow",
+			"sprite": 143,
+			"classes": [
+				"ranger"
+			],
+			"level": 80,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "ironbark_bow",
+			"name": "Ironbark Bow",
+			"sprite": 144,
+			"classes": [
+				"ranger"
+			],
+			"level": 90,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "golden_bow",
+			"name": "Golden Bow",
+			"sprite": 97,
+			"classes": [
+				"ranger"
+			],
+			"level": 100,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "shiny_bow",
+			"name": "Shiny Bow",
+			"sprite": 185,
+			"classes": [
+				"ranger"
+			],
+			"level": 110,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "angelic_bow",
+			"name": "Angelic Bow",
+			"sprite": 149,
+			"classes": [
+				"ranger"
+			],
+			"level": 125,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "silver_crossbow",
+			"name": "Silver Crossbow",
+			"sprite": 98,
+			"classes": [
+				"ranger"
+			],
+			"level": 150,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "stick",
+			"name": "Stick",
+			"sprite": 107,
+			"classes": [
+				"mage",
+				"shaman"
+			],
+			"level": 10,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "wooden_staff",
+			"name": "Wooden Staff",
+			"sprite": 101,
+			"classes": [
+				"mage",
+				"shaman"
+			],
+			"level": 20,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "classic_staff",
+			"name": "Classic Staff",
+			"sprite": 41,
+			"classes": [
+				"mage",
+				"shaman"
+			],
+			"level": 30,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "ice_staff",
+			"name": "Ice Staff",
+			"sprite": 100,
+			"classes": [
+				"mage",
+				"shaman"
+			],
+			"level": 40,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "blue_staff",
+			"name": "Blue Staff",
+			"sprite": 138,
+			"classes": [
+				"mage",
+				"shaman"
+			],
+			"level": 50,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "red_staff",
+			"name": "Red Staff",
+			"sprite": 139,
+			"classes": [
+				"mage",
+				"shaman"
+			],
+			"level": 60,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "golden_staff",
+			"name": "Golden Staff",
+			"sprite": 94,
+			"classes": [
+				"mage",
+				"shaman"
+			],
+			"level": 70,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "broom",
+			"name": "Broom",
+			"sprite": 183,
+			"classes": [
+				"mage",
+				"shaman"
+			],
+			"level": 80,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "decorative_staff",
+			"name": "Decorative Staff",
+			"sprite": 141,
+			"classes": [
+				"mage",
+				"shaman"
+			],
+			"level": 90,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "fire_staff",
+			"name": "Ruby Staff",
+			"sprite": 104,
+			"classes": [
+				"mage"
+			],
+			"level": 100,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "shaman_rod",
+			"name": "Shaman Rod",
+			"sprite": 145,
+			"classes": [
+				"shaman"
+			],
+			"level": 100,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		},
+		{
+			"id": "evil_purple_staff",
+			"name": "Evil Purple Staff",
+			"sprite": 147,
+			"classes": [
+				"mage",
+				"shaman"
+			],
+			"level": 150,
+			"melee": 0,
+			"distance": 0,
+			"magic": 0,
+			"defence": 0
+		}
+	]
+}

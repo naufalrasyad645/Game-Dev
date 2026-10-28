@@ -1,0 +1,22 @@
+class_name Members
+## Team member data, shared by client and server. Edit shared/data/members.json, not this file.
+
+const PATH := "res://shared/data/members.json"
+## Static member entities use negative ids so they never collide with network peer ids (always >= 1).
+const ENTITY_ID_BASE := -100
+
+
+static func load_all() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	if parsed is Array:
+		for entry: Variant in parsed:
+			if entry is Dictionary:
+				result.append(entry)
+	else:
+		push_error("members.json is missing or not a JSON array: %s" % PATH)
+	return result
+
+
+static func entity_id(index: int) -> int:
+	return ENTITY_ID_BASE - index

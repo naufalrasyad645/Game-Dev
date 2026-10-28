@@ -1,0 +1,180 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://client/ui/hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://client/ui/pinned_panel.tscn" id="2_panel"]
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="TopLeft" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 126.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Buffs" type="HBoxContainer" parent="TopLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Party" type="VBoxContainer" parent="TopLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TargetFrame" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.0
+offset_top = 6.0
+offset_right = 70.0
+offset_bottom = 30.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Lines" type="VBoxContainer" parent="TargetFrame"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TargetName" type="Label" parent="TargetFrame/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Target"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="TargetHp" type="ProgressBar" parent="TargetFrame/Lines"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="NetPlate" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 30.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Lines" type="VBoxContainer" parent="NetPlate"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="NetState" type="Label" parent="NetPlate/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 1, 0.6, 1)
+text = "SOLO"
+horizontal_alignment = 2
+
+[node name="Players" type="Label" parent="NetPlate/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Players: 1"
+horizontal_alignment = 2
+
+[node name="BottomLeft" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = -6.0
+offset_right = 176.0
+offset_bottom = -6.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="ChatLog" type="VBoxContainer" parent="BottomLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="ChatInput" type="LineEdit" parent="BottomLeft"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+placeholder_text = "Enter send / Esc cancel"
+
+[node name="Hint" type="Label" parent="BottomLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.78, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+text = "WASD/Arrows move | Shift run | Space attack
+Tab target | X sit | E interact | Enter chat | Esc back"
+
+[node name="Vitals" type="PanelContainer" parent="BottomLeft"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Lines" type="VBoxContainer" parent="BottomLeft/Vitals"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Identity" type="Label" parent="BottomLeft/Vitals/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.45, 1)
+text = "You are"
+clip_text = true
+
+[node name="LevelLine" type="Label" parent="BottomLeft/Vitals/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.85, 1, 1)
+text = "Lv 1"
+
+[node name="MpBar" type="ProgressBar" parent="BottomLeft/Vitals/Lines"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="HpBar" type="ProgressBar" parent="BottomLeft/Vitals/Lines"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="XpBar" type="ProgressBar" parent="BottomLeft/Vitals/Lines"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="PinnedPanel" parent="." instance=ExtResource("2_panel")]
+unique_name_in_owner = true
+layout_mode = 1

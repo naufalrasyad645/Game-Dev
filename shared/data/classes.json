@@ -1,0 +1,30 @@
+{
+	"knight": {
+		"name": "Knight", "role": "The tank: most health, heavy gear and shields, must stand next to its target.",
+		"icon": "knight", "stamina_per_level": 3, "spirit_per_level": 1, "hp_regen": 10, "mana_regen": 5,
+		"resist": {"physical": 0.15, "holy": 0.10},
+		"skill_factors": {"melee": 1.25, "distance": 10.0, "magic": 3075.0, "defence": 0.75},
+		"starter": [["spiked_club", 1], ["wooden_shield", 1], ["cloth_shirt", 1]]
+	},
+	"ranger": {
+		"name": "Ranger", "role": "Consistent ranged damage and above-average survivability; arrows can miss and be blocked.",
+		"icon": "rogue", "stamina_per_level": 2, "spirit_per_level": 2, "hp_regen": 5, "mana_regen": 5,
+		"resist": {"nature": 0.15},
+		"skill_factors": {"melee": 10.0, "distance": 1.0, "magic": 310.0, "defence": 1.0},
+		"starter": [["wooden_bow", 1], ["wooden_arrow", 1000]]
+	},
+	"mage": {
+		"name": "Mage", "role": "The highest burst damage and very low survivability; magic never misses.",
+		"icon": "mage", "stamina_per_level": 1, "spirit_per_level": 3, "hp_regen": 5, "mana_regen": 10,
+		"resist": {"fire": 0.10, "ice": 0.10, "energy": 0.10, "death": 0.25, "mana": 0.25},
+		"skill_factors": {"melee": 10.0, "distance": 10.0, "magic": 0.8, "defence": 1.5},
+		"starter": [["warped_staff", 1]]
+	},
+	"shaman": {
+		"name": "Shaman", "role": "Runes like a mage, but every spell heals; much better survivability, little sustained damage.",
+		"icon": "shaman", "stamina_per_level": 1, "spirit_per_level": 3, "hp_regen": 5, "mana_regen": 10,
+		"resist": {"physical": 0.10, "nature": 0.10, "death": 0.25, "holy": 0.10, "mana": 0.25},
+		"skill_factors": {"melee": 1.25, "distance": 10.0, "magic": 1.0, "defence": 1.25},
+		"starter": [["cracked_rod", 1]]
+	}
+}

@@ -1,0 +1,10343 @@
+{
+	"primitive_sword": {
+		"name": "Primitive Sword",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "sword-0",
+		"weight": 20,
+		"level": 0,
+		"stamina": 1,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 70,
+		"price": 600,
+		"weapon": "sword",
+		"attack": 4,
+		"skill_req": {
+			"melee": 15
+		},
+		"element": "physical",
+		"needs_ammo": false,
+		"sold": true
+	},
+	"spiked_sword": {
+		"name": "Spiked Sword",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "sword-18",
+		"weight": 20,
+		"level": 0,
+		"stamina": 2,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 225,
+		"weapon": "sword",
+		"attack": 5,
+		"skill_req": {
+			"melee": 20
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"knight_sword": {
+		"name": "Knight Sword",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "sword-2",
+		"weight": 20,
+		"level": 0,
+		"stamina": 3,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 400,
+		"weapon": "sword",
+		"attack": 6,
+		"skill_req": {
+			"melee": 30
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"elven_sword": {
+		"name": "Elven Sword",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "sword-11",
+		"weight": 20,
+		"level": 0,
+		"stamina": 4,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 625,
+		"weapon": "sword",
+		"attack": 7,
+		"skill_req": {
+			"melee": 40
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"paladin_sword": {
+		"name": "Paladin Sword",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "sword-3",
+		"weight": 20,
+		"level": 0,
+		"stamina": 5,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 900,
+		"weapon": "sword",
+		"attack": 8,
+		"skill_req": {
+			"melee": 50
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"talon": {
+		"name": "Talon",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "sword-5",
+		"weight": 20,
+		"level": 0,
+		"stamina": 6,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1225,
+		"weapon": "sword",
+		"attack": 9,
+		"skill_req": {
+			"melee": 60
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"vindicator": {
+		"name": "Vindicator",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "sword-6",
+		"weight": 20,
+		"level": 0,
+		"stamina": 7,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 1600,
+		"weapon": "sword",
+		"attack": 10,
+		"skill_req": {
+			"melee": 70
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"banisher": {
+		"name": "Banisher",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "sword-8",
+		"weight": 20,
+		"level": 0,
+		"stamina": 8,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2025,
+		"weapon": "sword",
+		"attack": 11,
+		"skill_req": {
+			"melee": 80
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"midnight": {
+		"name": "Midnight",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "sword-9",
+		"weight": 20,
+		"level": 0,
+		"stamina": 9,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 2500,
+		"weapon": "sword",
+		"attack": 12,
+		"skill_req": {
+			"melee": 90
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"armageddon": {
+		"name": "Armageddon",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "sword-23",
+		"weight": 20,
+		"level": 0,
+		"stamina": 10,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3025,
+		"weapon": "sword",
+		"attack": 13,
+		"skill_req": {
+			"melee": 100
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"training_club": {
+		"name": "Training Club",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "club-0",
+		"weight": 20,
+		"level": 0,
+		"stamina": 0,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 0,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 0,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 40,
+		"price": 400,
+		"weapon": "mace",
+		"attack": 1,
+		"skill_req": {
+			"melee": 0
+		},
+		"element": "physical",
+		"needs_ammo": false,
+		"sold": true
+	},
+	"spiked_club": {
+		"name": "Spiked Club",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "club-1",
+		"weight": 20,
+		"level": 0,
+		"stamina": 0,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 0,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 0,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 40,
+		"price": 200,
+		"weapon": "mace",
+		"attack": 3,
+		"skill_req": {
+			"melee": 0
+		},
+		"element": "physical",
+		"needs_ammo": false,
+		"sold": true
+	},
+	"iron_sceptre": {
+		"name": "Iron Sceptre",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "club-2",
+		"weight": 20,
+		"level": 0,
+		"stamina": 1,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 70,
+		"price": 100,
+		"weapon": "mace",
+		"attack": 4,
+		"skill_req": {
+			"melee": 15
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"morning_star": {
+		"name": "Morning Star",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "club-10",
+		"weight": 20,
+		"level": 0,
+		"stamina": 2,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 225,
+		"weapon": "mace",
+		"attack": 5,
+		"skill_req": {
+			"melee": 20
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"heavy_mace": {
+		"name": "Heavy Mace",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "club-15",
+		"weight": 20,
+		"level": 0,
+		"stamina": 3,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 400,
+		"weapon": "mace",
+		"attack": 6,
+		"skill_req": {
+			"melee": 30
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"giant_smasher": {
+		"name": "Giant Smasher",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "club-12",
+		"weight": 20,
+		"level": 0,
+		"stamina": 4,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 625,
+		"weapon": "mace",
+		"attack": 7,
+		"skill_req": {
+			"melee": 40
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"paladin_hammer": {
+		"name": "Paladin Hammer",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "club-13",
+		"weight": 20,
+		"level": 0,
+		"stamina": 5,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 900,
+		"weapon": "mace",
+		"attack": 8,
+		"skill_req": {
+			"melee": 50
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"hells_teeth": {
+		"name": "Hell's Teeth",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "club-23",
+		"weight": 20,
+		"level": 0,
+		"stamina": 6,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1225,
+		"weapon": "mace",
+		"attack": 9,
+		"skill_req": {
+			"melee": 60
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"chaos_mace": {
+		"name": "Chaos Mace",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "club-28",
+		"weight": 20,
+		"level": 0,
+		"stamina": 7,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 1600,
+		"weapon": "mace",
+		"attack": 10,
+		"skill_req": {
+			"melee": 70
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"punisher": {
+		"name": "Punisher",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "club-16",
+		"weight": 20,
+		"level": 0,
+		"stamina": 8,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2025,
+		"weapon": "mace",
+		"attack": 11,
+		"skill_req": {
+			"melee": 80
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"justice": {
+		"name": "Justice",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "club-24",
+		"weight": 20,
+		"level": 0,
+		"stamina": 9,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 2500,
+		"weapon": "mace",
+		"attack": 12,
+		"skill_req": {
+			"melee": 90
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"mercy": {
+		"name": "Mercy",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "club-20",
+		"weight": 20,
+		"level": 0,
+		"stamina": 10,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3025,
+		"weapon": "mace",
+		"attack": 13,
+		"skill_req": {
+			"melee": 100
+		},
+		"element": "physical",
+		"needs_ammo": false
+	},
+	"training_bow": {
+		"name": "Training Bow",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "bow-0",
+		"weight": 20,
+		"level": 0,
+		"stamina": 0,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 0,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 0,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 40,
+		"price": 400,
+		"weapon": "bow",
+		"attack": 1,
+		"skill_req": {
+			"distance": 0
+		},
+		"element": "physical",
+		"needs_ammo": true,
+		"sold": true
+	},
+	"wooden_bow": {
+		"name": "Wooden Bow",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "bow-1",
+		"weight": 20,
+		"level": 0,
+		"stamina": 0,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 0,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 0,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 40,
+		"price": 200,
+		"weapon": "bow",
+		"attack": 3,
+		"skill_req": {
+			"distance": 0
+		},
+		"element": "physical",
+		"needs_ammo": true,
+		"sold": true
+	},
+	"primitive_bow": {
+		"name": "Primitive Bow",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "bow-2",
+		"weight": 20,
+		"level": 0,
+		"stamina": 1,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 70,
+		"price": 600,
+		"weapon": "bow",
+		"attack": 4,
+		"skill_req": {
+			"distance": 15
+		},
+		"element": "physical",
+		"needs_ammo": true,
+		"sold": true
+	},
+	"soldier_bow": {
+		"name": "Soldier Bow",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "bow-3",
+		"weight": 20,
+		"level": 0,
+		"stamina": 2,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 225,
+		"weapon": "bow",
+		"attack": 5,
+		"skill_req": {
+			"distance": 20
+		},
+		"element": "physical",
+		"needs_ammo": true
+	},
+	"elven_bow": {
+		"name": "Elven Bow",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "bow-4",
+		"weight": 20,
+		"level": 0,
+		"stamina": 3,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 400,
+		"weapon": "bow",
+		"attack": 6,
+		"skill_req": {
+			"distance": 30
+		},
+		"element": "physical",
+		"needs_ammo": true
+	},
+	"skeletal_bow": {
+		"name": "Skeletal Bow",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "bow-5",
+		"weight": 20,
+		"level": 0,
+		"stamina": 4,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 625,
+		"weapon": "bow",
+		"attack": 7,
+		"skill_req": {
+			"distance": 40
+		},
+		"element": "physical",
+		"needs_ammo": true
+	},
+	"orcish_bow": {
+		"name": "Orcish Bow",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "bow-6",
+		"weight": 20,
+		"level": 0,
+		"stamina": 5,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 900,
+		"weapon": "bow",
+		"attack": 8,
+		"skill_req": {
+			"distance": 50
+		},
+		"element": "physical",
+		"needs_ammo": true
+	},
+	"demon_bow": {
+		"name": "Demon Bow",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "bow-7",
+		"weight": 20,
+		"level": 0,
+		"stamina": 6,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1225,
+		"weapon": "bow",
+		"attack": 9,
+		"skill_req": {
+			"distance": 60
+		},
+		"element": "physical",
+		"needs_ammo": true
+	},
+	"pearl_bow": {
+		"name": "Pearl Bow",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "bow-8",
+		"weight": 20,
+		"level": 0,
+		"stamina": 7,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 1600,
+		"weapon": "bow",
+		"attack": 10,
+		"skill_req": {
+			"distance": 70
+		},
+		"element": "physical",
+		"needs_ammo": true
+	},
+	"tempest": {
+		"name": "Tempest",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "bow-9",
+		"weight": 20,
+		"level": 0,
+		"stamina": 8,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2025,
+		"weapon": "bow",
+		"attack": 11,
+		"skill_req": {
+			"distance": 80
+		},
+		"element": "physical",
+		"needs_ammo": true
+	},
+	"ironbark": {
+		"name": "Ironbark",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "bow-10",
+		"weight": 20,
+		"level": 0,
+		"stamina": 9,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 2500,
+		"weapon": "bow",
+		"attack": 12,
+		"skill_req": {
+			"distance": 90
+		},
+		"element": "physical",
+		"needs_ammo": true
+	},
+	"silence": {
+		"name": "Silence",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "bow-11",
+		"weight": 20,
+		"level": 0,
+		"stamina": 10,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3025,
+		"weapon": "bow",
+		"attack": 13,
+		"skill_req": {
+			"distance": 100
+		},
+		"element": "physical",
+		"needs_ammo": true
+	},
+	"steel_axe": {
+		"name": "Steel Axe",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "axe-1",
+		"weight": 30,
+		"level": 0,
+		"stamina": 2,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 70,
+		"price": 225,
+		"weapon": "axe",
+		"attack": 5,
+		"skill_req": {
+			"melee": 15
+		},
+		"element": "physical",
+		"defence_penalty": -20,
+		"two_handed": true
+	},
+	"harvest_scythe": {
+		"name": "Harvest Scythe",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "axe-3",
+		"weight": 30,
+		"level": 0,
+		"stamina": 4,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 625,
+		"weapon": "axe",
+		"attack": 6,
+		"skill_req": {
+			"melee": 20
+		},
+		"element": "physical",
+		"defence_penalty": -24,
+		"two_handed": true
+	},
+	"executioner": {
+		"name": "Executioner",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "axe-2",
+		"weight": 30,
+		"level": 0,
+		"stamina": 6,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 1225,
+		"weapon": "axe",
+		"attack": 7,
+		"skill_req": {
+			"melee": 30
+		},
+		"element": "physical",
+		"defence_penalty": -28,
+		"two_handed": true
+	},
+	"imperial_axe": {
+		"name": "Imperial Axe",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "axe-11",
+		"weight": 30,
+		"level": 0,
+		"stamina": 8,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 24,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 2025,
+		"weapon": "axe",
+		"attack": 8,
+		"skill_req": {
+			"melee": 40
+		},
+		"element": "physical",
+		"defence_penalty": -32,
+		"two_handed": true
+	},
+	"forest_axe": {
+		"name": "Forest Axe",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "axe-16",
+		"weight": 30,
+		"level": 0,
+		"stamina": 10,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 30,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 3025,
+		"weapon": "axe",
+		"attack": 9,
+		"skill_req": {
+			"melee": 50
+		},
+		"element": "physical",
+		"defence_penalty": -36,
+		"two_handed": true
+	},
+	"warlord_axe": {
+		"name": "Warlord Axe",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "axe-6",
+		"weight": 30,
+		"level": 0,
+		"stamina": 12,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 36,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 12,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 4225,
+		"weapon": "axe",
+		"attack": 10,
+		"skill_req": {
+			"melee": 60
+		},
+		"element": "physical",
+		"defence_penalty": -40,
+		"two_handed": true
+	},
+	"ancient_axe": {
+		"name": "Ancient Axe",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "axe-19",
+		"weight": 30,
+		"level": 0,
+		"stamina": 14,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 42,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 14,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 5625,
+		"weapon": "axe",
+		"attack": 11,
+		"skill_req": {
+			"melee": 70
+		},
+		"element": "physical",
+		"defence_penalty": -44,
+		"two_handed": true
+	},
+	"retribution": {
+		"name": "Retribution",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "axe-9",
+		"weight": 30,
+		"level": 0,
+		"stamina": 16,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 48,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 16,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 7225,
+		"weapon": "axe",
+		"attack": 12,
+		"skill_req": {
+			"melee": 80
+		},
+		"element": "physical",
+		"defence_penalty": -48,
+		"two_handed": true
+	},
+	"pacifier": {
+		"name": "Pacifier",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "axe-5",
+		"weight": 30,
+		"level": 0,
+		"stamina": 18,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 54,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 18,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 9025,
+		"weapon": "axe",
+		"attack": 13,
+		"skill_req": {
+			"melee": 90
+		},
+		"element": "physical",
+		"defence_penalty": -52,
+		"two_handed": true
+	},
+	"nullifier": {
+		"name": "Nullifier",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "axe-10",
+		"weight": 30,
+		"level": 0,
+		"stamina": 20,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 60,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 20,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 11025,
+		"weapon": "axe",
+		"attack": 14,
+		"skill_req": {
+			"melee": 100
+		},
+		"element": "physical",
+		"defence_penalty": -56,
+		"two_handed": true
+	},
+	"training_staff": {
+		"name": "Training Staff",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "staff-25",
+		"weight": 25,
+		"level": 0,
+		"stamina": 0,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 0,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 0,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 40,
+		"price": 400,
+		"weapon": "staff",
+		"attack": 1,
+		"skill_req": {
+			"magic": 0
+		},
+		"element": "mana",
+		"mana_per_shot": 0,
+		"sold": true
+	},
+	"warped_staff": {
+		"name": "Warped Staff",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "staff-0",
+		"weight": 25,
+		"level": 0,
+		"stamina": 0,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 0,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 0,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 40,
+		"price": 200,
+		"weapon": "staff",
+		"attack": 3,
+		"skill_req": {
+			"magic": 0
+		},
+		"element": "mana",
+		"mana_per_shot": 1,
+		"sold": true
+	},
+	"amber_staff": {
+		"name": "Amber Staff",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "staff-7",
+		"weight": 25,
+		"level": 0,
+		"stamina": 1,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 70,
+		"price": 600,
+		"weapon": "staff",
+		"attack": 4,
+		"skill_req": {
+			"magic": 15
+		},
+		"element": "mana",
+		"mana_per_shot": 2,
+		"sold": true
+	},
+	"crystal_staff": {
+		"name": "Crystal Staff",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "staff-6",
+		"weight": 25,
+		"level": 0,
+		"stamina": 2,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 225,
+		"weapon": "staff",
+		"attack": 5,
+		"skill_req": {
+			"magic": 20
+		},
+		"element": "mana",
+		"mana_per_shot": 3
+	},
+	"spirit_staff": {
+		"name": "Spirit Staff",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "staff-16",
+		"weight": 25,
+		"level": 0,
+		"stamina": 3,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 400,
+		"weapon": "staff",
+		"attack": 6,
+		"skill_req": {
+			"magic": 30
+		},
+		"element": "mana",
+		"mana_per_shot": 4
+	},
+	"fire_staff": {
+		"name": "Fire Staff",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "staff-12",
+		"weight": 25,
+		"level": 0,
+		"stamina": 4,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 625,
+		"weapon": "staff",
+		"attack": 7,
+		"skill_req": {
+			"magic": 40
+		},
+		"element": "mana",
+		"mana_per_shot": 5
+	},
+	"golden_staff": {
+		"name": "Golden Staff",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "staff-13",
+		"weight": 25,
+		"level": 0,
+		"stamina": 5,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 900,
+		"weapon": "staff",
+		"attack": 8,
+		"skill_req": {
+			"magic": 50
+		},
+		"element": "mana",
+		"mana_per_shot": 6
+	},
+	"nightmare_staff": {
+		"name": "Nightmare Staff",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "staff-14",
+		"weight": 25,
+		"level": 0,
+		"stamina": 6,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1225,
+		"weapon": "staff",
+		"attack": 9,
+		"skill_req": {
+			"magic": 60
+		},
+		"element": "mana",
+		"mana_per_shot": 7
+	},
+	"mana_staff": {
+		"name": "Mana Staff",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "staff-10",
+		"weight": 25,
+		"level": 0,
+		"stamina": 7,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 1600,
+		"weapon": "staff",
+		"attack": 10,
+		"skill_req": {
+			"magic": 70
+		},
+		"element": "mana",
+		"mana_per_shot": 8
+	},
+	"truth": {
+		"name": "Truth",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "staff-17",
+		"weight": 25,
+		"level": 0,
+		"stamina": 8,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2025,
+		"weapon": "staff",
+		"attack": 11,
+		"skill_req": {
+			"magic": 80
+		},
+		"element": "mana",
+		"mana_per_shot": 9
+	},
+	"purity": {
+		"name": "Purity",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "staff-21",
+		"weight": 25,
+		"level": 0,
+		"stamina": 9,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 2500,
+		"weapon": "staff",
+		"attack": 12,
+		"skill_req": {
+			"magic": 90
+		},
+		"element": "mana",
+		"mana_per_shot": 10
+	},
+	"creation": {
+		"name": "Creation",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "staff-19",
+		"weight": 25,
+		"level": 0,
+		"stamina": 10,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3025,
+		"weapon": "staff",
+		"attack": 13,
+		"skill_req": {
+			"magic": 100
+		},
+		"element": "mana",
+		"mana_per_shot": 11
+	},
+	"cracked_rod": {
+		"name": "Cracked Rod",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "rod-0",
+		"weight": 20,
+		"level": 0,
+		"stamina": 0,
+		"primary": [
+			"stamina"
+		],
+		"max_primary": 0,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 0,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 40,
+		"price": 200,
+		"weapon": "rod",
+		"attack": 3,
+		"skill_req": {
+			"magic": 0
+		},
+		"element": "nature",
+		"mana_per_shot": 1,
+		"sold": true
+	},
+	"nature_rod": {
+		"name": "Nature Rod",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "rod-3",
+		"weight": 20,
+		"level": 0,
+		"stamina": 1,
+		"primary": [
+			"stamina"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 70,
+		"price": 600,
+		"weapon": "rod",
+		"attack": 4,
+		"skill_req": {
+			"magic": 15
+		},
+		"element": "nature",
+		"mana_per_shot": 2,
+		"sold": true
+	},
+	"earth_rod": {
+		"name": "Earth Rod",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "rod-4",
+		"weight": 20,
+		"level": 0,
+		"stamina": 2,
+		"primary": [
+			"stamina"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 225,
+		"weapon": "rod",
+		"attack": 5,
+		"skill_req": {
+			"magic": 20
+		},
+		"element": "nature",
+		"mana_per_shot": 3
+	},
+	"jungle_rod": {
+		"name": "Jungle Rod",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "rod-1",
+		"weight": 20,
+		"level": 0,
+		"stamina": 3,
+		"primary": [
+			"stamina"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 400,
+		"weapon": "rod",
+		"attack": 6,
+		"skill_req": {
+			"magic": 30
+		},
+		"element": "nature",
+		"mana_per_shot": 4
+	},
+	"dead_rod": {
+		"name": "Dead Rod",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "rod-7",
+		"weight": 20,
+		"level": 0,
+		"stamina": 4,
+		"primary": [
+			"stamina"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 625,
+		"weapon": "rod",
+		"attack": 7,
+		"skill_req": {
+			"magic": 40
+		},
+		"element": "nature",
+		"mana_per_shot": 5
+	},
+	"emerald_rod": {
+		"name": "Emerald Rod",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "rod-6",
+		"weight": 20,
+		"level": 0,
+		"stamina": 5,
+		"primary": [
+			"stamina"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 900,
+		"weapon": "rod",
+		"attack": 8,
+		"skill_req": {
+			"magic": 50
+		},
+		"element": "nature",
+		"mana_per_shot": 6
+	},
+	"life_rod": {
+		"name": "Life Rod",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "rod-5",
+		"weight": 20,
+		"level": 0,
+		"stamina": 6,
+		"primary": [
+			"stamina"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1225,
+		"weapon": "rod",
+		"attack": 9,
+		"skill_req": {
+			"magic": 60
+		},
+		"element": "nature",
+		"mana_per_shot": 7
+	},
+	"holy_rod": {
+		"name": "Holy Rod",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "rod-11",
+		"weight": 20,
+		"level": 0,
+		"stamina": 7,
+		"primary": [
+			"stamina"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 1600,
+		"weapon": "rod",
+		"attack": 10,
+		"skill_req": {
+			"magic": 70
+		},
+		"element": "nature",
+		"mana_per_shot": 8
+	},
+	"shade": {
+		"name": "Shade",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "rod-10",
+		"weight": 20,
+		"level": 0,
+		"stamina": 8,
+		"primary": [
+			"stamina"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2025,
+		"weapon": "rod",
+		"attack": 11,
+		"skill_req": {
+			"magic": 80
+		},
+		"element": "nature",
+		"mana_per_shot": 9
+	},
+	"daylight": {
+		"name": "Daylight",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "rod-9",
+		"weight": 20,
+		"level": 0,
+		"stamina": 9,
+		"primary": [
+			"stamina"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 2500,
+		"weapon": "rod",
+		"attack": 12,
+		"skill_req": {
+			"magic": 90
+		},
+		"element": "nature",
+		"mana_per_shot": 10
+	},
+	"peace": {
+		"name": "Peace",
+		"category": "weapon",
+		"slot": "main_hand",
+		"icon": "rod-8",
+		"weight": 20,
+		"level": 0,
+		"stamina": 10,
+		"primary": [
+			"stamina"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3025,
+		"weapon": "rod",
+		"attack": 13,
+		"skill_req": {
+			"magic": 100
+		},
+		"element": "nature",
+		"mana_per_shot": 11
+	},
+	"wooden_shield": {
+		"name": "Wooden Shield",
+		"category": "shield",
+		"slot": "off_hand",
+		"icon": "shield-0",
+		"weight": 25,
+		"level": 0,
+		"stamina": 0,
+		"primary": [
+			"defence"
+		],
+		"max_primary": 0,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 0,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 40,
+		"price": 200,
+		"skill_req": {
+			"defence": 0
+		},
+		"block": 0.1,
+		"sold": true
+	},
+	"reinforced_shield": {
+		"name": "Reinforced Shield",
+		"category": "shield",
+		"slot": "off_hand",
+		"icon": "shield-1",
+		"weight": 25,
+		"level": 0,
+		"stamina": 1,
+		"primary": [
+			"defence"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 70,
+		"price": 100,
+		"skill_req": {
+			"defence": 15
+		},
+		"block": 0.1
+	},
+	"copper_shield": {
+		"name": "Copper Shield",
+		"category": "shield",
+		"slot": "off_hand",
+		"icon": "shield-2",
+		"weight": 25,
+		"level": 0,
+		"stamina": 2,
+		"primary": [
+			"defence"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 225,
+		"skill_req": {
+			"defence": 20
+		},
+		"block": 0.1
+	},
+	"plate_shield": {
+		"name": "Plate Shield",
+		"category": "shield",
+		"slot": "off_hand",
+		"icon": "shield-3",
+		"weight": 25,
+		"level": 0,
+		"stamina": 3,
+		"primary": [
+			"defence"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 400,
+		"skill_req": {
+			"defence": 30
+		},
+		"block": 0.1
+	},
+	"soldier_shield": {
+		"name": "Soldier Shield",
+		"category": "shield",
+		"slot": "off_hand",
+		"icon": "shield-4",
+		"weight": 25,
+		"level": 0,
+		"stamina": 4,
+		"primary": [
+			"defence"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 625,
+		"skill_req": {
+			"defence": 40
+		},
+		"block": 0.1
+	},
+	"silver_shield": {
+		"name": "Silver Shield",
+		"category": "shield",
+		"slot": "off_hand",
+		"icon": "shield-5",
+		"weight": 25,
+		"level": 0,
+		"stamina": 5,
+		"primary": [
+			"defence"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 900,
+		"skill_req": {
+			"defence": 50
+		},
+		"block": 0.1
+	},
+	"platinum_shield": {
+		"name": "Platinum Shield",
+		"category": "shield",
+		"slot": "off_hand",
+		"icon": "shield-6",
+		"weight": 25,
+		"level": 0,
+		"stamina": 6,
+		"primary": [
+			"defence"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1225,
+		"skill_req": {
+			"defence": 60
+		},
+		"block": 0.1
+	},
+	"emerald_shield": {
+		"name": "Emerald Shield",
+		"category": "shield",
+		"slot": "off_hand",
+		"icon": "shield-7",
+		"weight": 25,
+		"level": 0,
+		"stamina": 7,
+		"primary": [
+			"defence"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 1600,
+		"skill_req": {
+			"defence": 70
+		},
+		"block": 0.1
+	},
+	"granite_shield": {
+		"name": "Granite Shield",
+		"category": "shield",
+		"slot": "off_hand",
+		"icon": "shield-8",
+		"weight": 25,
+		"level": 0,
+		"stamina": 8,
+		"primary": [
+			"defence"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2025,
+		"skill_req": {
+			"defence": 80
+		},
+		"block": 0.1
+	},
+	"golden_shield": {
+		"name": "Golden Shield",
+		"category": "shield",
+		"slot": "off_hand",
+		"icon": "shield-9",
+		"weight": 25,
+		"level": 0,
+		"stamina": 9,
+		"primary": [
+			"defence"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 2500,
+		"skill_req": {
+			"defence": 90
+		},
+		"block": 0.1
+	},
+	"chaos_shield": {
+		"name": "Chaos Shield",
+		"category": "shield",
+		"slot": "off_hand",
+		"icon": "shield-10",
+		"weight": 25,
+		"level": 0,
+		"stamina": 10,
+		"primary": [
+			"defence"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3025,
+		"skill_req": {
+			"defence": 100
+		},
+		"block": 0.1
+	},
+	"novices_notes": {
+		"name": "Novice's Notes",
+		"category": "tome",
+		"slot": "off_hand",
+		"icon": "spellbook-0",
+		"weight": 1,
+		"level": 0,
+		"stamina": 3,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 40,
+		"price": 400,
+		"skill_req": {
+			"magic": 0
+		}
+	},
+	"old_spellbook": {
+		"name": "Old Spellbook",
+		"category": "tome",
+		"slot": "off_hand",
+		"icon": "spellbook-1",
+		"weight": 1,
+		"level": 0,
+		"stamina": 4,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 70,
+		"price": 625,
+		"skill_req": {
+			"magic": 15
+		}
+	},
+	"fire_tome": {
+		"name": "Fire Tome",
+		"category": "tome",
+		"slot": "off_hand",
+		"icon": "spellbook-2",
+		"weight": 1,
+		"level": 0,
+		"stamina": 5,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 900,
+		"skill_req": {
+			"magic": 20
+		}
+	},
+	"molten_tome": {
+		"name": "Molten Tome",
+		"category": "tome",
+		"slot": "off_hand",
+		"icon": "spellbook-3",
+		"weight": 1,
+		"level": 0,
+		"stamina": 6,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 1225,
+		"skill_req": {
+			"magic": 30
+		}
+	},
+	"forest_tome": {
+		"name": "Forest Tome",
+		"category": "tome",
+		"slot": "off_hand",
+		"icon": "spellbook-4",
+		"weight": 1,
+		"level": 0,
+		"stamina": 7,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 1600,
+		"skill_req": {
+			"magic": 40
+		}
+	},
+	"spirit_tome": {
+		"name": "Spirit Tome",
+		"category": "tome",
+		"slot": "off_hand",
+		"icon": "spellbook-5",
+		"weight": 1,
+		"level": 0,
+		"stamina": 8,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 2025,
+		"skill_req": {
+			"magic": 50
+		}
+	},
+	"mana_tome": {
+		"name": "Mana Tome",
+		"category": "tome",
+		"slot": "off_hand",
+		"icon": "spellbook-6",
+		"weight": 1,
+		"level": 0,
+		"stamina": 9,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 2500,
+		"skill_req": {
+			"magic": 60
+		}
+	},
+	"poison_tome": {
+		"name": "Poison Tome",
+		"category": "tome",
+		"slot": "off_hand",
+		"icon": "spellbook-7",
+		"weight": 1,
+		"level": 0,
+		"stamina": 10,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 3025,
+		"skill_req": {
+			"magic": 70
+		}
+	},
+	"ice_tome": {
+		"name": "Ice Tome",
+		"category": "tome",
+		"slot": "off_hand",
+		"icon": "spellbook-8",
+		"weight": 1,
+		"level": 0,
+		"stamina": 11,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 3600,
+		"skill_req": {
+			"magic": 80
+		}
+	},
+	"thunder_tome": {
+		"name": "Thunder Tome",
+		"category": "tome",
+		"slot": "off_hand",
+		"icon": "spellbook-9",
+		"weight": 1,
+		"level": 0,
+		"stamina": 12,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 24,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 12,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 4225,
+		"skill_req": {
+			"magic": 90
+		}
+	},
+	"creation_tome": {
+		"name": "Creation Tome",
+		"category": "tome",
+		"slot": "off_hand",
+		"icon": "spellbook-10",
+		"weight": 1,
+		"level": 0,
+		"stamina": 13,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 26,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 13,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 4900,
+		"skill_req": {
+			"magic": 100
+		}
+	},
+	"ragged_cloak": {
+		"name": "Ragged Cloak",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-light-0",
+		"weight": 10,
+		"level": 5,
+		"stamina": 1,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 100,
+		"armour": 1,
+		"armour_class": "light",
+		"sold": true
+	},
+	"travellers_gown": {
+		"name": "Traveller's Gown",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-light-1",
+		"weight": 10,
+		"level": 10,
+		"stamina": 2,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 225,
+		"armour": 1,
+		"armour_class": "light"
+	},
+	"flaming_cape": {
+		"name": "Flaming Cape",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-light-2",
+		"weight": 10,
+		"level": 20,
+		"stamina": 3,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 400,
+		"armour": 1,
+		"armour_class": "light"
+	},
+	"sulphur_robe": {
+		"name": "Sulphur Robe",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-light-3",
+		"weight": 10,
+		"level": 30,
+		"stamina": 4,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 625,
+		"armour": 2,
+		"armour_class": "light"
+	},
+	"nernai_vest": {
+		"name": "Nernai Vest",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-light-4",
+		"weight": 10,
+		"level": 40,
+		"stamina": 5,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 900,
+		"armour": 2,
+		"armour_class": "light"
+	},
+	"caster_robe": {
+		"name": "Caster Robe",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-light-5",
+		"weight": 10,
+		"level": 50,
+		"stamina": 6,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1225,
+		"armour": 2,
+		"armour_class": "light"
+	},
+	"indigo_cape": {
+		"name": "Indigo Cape",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-light-6",
+		"weight": 10,
+		"level": 60,
+		"stamina": 7,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1600,
+		"armour": 3,
+		"armour_class": "light"
+	},
+	"arnisium_vest": {
+		"name": "Arnisium Vest",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-light-7",
+		"weight": 10,
+		"level": 70,
+		"stamina": 8,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2025,
+		"armour": 3,
+		"armour_class": "light"
+	},
+	"crystal_cape": {
+		"name": "Crystal Cape",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-light-8",
+		"weight": 10,
+		"level": 80,
+		"stamina": 9,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2500,
+		"armour": 3,
+		"armour_class": "light"
+	},
+	"royal_robe": {
+		"name": "Royal Robe",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-light-9",
+		"weight": 10,
+		"level": 90,
+		"stamina": 10,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3025,
+		"armour": 4,
+		"armour_class": "light"
+	},
+	"majestic_robe": {
+		"name": "Majestic Robe",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-light-10",
+		"weight": 10,
+		"level": 100,
+		"stamina": 11,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3600,
+		"armour": 4,
+		"armour_class": "light"
+	},
+	"leather_vest": {
+		"name": "Leather Vest",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-medium-0",
+		"weight": 20,
+		"level": 5,
+		"stamina": 1,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 100,
+		"armour": 1,
+		"armour_class": "medium",
+		"sold": true
+	},
+	"linothorax_chest": {
+		"name": "Linothorax Chest",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-medium-1",
+		"weight": 20,
+		"level": 10,
+		"stamina": 2,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 225,
+		"armour": 1,
+		"armour_class": "medium"
+	},
+	"heroic_cloak": {
+		"name": "Heroic Cloak",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-medium-2",
+		"weight": 20,
+		"level": 20,
+		"stamina": 3,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 400,
+		"armour": 2,
+		"armour_class": "medium"
+	},
+	"tin_armour": {
+		"name": "Tin Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-medium-3",
+		"weight": 20,
+		"level": 30,
+		"stamina": 4,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 625,
+		"armour": 2,
+		"armour_class": "medium"
+	},
+	"soldier_armour": {
+		"name": "Soldier Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-medium-4",
+		"weight": 20,
+		"level": 40,
+		"stamina": 5,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 900,
+		"armour": 3,
+		"armour_class": "medium"
+	},
+	"elven_shirt": {
+		"name": "Elven Shirt",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-medium-5",
+		"weight": 20,
+		"level": 50,
+		"stamina": 6,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1225,
+		"armour": 3,
+		"armour_class": "medium"
+	},
+	"pearl_armour": {
+		"name": "Pearl Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-medium-6",
+		"weight": 20,
+		"level": 60,
+		"stamina": 7,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1600,
+		"armour": 4,
+		"armour_class": "medium"
+	},
+	"spiked_armour": {
+		"name": "Spiked Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-medium-7",
+		"weight": 20,
+		"level": 70,
+		"stamina": 8,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2025,
+		"armour": 4,
+		"armour_class": "medium"
+	},
+	"sentinel_armour": {
+		"name": "Sentinel Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-medium-8",
+		"weight": 20,
+		"level": 80,
+		"stamina": 9,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2500,
+		"armour": 5,
+		"armour_class": "medium"
+	},
+	"mythril_armour": {
+		"name": "Mythril Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-medium-9",
+		"weight": 20,
+		"level": 90,
+		"stamina": 10,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3025,
+		"armour": 5,
+		"armour_class": "medium"
+	},
+	"mirabell_vest": {
+		"name": "Mirabell Vest",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-medium-10",
+		"weight": 20,
+		"level": 100,
+		"stamina": 11,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3600,
+		"armour": 6,
+		"armour_class": "medium"
+	},
+	"belted_armour": {
+		"name": "Belted Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-heavy-0",
+		"weight": 35,
+		"level": 5,
+		"stamina": 1,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 100,
+		"armour": 1,
+		"armour_class": "heavy",
+		"sold": true
+	},
+	"iron_armour": {
+		"name": "Iron Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-heavy-1",
+		"weight": 35,
+		"level": 10,
+		"stamina": 2,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 225,
+		"armour": 2,
+		"armour_class": "heavy"
+	},
+	"copper_armour": {
+		"name": "Copper Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-heavy-2",
+		"weight": 35,
+		"level": 20,
+		"stamina": 3,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 400,
+		"armour": 2,
+		"armour_class": "heavy"
+	},
+	"plate_armour": {
+		"name": "Plate Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-heavy-3",
+		"weight": 35,
+		"level": 30,
+		"stamina": 4,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 625,
+		"armour": 3,
+		"armour_class": "heavy"
+	},
+	"chain_armour": {
+		"name": "Chain Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-heavy-4",
+		"weight": 35,
+		"level": 40,
+		"stamina": 5,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 900,
+		"armour": 4,
+		"armour_class": "heavy"
+	},
+	"silver_armour": {
+		"name": "Silver Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-heavy-5",
+		"weight": 35,
+		"level": 50,
+		"stamina": 6,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1225,
+		"armour": 5,
+		"armour_class": "heavy"
+	},
+	"platinum_armour": {
+		"name": "Platinum Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-heavy-6",
+		"weight": 35,
+		"level": 60,
+		"stamina": 7,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1600,
+		"armour": 6,
+		"armour_class": "heavy"
+	},
+	"emerald_armour": {
+		"name": "Emerald Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-heavy-7",
+		"weight": 35,
+		"level": 70,
+		"stamina": 8,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2025,
+		"armour": 7,
+		"armour_class": "heavy"
+	},
+	"granite_armour": {
+		"name": "Granite Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-heavy-8",
+		"weight": 35,
+		"level": 80,
+		"stamina": 9,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2500,
+		"armour": 8,
+		"armour_class": "heavy"
+	},
+	"golden_armour": {
+		"name": "Golden Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-heavy-9",
+		"weight": 35,
+		"level": 90,
+		"stamina": 10,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3025,
+		"armour": 9,
+		"armour_class": "heavy"
+	},
+	"chaos_armour": {
+		"name": "Chaos Armour",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-heavy-10",
+		"weight": 35,
+		"level": 100,
+		"stamina": 11,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3600,
+		"armour": 10,
+		"armour_class": "heavy"
+	},
+	"novice_cap": {
+		"name": "Novice Cap",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-light-0",
+		"weight": 3,
+		"level": 5,
+		"stamina": 1,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 100,
+		"armour": 1,
+		"armour_class": "light"
+	},
+	"travellers_hat": {
+		"name": "Traveller's Hat",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-light-1",
+		"weight": 3,
+		"level": 10,
+		"stamina": 2,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 225,
+		"armour": 1,
+		"armour_class": "light"
+	},
+	"flaming_hood": {
+		"name": "Flaming Hood",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-light-2",
+		"weight": 3,
+		"level": 20,
+		"stamina": 3,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 400,
+		"armour": 1,
+		"armour_class": "light"
+	},
+	"sulphur_mask": {
+		"name": "Sulphur Mask",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-light-3",
+		"weight": 3,
+		"level": 30,
+		"stamina": 4,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 625,
+		"armour": 2,
+		"armour_class": "light"
+	},
+	"nernai_hat": {
+		"name": "Nernai Hat",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-light-4",
+		"weight": 3,
+		"level": 40,
+		"stamina": 5,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 900,
+		"armour": 2,
+		"armour_class": "light"
+	},
+	"wizard_hood": {
+		"name": "Wizard Hood",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-light-5",
+		"weight": 3,
+		"level": 50,
+		"stamina": 6,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1225,
+		"armour": 2,
+		"armour_class": "light"
+	},
+	"indigo_hat": {
+		"name": "Indigo Hat",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-light-6",
+		"weight": 3,
+		"level": 60,
+		"stamina": 7,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1600,
+		"armour": 3,
+		"armour_class": "light"
+	},
+	"arnisium_hat": {
+		"name": "Arnisium Hat",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-light-7",
+		"weight": 3,
+		"level": 70,
+		"stamina": 8,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2025,
+		"armour": 3,
+		"armour_class": "light"
+	},
+	"crystal_mask": {
+		"name": "Crystal Mask",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-light-8",
+		"weight": 3,
+		"level": 80,
+		"stamina": 9,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2500,
+		"armour": 3,
+		"armour_class": "light"
+	},
+	"royal_hood": {
+		"name": "Royal Hood",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-light-9",
+		"weight": 3,
+		"level": 90,
+		"stamina": 10,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3025,
+		"armour": 4,
+		"armour_class": "light"
+	},
+	"majestic_hood": {
+		"name": "Majestic Hood",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-light-10",
+		"weight": 3,
+		"level": 100,
+		"stamina": 11,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3600,
+		"armour": 4,
+		"armour_class": "light"
+	},
+	"ranger_cap": {
+		"name": "Ranger Cap",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-medium-0",
+		"weight": 5,
+		"level": 5,
+		"stamina": 1,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 100,
+		"armour": 1,
+		"armour_class": "medium"
+	},
+	"linothorax_helmet": {
+		"name": "Linothorax Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-medium-1",
+		"weight": 5,
+		"level": 10,
+		"stamina": 2,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 225,
+		"armour": 1,
+		"armour_class": "medium"
+	},
+	"heroic_hat": {
+		"name": "Heroic Hat",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-medium-2",
+		"weight": 5,
+		"level": 20,
+		"stamina": 3,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 400,
+		"armour": 2,
+		"armour_class": "medium"
+	},
+	"tin_helmet": {
+		"name": "Tin Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-medium-3",
+		"weight": 5,
+		"level": 30,
+		"stamina": 4,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 625,
+		"armour": 2,
+		"armour_class": "medium"
+	},
+	"soldier_helmet": {
+		"name": "Soldier Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-medium-4",
+		"weight": 5,
+		"level": 40,
+		"stamina": 5,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 900,
+		"armour": 3,
+		"armour_class": "medium"
+	},
+	"elven_hat": {
+		"name": "Elven Hat",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-medium-5",
+		"weight": 5,
+		"level": 50,
+		"stamina": 6,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1225,
+		"armour": 3,
+		"armour_class": "medium"
+	},
+	"pearl_helmet": {
+		"name": "Pearl Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-medium-6",
+		"weight": 5,
+		"level": 60,
+		"stamina": 7,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1600,
+		"armour": 4,
+		"armour_class": "medium"
+	},
+	"spiked_helmet": {
+		"name": "Spiked Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-medium-7",
+		"weight": 5,
+		"level": 70,
+		"stamina": 8,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2025,
+		"armour": 4,
+		"armour_class": "medium"
+	},
+	"sentinel_helmet": {
+		"name": "Sentinel Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-medium-8",
+		"weight": 5,
+		"level": 80,
+		"stamina": 9,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2500,
+		"armour": 5,
+		"armour_class": "medium"
+	},
+	"mythril_mask": {
+		"name": "Mythril Mask",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-medium-9",
+		"weight": 5,
+		"level": 90,
+		"stamina": 10,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3025,
+		"armour": 5,
+		"armour_class": "medium"
+	},
+	"mirabell_visage": {
+		"name": "Mirabell Visage",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-medium-10",
+		"weight": 5,
+		"level": 100,
+		"stamina": 11,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3600,
+		"armour": 6,
+		"armour_class": "medium"
+	},
+	"sturdy_helmet": {
+		"name": "Sturdy Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-heavy-0",
+		"weight": 8,
+		"level": 5,
+		"stamina": 1,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 100,
+		"armour": 1,
+		"armour_class": "heavy"
+	},
+	"iron_helmet": {
+		"name": "Iron Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-heavy-1",
+		"weight": 8,
+		"level": 10,
+		"stamina": 2,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 225,
+		"armour": 1,
+		"armour_class": "heavy"
+	},
+	"copper_helmet": {
+		"name": "Copper Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-heavy-2",
+		"weight": 8,
+		"level": 20,
+		"stamina": 3,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 400,
+		"armour": 2,
+		"armour_class": "heavy"
+	},
+	"plate_helmet": {
+		"name": "Plate Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-heavy-3",
+		"weight": 8,
+		"level": 30,
+		"stamina": 4,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 625,
+		"armour": 3,
+		"armour_class": "heavy"
+	},
+	"chain_helmet": {
+		"name": "Chain Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-heavy-4",
+		"weight": 8,
+		"level": 40,
+		"stamina": 5,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 900,
+		"armour": 4,
+		"armour_class": "heavy"
+	},
+	"silver_helmet": {
+		"name": "Silver Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-heavy-5",
+		"weight": 8,
+		"level": 50,
+		"stamina": 6,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1225,
+		"armour": 5,
+		"armour_class": "heavy"
+	},
+	"platinum_helmet": {
+		"name": "Platinum Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-heavy-6",
+		"weight": 8,
+		"level": 60,
+		"stamina": 7,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1600,
+		"armour": 6,
+		"armour_class": "heavy"
+	},
+	"emerald_helmet": {
+		"name": "Emerald Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-heavy-7",
+		"weight": 8,
+		"level": 70,
+		"stamina": 8,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2025,
+		"armour": 7,
+		"armour_class": "heavy"
+	},
+	"granite_helmet": {
+		"name": "Granite Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-heavy-8",
+		"weight": 8,
+		"level": 80,
+		"stamina": 9,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2500,
+		"armour": 8,
+		"armour_class": "heavy"
+	},
+	"golden_helmet": {
+		"name": "Golden Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-heavy-9",
+		"weight": 8,
+		"level": 90,
+		"stamina": 10,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3025,
+		"armour": 9,
+		"armour_class": "heavy"
+	},
+	"chaos_helmet": {
+		"name": "Chaos Helmet",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-heavy-10",
+		"weight": 8,
+		"level": 100,
+		"stamina": 11,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3600,
+		"armour": 10,
+		"armour_class": "heavy"
+	},
+	"ragged_gloves": {
+		"name": "Ragged Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-light-0",
+		"weight": 3,
+		"level": 5,
+		"stamina": 1,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 100,
+		"armour": 1,
+		"armour_class": "light"
+	},
+	"travellers_gloves": {
+		"name": "Traveller's Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-light-1",
+		"weight": 3,
+		"level": 10,
+		"stamina": 2,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 225,
+		"armour": 1,
+		"armour_class": "light"
+	},
+	"flaming_gloves": {
+		"name": "Flaming Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-light-2",
+		"weight": 3,
+		"level": 20,
+		"stamina": 3,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 400,
+		"armour": 1,
+		"armour_class": "light"
+	},
+	"sulphur_gloves": {
+		"name": "Sulphur Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-light-3",
+		"weight": 3,
+		"level": 30,
+		"stamina": 4,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 625,
+		"armour": 2,
+		"armour_class": "light"
+	},
+	"nernai_gloves": {
+		"name": "Nernai Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-light-4",
+		"weight": 3,
+		"level": 40,
+		"stamina": 5,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 900,
+		"armour": 2,
+		"armour_class": "light"
+	},
+	"caster_gloves": {
+		"name": "Caster Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-light-5",
+		"weight": 3,
+		"level": 50,
+		"stamina": 6,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1225,
+		"armour": 2,
+		"armour_class": "light"
+	},
+	"indigo_gloves": {
+		"name": "Indigo Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-light-6",
+		"weight": 3,
+		"level": 60,
+		"stamina": 7,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1600,
+		"armour": 3,
+		"armour_class": "light"
+	},
+	"arnisium_gloves": {
+		"name": "Arnisium Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-light-7",
+		"weight": 3,
+		"level": 70,
+		"stamina": 8,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2025,
+		"armour": 3,
+		"armour_class": "light"
+	},
+	"crystal_gloves": {
+		"name": "Crystal Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-light-8",
+		"weight": 3,
+		"level": 80,
+		"stamina": 9,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2500,
+		"armour": 3,
+		"armour_class": "light"
+	},
+	"royal_gloves": {
+		"name": "Royal Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-light-9",
+		"weight": 3,
+		"level": 90,
+		"stamina": 10,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3025,
+		"armour": 4,
+		"armour_class": "light"
+	},
+	"majestic_gloves": {
+		"name": "Majestic Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-light-10",
+		"weight": 3,
+		"level": 100,
+		"stamina": 11,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3600,
+		"armour": 4,
+		"armour_class": "light"
+	},
+	"ranger_gloves": {
+		"name": "Ranger Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-medium-0",
+		"weight": 5,
+		"level": 5,
+		"stamina": 1,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 100,
+		"armour": 1,
+		"armour_class": "medium"
+	},
+	"linothorax_gloves": {
+		"name": "Linothorax Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-medium-1",
+		"weight": 5,
+		"level": 10,
+		"stamina": 2,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 225,
+		"armour": 1,
+		"armour_class": "medium"
+	},
+	"heroic_gloves": {
+		"name": "Heroic Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-medium-2",
+		"weight": 5,
+		"level": 20,
+		"stamina": 3,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 400,
+		"armour": 2,
+		"armour_class": "medium"
+	},
+	"tin_gloves": {
+		"name": "Tin Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-medium-3",
+		"weight": 5,
+		"level": 30,
+		"stamina": 4,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 625,
+		"armour": 2,
+		"armour_class": "medium"
+	},
+	"soldier_gloves": {
+		"name": "Soldier Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-medium-4",
+		"weight": 5,
+		"level": 40,
+		"stamina": 5,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 900,
+		"armour": 3,
+		"armour_class": "medium"
+	},
+	"elven_gloves": {
+		"name": "Elven Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-medium-5",
+		"weight": 5,
+		"level": 50,
+		"stamina": 6,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1225,
+		"armour": 3,
+		"armour_class": "medium"
+	},
+	"pearl_gloves": {
+		"name": "Pearl Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-medium-6",
+		"weight": 5,
+		"level": 60,
+		"stamina": 7,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1600,
+		"armour": 4,
+		"armour_class": "medium"
+	},
+	"spiked_gloves": {
+		"name": "Spiked Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-medium-7",
+		"weight": 5,
+		"level": 70,
+		"stamina": 8,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2025,
+		"armour": 4,
+		"armour_class": "medium"
+	},
+	"sentinel_gloves": {
+		"name": "Sentinel Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-medium-8",
+		"weight": 5,
+		"level": 80,
+		"stamina": 9,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2500,
+		"armour": 5,
+		"armour_class": "medium"
+	},
+	"mythril_gloves": {
+		"name": "Mythril Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-medium-9",
+		"weight": 5,
+		"level": 90,
+		"stamina": 10,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3025,
+		"armour": 5,
+		"armour_class": "medium"
+	},
+	"mirabell_gloves": {
+		"name": "Mirabell Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-medium-10",
+		"weight": 5,
+		"level": 100,
+		"stamina": 11,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3600,
+		"armour": 6,
+		"armour_class": "medium"
+	},
+	"sturdy_gloves": {
+		"name": "Sturdy Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-heavy-0",
+		"weight": 8,
+		"level": 5,
+		"stamina": 1,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 100,
+		"armour": 1,
+		"armour_class": "heavy"
+	},
+	"iron_gloves": {
+		"name": "Iron Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-heavy-1",
+		"weight": 8,
+		"level": 10,
+		"stamina": 2,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 225,
+		"armour": 1,
+		"armour_class": "heavy"
+	},
+	"copper_gloves": {
+		"name": "Copper Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-heavy-2",
+		"weight": 8,
+		"level": 20,
+		"stamina": 3,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 400,
+		"armour": 2,
+		"armour_class": "heavy"
+	},
+	"plate_gloves": {
+		"name": "Plate Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-heavy-3",
+		"weight": 8,
+		"level": 30,
+		"stamina": 4,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 625,
+		"armour": 3,
+		"armour_class": "heavy"
+	},
+	"chain_gloves": {
+		"name": "Chain Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-heavy-4",
+		"weight": 8,
+		"level": 40,
+		"stamina": 5,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 900,
+		"armour": 4,
+		"armour_class": "heavy"
+	},
+	"silver_gloves": {
+		"name": "Silver Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-heavy-5",
+		"weight": 8,
+		"level": 50,
+		"stamina": 6,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1225,
+		"armour": 5,
+		"armour_class": "heavy"
+	},
+	"platinum_gloves": {
+		"name": "Platinum Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-heavy-6",
+		"weight": 8,
+		"level": 60,
+		"stamina": 7,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1600,
+		"armour": 6,
+		"armour_class": "heavy"
+	},
+	"emerald_gloves": {
+		"name": "Emerald Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-heavy-7",
+		"weight": 8,
+		"level": 70,
+		"stamina": 8,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2025,
+		"armour": 7,
+		"armour_class": "heavy"
+	},
+	"granite_gloves": {
+		"name": "Granite Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-heavy-8",
+		"weight": 8,
+		"level": 80,
+		"stamina": 9,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2500,
+		"armour": 8,
+		"armour_class": "heavy"
+	},
+	"golden_gloves": {
+		"name": "Golden Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-heavy-9",
+		"weight": 8,
+		"level": 90,
+		"stamina": 10,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3025,
+		"armour": 9,
+		"armour_class": "heavy"
+	},
+	"chaos_gloves": {
+		"name": "Chaos Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-heavy-10",
+		"weight": 8,
+		"level": 100,
+		"stamina": 11,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3600,
+		"armour": 10,
+		"armour_class": "heavy"
+	},
+	"ragged_shoes": {
+		"name": "Ragged Shoes",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-light-0",
+		"weight": 3,
+		"level": 5,
+		"stamina": 1,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 100,
+		"armour": 1,
+		"armour_class": "light"
+	},
+	"travellers_boots": {
+		"name": "Traveller's Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-light-1",
+		"weight": 3,
+		"level": 10,
+		"stamina": 2,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 225,
+		"armour": 1,
+		"armour_class": "light"
+	},
+	"flaming_boots": {
+		"name": "Flaming Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-light-2",
+		"weight": 3,
+		"level": 20,
+		"stamina": 3,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 400,
+		"armour": 1,
+		"armour_class": "light"
+	},
+	"sulphur_shoes": {
+		"name": "Sulphur Shoes",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-light-3",
+		"weight": 3,
+		"level": 30,
+		"stamina": 4,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 625,
+		"armour": 2,
+		"armour_class": "light"
+	},
+	"nernai_boots": {
+		"name": "Nernai Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-light-4",
+		"weight": 3,
+		"level": 40,
+		"stamina": 5,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 900,
+		"armour": 2,
+		"armour_class": "light"
+	},
+	"caster_boots": {
+		"name": "Caster Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-light-5",
+		"weight": 3,
+		"level": 50,
+		"stamina": 6,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1225,
+		"armour": 2,
+		"armour_class": "light"
+	},
+	"indigo_sandals": {
+		"name": "Indigo Sandals",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-light-6",
+		"weight": 3,
+		"level": 60,
+		"stamina": 7,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1600,
+		"armour": 3,
+		"armour_class": "light"
+	},
+	"arnisium_boots": {
+		"name": "Arnisium Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-light-7",
+		"weight": 3,
+		"level": 70,
+		"stamina": 8,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2025,
+		"armour": 3,
+		"armour_class": "light"
+	},
+	"crystal_boots": {
+		"name": "Crystal Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-light-8",
+		"weight": 3,
+		"level": 80,
+		"stamina": 9,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2500,
+		"armour": 3,
+		"armour_class": "light"
+	},
+	"royal_boots": {
+		"name": "Royal Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-light-9",
+		"weight": 3,
+		"level": 90,
+		"stamina": 10,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3025,
+		"armour": 4,
+		"armour_class": "light"
+	},
+	"majestic_boots": {
+		"name": "Majestic Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-light-10",
+		"weight": 3,
+		"level": 100,
+		"stamina": 11,
+		"primary": [
+			"magic"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"spirit",
+			"defence",
+			"magic"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"crit",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3600,
+		"armour": 4,
+		"armour_class": "light"
+	},
+	"steady_boots": {
+		"name": "Steady Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-medium-0",
+		"weight": 5,
+		"level": 5,
+		"stamina": 1,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 100,
+		"armour": 1,
+		"armour_class": "medium"
+	},
+	"linothorax_boots": {
+		"name": "Linothorax Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-medium-1",
+		"weight": 5,
+		"level": 10,
+		"stamina": 2,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 225,
+		"armour": 1,
+		"armour_class": "medium"
+	},
+	"heroic_boots": {
+		"name": "Heroic Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-medium-2",
+		"weight": 5,
+		"level": 20,
+		"stamina": 3,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 400,
+		"armour": 2,
+		"armour_class": "medium"
+	},
+	"tin_boots": {
+		"name": "Tin Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-medium-3",
+		"weight": 5,
+		"level": 30,
+		"stamina": 4,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 625,
+		"armour": 2,
+		"armour_class": "medium"
+	},
+	"soldier_boots": {
+		"name": "Soldier Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-medium-4",
+		"weight": 5,
+		"level": 40,
+		"stamina": 5,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 900,
+		"armour": 3,
+		"armour_class": "medium"
+	},
+	"elven_boots": {
+		"name": "Elven Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-medium-5",
+		"weight": 5,
+		"level": 50,
+		"stamina": 6,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1225,
+		"armour": 3,
+		"armour_class": "medium"
+	},
+	"pearl_boots": {
+		"name": "Pearl Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-medium-6",
+		"weight": 5,
+		"level": 60,
+		"stamina": 7,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1600,
+		"armour": 4,
+		"armour_class": "medium"
+	},
+	"spiked_boots": {
+		"name": "Spiked Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-medium-7",
+		"weight": 5,
+		"level": 70,
+		"stamina": 8,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2025,
+		"armour": 4,
+		"armour_class": "medium"
+	},
+	"sentinel_boots": {
+		"name": "Sentinel Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-medium-8",
+		"weight": 5,
+		"level": 80,
+		"stamina": 9,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2500,
+		"armour": 5,
+		"armour_class": "medium"
+	},
+	"mythril_boots": {
+		"name": "Mythril Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-medium-9",
+		"weight": 5,
+		"level": 90,
+		"stamina": 10,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3025,
+		"armour": 5,
+		"armour_class": "medium"
+	},
+	"mirabell_boots": {
+		"name": "Mirabell Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-medium-10",
+		"weight": 5,
+		"level": 100,
+		"stamina": 11,
+		"primary": [
+			"distance"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"spirit",
+			"defence",
+			"distance"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"accuracy",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3600,
+		"armour": 6,
+		"armour_class": "medium"
+	},
+	"sturdy_boots": {
+		"name": "Sturdy Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-heavy-0",
+		"weight": 8,
+		"level": 5,
+		"stamina": 1,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 100,
+		"armour": 1,
+		"armour_class": "heavy"
+	},
+	"iron_boots": {
+		"name": "Iron Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-heavy-1",
+		"weight": 8,
+		"level": 10,
+		"stamina": 2,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 225,
+		"armour": 1,
+		"armour_class": "heavy"
+	},
+	"copper_boots": {
+		"name": "Copper Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-heavy-2",
+		"weight": 8,
+		"level": 20,
+		"stamina": 3,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 400,
+		"armour": 2,
+		"armour_class": "heavy"
+	},
+	"plate_boots": {
+		"name": "Plate Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-heavy-3",
+		"weight": 8,
+		"level": 30,
+		"stamina": 4,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 625,
+		"armour": 3,
+		"armour_class": "heavy"
+	},
+	"chain_boots": {
+		"name": "Chain Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-heavy-4",
+		"weight": 8,
+		"level": 40,
+		"stamina": 5,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 900,
+		"armour": 4,
+		"armour_class": "heavy"
+	},
+	"silver_boots": {
+		"name": "Silver Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-heavy-5",
+		"weight": 8,
+		"level": 50,
+		"stamina": 6,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1225,
+		"armour": 5,
+		"armour_class": "heavy"
+	},
+	"platinum_boots": {
+		"name": "Platinum Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-heavy-6",
+		"weight": 8,
+		"level": 60,
+		"stamina": 7,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1600,
+		"armour": 6,
+		"armour_class": "heavy"
+	},
+	"emerald_boots": {
+		"name": "Emerald Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-heavy-7",
+		"weight": 8,
+		"level": 70,
+		"stamina": 8,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2025,
+		"armour": 7,
+		"armour_class": "heavy"
+	},
+	"granite_boots": {
+		"name": "Granite Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-heavy-8",
+		"weight": 8,
+		"level": 80,
+		"stamina": 9,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2500,
+		"armour": 8,
+		"armour_class": "heavy"
+	},
+	"golden_boots": {
+		"name": "Golden Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-heavy-9",
+		"weight": 8,
+		"level": 90,
+		"stamina": 10,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3025,
+		"armour": 9,
+		"armour_class": "heavy"
+	},
+	"chaos_boots": {
+		"name": "Chaos Boots",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-heavy-10",
+		"weight": 8,
+		"level": 100,
+		"stamina": 11,
+		"primary": [
+			"melee"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"spirit",
+			"defence",
+			"melee"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"block",
+			"hp_regen",
+			"mana_regen",
+			"potion_bonus",
+			"leech",
+			"money_find",
+			"thorns",
+			"omni_resist",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3600,
+		"armour": 10,
+		"armour_class": "heavy"
+	},
+	"cloth_shirt": {
+		"name": "Cloth Shirt",
+		"category": "armour",
+		"slot": "body",
+		"icon": "chest-none-0",
+		"weight": 5,
+		"level": 0,
+		"stamina": 0,
+		"primary": [],
+		"max_primary": 0,
+		"secondary": [],
+		"max_secondary": 0,
+		"modifiers": [],
+		"durability": 40,
+		"price": 10,
+		"armour": 0,
+		"armour_class": "misc",
+		"sold": true
+	},
+	"bandana": {
+		"name": "Bandana",
+		"category": "armour",
+		"slot": "head",
+		"icon": "helmet-none-0",
+		"weight": 5,
+		"level": 0,
+		"stamina": 0,
+		"primary": [],
+		"max_primary": 0,
+		"secondary": [],
+		"max_secondary": 0,
+		"modifiers": [],
+		"durability": 40,
+		"price": 50,
+		"armour": 1,
+		"armour_class": "misc",
+		"sold": true
+	},
+	"old_gloves": {
+		"name": "Old Gloves",
+		"category": "armour",
+		"slot": "hands",
+		"icon": "gloves-none-0",
+		"weight": 5,
+		"level": 0,
+		"stamina": 0,
+		"primary": [],
+		"max_primary": 0,
+		"secondary": [],
+		"max_secondary": 0,
+		"modifiers": [],
+		"durability": 40,
+		"price": 50,
+		"armour": 1,
+		"armour_class": "misc",
+		"sold": true
+	},
+	"sandals": {
+		"name": "Sandals",
+		"category": "armour",
+		"slot": "feet",
+		"icon": "boots-none-0",
+		"weight": 5,
+		"level": 0,
+		"stamina": 0,
+		"primary": [],
+		"max_primary": 0,
+		"secondary": [],
+		"max_secondary": 0,
+		"modifiers": [],
+		"durability": 40,
+		"price": 25,
+		"armour": 1,
+		"armour_class": "misc",
+		"sold": true
+	},
+	"broken_ring": {
+		"name": "Broken Ring",
+		"category": "jewellery",
+		"slot": "ring",
+		"icon": "ring-none-55",
+		"weight": 0.2,
+		"level": 0,
+		"stamina": 1,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 40,
+		"price": 100
+	},
+	"plain_ring": {
+		"name": "Plain Ring",
+		"category": "jewellery",
+		"slot": "ring",
+		"icon": "ring-none-54",
+		"weight": 0.2,
+		"level": 5,
+		"stamina": 2,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 225
+	},
+	"dragon_ring": {
+		"name": "Dragon Ring",
+		"category": "jewellery",
+		"slot": "ring",
+		"icon": "ring-none-1",
+		"weight": 0.2,
+		"level": 10,
+		"stamina": 3,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 400
+	},
+	"gold_ring": {
+		"name": "Gold Ring",
+		"category": "jewellery",
+		"slot": "ring",
+		"icon": "ring-none-102",
+		"weight": 0.2,
+		"level": 20,
+		"stamina": 4,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 625
+	},
+	"burning_ring": {
+		"name": "Burning Ring",
+		"category": "jewellery",
+		"slot": "ring",
+		"icon": "ring-none-8",
+		"weight": 0.2,
+		"level": 30,
+		"stamina": 5,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 900
+	},
+	"elven_ring": {
+		"name": "Elven Ring",
+		"category": "jewellery",
+		"slot": "ring",
+		"icon": "ring-none-14",
+		"weight": 0.2,
+		"level": 40,
+		"stamina": 6,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 1225
+	},
+	"crystal_ring": {
+		"name": "Crystal Ring",
+		"category": "jewellery",
+		"slot": "ring",
+		"icon": "ring-none-12",
+		"weight": 0.2,
+		"level": 50,
+		"stamina": 7,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1600
+	},
+	"mana_stone": {
+		"name": "Mana Stone",
+		"category": "jewellery",
+		"slot": "ring",
+		"icon": "ring-none-10",
+		"weight": 0.2,
+		"level": 60,
+		"stamina": 8,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 2025
+	},
+	"amber_ring": {
+		"name": "Amber Ring",
+		"category": "jewellery",
+		"slot": "ring",
+		"icon": "ring-none-2",
+		"weight": 0.2,
+		"level": 70,
+		"stamina": 9,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2500
+	},
+	"royal_jewel": {
+		"name": "Royal Jewel",
+		"category": "jewellery",
+		"slot": "ring",
+		"icon": "ring-none-11",
+		"weight": 0.2,
+		"level": 80,
+		"stamina": 10,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 3025
+	},
+	"soul_stone": {
+		"name": "Soul Stone",
+		"category": "jewellery",
+		"slot": "ring",
+		"icon": "ring-none-13",
+		"weight": 0.2,
+		"level": 90,
+		"stamina": 11,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3600
+	},
+	"shadow_band": {
+		"name": "Shadow Band",
+		"category": "jewellery",
+		"slot": "ring",
+		"icon": "ring-none-5",
+		"weight": 0.2,
+		"level": 100,
+		"stamina": 12,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 24,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 12,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 4225
+	},
+	"liams_blessing": {
+		"name": "Liam's Blessing",
+		"category": "jewellery",
+		"slot": "ring",
+		"icon": "ring-none-3",
+		"weight": 0.2,
+		"level": 0,
+		"stamina": 0,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 0,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 0,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 40,
+		"price": 25
+	},
+	"tarnished_necklace": {
+		"name": "Tarnished Necklace",
+		"category": "jewellery",
+		"slot": "amulet",
+		"icon": "necklace-none-0",
+		"weight": 0.5,
+		"level": 5,
+		"stamina": 1,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 2,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 1,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 50,
+		"price": 100
+	},
+	"ancient_necklace": {
+		"name": "Ancient Necklace",
+		"category": "jewellery",
+		"slot": "amulet",
+		"icon": "necklace-none-1",
+		"weight": 0.5,
+		"level": 10,
+		"stamina": 2,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 4,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 2,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 60,
+		"price": 225
+	},
+	"dragon_necklace": {
+		"name": "Dragon Necklace",
+		"category": "jewellery",
+		"slot": "amulet",
+		"icon": "necklace-none-2",
+		"weight": 0.5,
+		"level": 20,
+		"stamina": 3,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 6,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 3,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 80,
+		"price": 400
+	},
+	"jeweled_necklace": {
+		"name": "Jeweled Necklace",
+		"category": "jewellery",
+		"slot": "amulet",
+		"icon": "necklace-none-42",
+		"weight": 0.5,
+		"level": 30,
+		"stamina": 4,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 8,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 4,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 100,
+		"price": 625
+	},
+	"heroic_amulet": {
+		"name": "Heroic Amulet",
+		"category": "jewellery",
+		"slot": "amulet",
+		"icon": "necklace-none-4",
+		"weight": 0.5,
+		"level": 40,
+		"stamina": 5,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 10,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 5,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 120,
+		"price": 900
+	},
+	"power_amulet": {
+		"name": "Power Amulet",
+		"category": "jewellery",
+		"slot": "amulet",
+		"icon": "necklace-none-48",
+		"weight": 0.5,
+		"level": 50,
+		"stamina": 6,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 12,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 6,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 140,
+		"price": 1225
+	},
+	"demon_tooth": {
+		"name": "Demon Tooth",
+		"category": "jewellery",
+		"slot": "amulet",
+		"icon": "necklace-none-3",
+		"weight": 0.5,
+		"level": 60,
+		"stamina": 7,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 14,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 7,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 160,
+		"price": 1600
+	},
+	"hellborn_amulet": {
+		"name": "Hellborn Amulet",
+		"category": "jewellery",
+		"slot": "amulet",
+		"icon": "necklace-none-17",
+		"weight": 0.5,
+		"level": 70,
+		"stamina": 8,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 16,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 8,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 180,
+		"price": 2025
+	},
+	"holy_necklace": {
+		"name": "Holy Necklace",
+		"category": "jewellery",
+		"slot": "amulet",
+		"icon": "necklace-none-46",
+		"weight": 0.5,
+		"level": 80,
+		"stamina": 9,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 18,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 9,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 200,
+		"price": 2500
+	},
+	"amulet_of_life": {
+		"name": "Amulet of Life",
+		"category": "jewellery",
+		"slot": "amulet",
+		"icon": "necklace-none-45",
+		"weight": 0.5,
+		"level": 90,
+		"stamina": 10,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 20,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 10,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 220,
+		"price": 3025
+	},
+	"infinity_stone": {
+		"name": "Infinity Stone",
+		"category": "jewellery",
+		"slot": "amulet",
+		"icon": "necklace-none-47",
+		"weight": 0.5,
+		"level": 100,
+		"stamina": 11,
+		"primary": [
+			"melee",
+			"distance",
+			"magic"
+		],
+		"max_primary": 22,
+		"secondary": [
+			"stamina",
+			"spirit",
+			"defence"
+		],
+		"max_secondary": 11,
+		"modifiers": [
+			"hp_regen",
+			"mana_regen",
+			"money_find",
+			"fortified",
+			"empowered"
+		],
+		"durability": 240,
+		"price": 3600
+	},
+	"charm_of_fate": {
+		"name": "Charm of Fate",
+		"category": "charm",
+		"slot": "charm",
+		"icon": "necklace-none-43",
+		"weight": 0.5,
+		"level": 10,
+		"stamina": 0,
+		"primary": [],
+		"max_primary": 0,
+		"secondary": [],
+		"max_secondary": 0,
+		"modifiers": [],
+		"durability": 0,
+		"price": 200000,
+		"armour": 1,
+		"exp_loss_reduction": 0.125,
+		"sold": true
+	},
+	"charm_of_loss": {
+		"name": "Charm of Loss",
+		"category": "charm",
+		"slot": "charm",
+		"icon": "necklace-none-49",
+		"weight": 0.5,
+		"level": 15,
+		"stamina": 0,
+		"primary": [],
+		"max_primary": 0,
+		"secondary": [],
+		"max_secondary": 0,
+		"modifiers": [],
+		"durability": 0,
+		"price": 400000,
+		"armour": 2,
+		"exp_loss_reduction": 0.25,
+		"sold": true
+	},
+	"charm_of_war": {
+		"name": "Charm of War",
+		"category": "charm",
+		"slot": "charm",
+		"icon": "necklace-none-50",
+		"weight": 0.5,
+		"level": 20,
+		"stamina": 0,
+		"primary": [],
+		"max_primary": 0,
+		"secondary": [],
+		"max_secondary": 0,
+		"modifiers": [],
+		"durability": 0,
+		"price": 1000000,
+		"armour": 3,
+		"exp_loss_reduction": 0.5,
+		"sold": true
+	},
+	"health_vial": {
+		"name": "Health Vial",
+		"category": "consumable",
+		"icon": "potion-12",
+		"weight": 1.0,
+		"stack": true,
+		"use": {
+			"heal": 200,
+			"mana": 0
+		},
+		"price": 100,
+		"sold": true
+	},
+	"health_flask": {
+		"name": "Health Flask",
+		"category": "consumable",
+		"icon": "potion-2",
+		"weight": 1.5,
+		"stack": true,
+		"use": {
+			"heal": 350,
+			"mana": 0
+		},
+		"price": 200,
+		"sold": true
+	},
+	"health_bottle": {
+		"name": "Health Bottle",
+		"category": "consumable",
+		"icon": "potion-13",
+		"weight": 2.0,
+		"stack": true,
+		"use": {
+			"heal": 500,
+			"mana": 0
+		},
+		"price": 400,
+		"sold": true
+	},
+	"health_flagon": {
+		"name": "Health Flagon",
+		"category": "consumable",
+		"icon": "potion-5",
+		"weight": 2.5,
+		"stack": true,
+		"use": {
+			"heal": 750,
+			"mana": 0
+		},
+		"price": 800,
+		"sold": true
+	},
+	"health_ewer": {
+		"name": "Health Ewer",
+		"category": "consumable",
+		"icon": "potion-0",
+		"weight": 3.0,
+		"stack": true,
+		"use": {
+			"heal": 1000,
+			"mana": 0
+		},
+		"price": 1200,
+		"sold": true
+	},
+	"health_amphora": {
+		"name": "Health Amphora",
+		"category": "consumable",
+		"icon": "potion-4",
+		"weight": 3.5,
+		"stack": true,
+		"use": {
+			"heal": 1500,
+			"mana": 0
+		},
+		"price": 3200,
+		"sold": true
+	},
+	"mana_vial": {
+		"name": "Mana Vial",
+		"category": "consumable",
+		"icon": "potion-29",
+		"weight": 1.0,
+		"stack": true,
+		"use": {
+			"heal": 0,
+			"mana": 200
+		},
+		"price": 100,
+		"sold": true
+	},
+	"mana_flask": {
+		"name": "Mana Flask",
+		"category": "consumable",
+		"icon": "potion-18",
+		"weight": 1.5,
+		"stack": true,
+		"use": {
+			"heal": 0,
+			"mana": 350
+		},
+		"price": 200,
+		"sold": true
+	},
+	"mana_bottle": {
+		"name": "Mana Bottle",
+		"category": "consumable",
+		"icon": "potion-30",
+		"weight": 2.0,
+		"stack": true,
+		"use": {
+			"heal": 0,
+			"mana": 500
+		},
+		"price": 400,
+		"sold": true
+	},
+	"mana_flagon": {
+		"name": "Mana Flagon",
+		"category": "consumable",
+		"icon": "potion-21",
+		"weight": 2.5,
+		"stack": true,
+		"use": {
+			"heal": 0,
+			"mana": 750
+		},
+		"price": 800,
+		"sold": true
+	},
+	"mana_ewer": {
+		"name": "Mana Ewer",
+		"category": "consumable",
+		"icon": "potion-15",
+		"weight": 3.0,
+		"stack": true,
+		"use": {
+			"heal": 0,
+			"mana": 1000
+		},
+		"price": 1200,
+		"sold": true
+	},
+	"mana_amphora": {
+		"name": "Mana Amphora",
+		"category": "consumable",
+		"icon": "potion-20",
+		"weight": 3.5,
+		"stack": true,
+		"use": {
+			"heal": 0,
+			"mana": 1500
+		},
+		"price": 3200,
+		"sold": true
+	},
+	"weak_potion": {
+		"name": "Weak Potion",
+		"category": "consumable",
+		"icon": "potion-42",
+		"weight": 0.5,
+		"stack": true,
+		"use": {
+			"heal": 50,
+			"mana": 25
+		},
+		"price": 50,
+		"sold": false
+	},
+	"soul_vial": {
+		"name": "Soul Vial",
+		"category": "consumable",
+		"icon": "potion-47",
+		"weight": 1.0,
+		"stack": true,
+		"use": {
+			"heal": 200,
+			"mana": 200
+		},
+		"price": 250,
+		"sold": true
+	},
+	"soul_flask": {
+		"name": "Soul Flask",
+		"category": "consumable",
+		"icon": "potion-37",
+		"weight": 1.5,
+		"stack": true,
+		"use": {
+			"heal": 350,
+			"mana": 350
+		},
+		"price": 500,
+		"sold": true
+	},
+	"soul_bottle": {
+		"name": "Soul Bottle",
+		"category": "consumable",
+		"icon": "potion-48",
+		"weight": 2.0,
+		"stack": true,
+		"use": {
+			"heal": 500,
+			"mana": 500
+		},
+		"price": 1000,
+		"sold": true
+	},
+	"soul_flagon": {
+		"name": "Soul Flagon",
+		"category": "consumable",
+		"icon": "potion-40",
+		"weight": 2.5,
+		"stack": true,
+		"use": {
+			"heal": 750,
+			"mana": 750
+		},
+		"price": 2000,
+		"sold": true
+	},
+	"soul_ewer": {
+		"name": "Soul Ewer",
+		"category": "consumable",
+		"icon": "potion-35",
+		"weight": 3.0,
+		"stack": true,
+		"use": {
+			"heal": 1000,
+			"mana": 1000
+		},
+		"price": 4000,
+		"sold": true
+	},
+	"soul_amphora": {
+		"name": "Soul Amphora",
+		"category": "consumable",
+		"icon": "potion-39",
+		"weight": 3.5,
+		"stack": true,
+		"use": {
+			"heal": 1500,
+			"mana": 1500
+		},
+		"price": 8000,
+		"sold": true
+	},
+	"mead": {
+		"name": "Mead",
+		"category": "drink",
+		"icon": "potion-31",
+		"weight": 0.5,
+		"stack": true,
+		"use": {
+			"nourish": 1
+		},
+		"price": 50,
+		"sold": true
+	},
+	"wine": {
+		"name": "Wine",
+		"category": "drink",
+		"icon": "drunk",
+		"weight": 0.5,
+		"stack": true,
+		"use": {
+			"nourish": 1
+		},
+		"price": 25,
+		"sold": true
+	},
+	"water": {
+		"name": "Water",
+		"category": "drink",
+		"icon": "potion-33",
+		"weight": 0.5,
+		"stack": true,
+		"use": {
+			"nourish": 1
+		},
+		"price": 10,
+		"sold": true
+	},
+	"ale": {
+		"name": "Ale",
+		"category": "drink",
+		"icon": "potion-34",
+		"weight": 0.5,
+		"stack": true,
+		"use": {
+			"nourish": 1
+		},
+		"price": 15,
+		"sold": true
+	},
+	"cheese": {
+		"name": "Cheese",
+		"category": "food",
+		"icon": "food-32",
+		"weight": 0.3,
+		"stack": true,
+		"use": {
+			"nourish": 2
+		},
+		"price": 10
+	},
+	"apple": {
+		"name": "Apple",
+		"category": "food",
+		"icon": "food-0",
+		"weight": 0.3,
+		"stack": true,
+		"use": {
+			"nourish": 2
+		},
+		"price": 25,
+		"sold": true,
+		"bundle": 6
+	},
+	"carrot": {
+		"name": "Carrot",
+		"category": "food",
+		"icon": "food-47",
+		"weight": 0.3,
+		"stack": true,
+		"use": {
+			"nourish": 2
+		},
+		"price": 25,
+		"sold": true,
+		"bundle": 6
+	},
+	"banana": {
+		"name": "Banana",
+		"category": "food",
+		"icon": "food-5",
+		"weight": 0.3,
+		"stack": true,
+		"use": {
+			"nourish": 2
+		},
+		"price": 25,
+		"sold": true,
+		"bundle": 6
+	},
+	"cherries": {
+		"name": "Cherries",
+		"category": "food",
+		"icon": "food-6",
+		"weight": 0.3,
+		"stack": true,
+		"use": {
+			"nourish": 2
+		},
+		"price": 25,
+		"sold": true,
+		"bundle": 6
+	},
+	"egg": {
+		"name": "Egg",
+		"category": "food",
+		"icon": "food-34",
+		"weight": 0.3,
+		"stack": true,
+		"use": {
+			"nourish": 2
+		},
+		"price": 25,
+		"sold": true,
+		"bundle": 6
+	},
+	"grapes": {
+		"name": "Grapes",
+		"category": "food",
+		"icon": "food-50",
+		"weight": 0.3,
+		"stack": true,
+		"use": {
+			"nourish": 2
+		},
+		"price": 25,
+		"sold": true,
+		"bundle": 6
+	},
+	"tomato": {
+		"name": "Tomato",
+		"category": "food",
+		"icon": "food-49",
+		"weight": 0.3,
+		"stack": true,
+		"use": {
+			"nourish": 2
+		},
+		"price": 25,
+		"sold": true,
+		"bundle": 6
+	},
+	"mushroom": {
+		"name": "Mushroom",
+		"category": "food",
+		"icon": "food-52",
+		"weight": 0.3,
+		"stack": true,
+		"use": {
+			"nourish": 2
+		},
+		"price": 25,
+		"sold": true,
+		"bundle": 6
+	},
+	"candy_cane": {
+		"name": "Candy Cane",
+		"category": "food",
+		"icon": "food-18",
+		"weight": 0.1,
+		"stack": true,
+		"use": {
+			"nourish": 3
+		},
+		"price": 15
+	},
+	"meat": {
+		"name": "Meat",
+		"category": "food",
+		"icon": "food-67",
+		"weight": 1.0,
+		"stack": true,
+		"use": {
+			"nourish": 5
+		},
+		"price": 25
+	},
+	"turnip": {
+		"name": "Turnip",
+		"category": "food",
+		"icon": "food-62",
+		"weight": 0.5,
+		"stack": true,
+		"use": {
+			"nourish": 7
+		},
+		"price": 35
+	},
+	"biscot": {
+		"name": "Biscot",
+		"category": "food",
+		"icon": "food-16",
+		"weight": 0.4,
+		"stack": true,
+		"use": {
+			"nourish": 7
+		},
+		"price": 35
+	},
+	"tough_meat": {
+		"name": "Tough Meat",
+		"category": "food",
+		"icon": "food-33",
+		"weight": 1.5,
+		"stack": true,
+		"use": {
+			"nourish": 8
+		},
+		"price": 40
+	},
+	"pie": {
+		"name": "Pie",
+		"category": "food",
+		"icon": "food-61",
+		"weight": 1.0,
+		"stack": true,
+		"use": {
+			"nourish": 30
+		},
+		"price": 150
+	},
+	"magic_candy": {
+		"name": "Magic Candy",
+		"category": "food",
+		"icon": "food-26",
+		"weight": 0.2,
+		"stack": true,
+		"use": {
+			"nourish": 100
+		},
+		"price": 500
+	},
+	"wooden_arrow": {
+		"name": "Wooden Arrow",
+		"category": "ammunition",
+		"slot": "off_hand",
+		"icon": "ammunition-0",
+		"weight": 0.1,
+		"stack": true,
+		"skill_req": {
+			"distance": 0
+		},
+		"bonus_distance": 0,
+		"price": 10,
+		"sold": true,
+		"bundle": 100
+	},
+	"stone_arrow": {
+		"name": "Stone Arrow",
+		"category": "ammunition",
+		"slot": "off_hand",
+		"icon": "ammunition-1",
+		"weight": 0.1,
+		"stack": true,
+		"skill_req": {
+			"distance": 20
+		},
+		"bonus_distance": 5,
+		"price": 25,
+		"sold": true,
+		"bundle": 100
+	},
+	"flint_arrow": {
+		"name": "Flint Arrow",
+		"category": "ammunition",
+		"slot": "off_hand",
+		"icon": "ammunition-2",
+		"weight": 0.1,
+		"stack": true,
+		"skill_req": {
+			"distance": 30
+		},
+		"bonus_distance": 10,
+		"price": 50,
+		"sold": true,
+		"bundle": 100
+	},
+	"tin_arrow": {
+		"name": "Tin Arrow",
+		"category": "ammunition",
+		"slot": "off_hand",
+		"icon": "ammunition-3",
+		"weight": 0.1,
+		"stack": true,
+		"skill_req": {
+			"distance": 40
+		},
+		"bonus_distance": 15,
+		"price": 100,
+		"sold": true,
+		"bundle": 100
+	},
+	"iron_arrow": {
+		"name": "Iron Arrow",
+		"category": "ammunition",
+		"slot": "off_hand",
+		"icon": "ammunition-4",
+		"weight": 0.1,
+		"stack": true,
+		"skill_req": {
+			"distance": 50
+		},
+		"bonus_distance": 20,
+		"price": 150,
+		"sold": true,
+		"bundle": 100
+	},
+	"elven_arrow": {
+		"name": "Elven Arrow",
+		"category": "ammunition",
+		"slot": "off_hand",
+		"icon": "ammunition-5",
+		"weight": 0.1,
+		"stack": true,
+		"skill_req": {
+			"distance": 60
+		},
+		"bonus_distance": 25,
+		"price": 120
+	},
+	"pearl_arrow": {
+		"name": "Pearl Arrow",
+		"category": "ammunition",
+		"slot": "off_hand",
+		"icon": "ammunition-6",
+		"weight": 0.1,
+		"stack": true,
+		"skill_req": {
+			"distance": 70
+		},
+		"bonus_distance": 30,
+		"price": 140
+	},
+	"spiked_arrow": {
+		"name": "Spiked Arrow",
+		"category": "ammunition",
+		"slot": "off_hand",
+		"icon": "ammunition-7",
+		"weight": 0.1,
+		"stack": true,
+		"skill_req": {
+			"distance": 80
+		},
+		"bonus_distance": 35,
+		"price": 160
+	},
+	"mythril_arrow": {
+		"name": "Mythril Arrow",
+		"category": "ammunition",
+		"slot": "off_hand",
+		"icon": "ammunition-8",
+		"weight": 0.1,
+		"stack": true,
+		"skill_req": {
+			"distance": 90
+		},
+		"bonus_distance": 40,
+		"price": 180
+	},
+	"diamond_arrow": {
+		"name": "Diamond Arrow",
+		"category": "ammunition",
+		"slot": "off_hand",
+		"icon": "ammunition-9",
+		"weight": 0.1,
+		"stack": true,
+		"skill_req": {
+			"distance": 100
+		},
+		"bonus_distance": 45,
+		"price": 200
+	},
+	"royal_arrow": {
+		"name": "Royal Arrow",
+		"category": "ammunition",
+		"slot": "off_hand",
+		"icon": "ammunition-10",
+		"weight": 0.1,
+		"stack": true,
+		"skill_req": {
+			"distance": 110
+		},
+		"bonus_distance": 50,
+		"price": 220
+	},
+	"chaos_arrow": {
+		"name": "Chaos Arrow",
+		"category": "ammunition",
+		"slot": "off_hand",
+		"icon": "ammunition-11",
+		"weight": 0.1,
+		"stack": true,
+		"skill_req": {
+			"distance": 75
+		},
+		"bonus_distance": 200,
+		"price": 820
+	},
+	"light_mana_missile": {
+		"name": "Light Mana Missile",
+		"category": "rune",
+		"icon": "rune-0",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "mana",
+			"magic_req": 25,
+			"power": 0.5
+		},
+		"price": 200
+	},
+	"mana_missile": {
+		"name": "Mana Missile",
+		"category": "rune",
+		"icon": "rune-1",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "mana",
+			"magic_req": 50,
+			"power": 1.0
+		},
+		"price": 300
+	},
+	"heavy_mana_missile": {
+		"name": "Heavy Mana Missile",
+		"category": "rune",
+		"icon": "rune-2",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "mana",
+			"magic_req": 75,
+			"power": 1.5
+		},
+		"price": 400
+	},
+	"light_ice_missile": {
+		"name": "Light Ice Missile",
+		"category": "rune",
+		"icon": "rune-6",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "ice",
+			"magic_req": 25,
+			"power": 0.5
+		},
+		"price": 200
+	},
+	"ice_missile": {
+		"name": "Ice Missile",
+		"category": "rune",
+		"icon": "rune-7",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "ice",
+			"magic_req": 50,
+			"power": 1.0
+		},
+		"price": 300
+	},
+	"heavy_ice_missile": {
+		"name": "Heavy Ice Missile",
+		"category": "rune",
+		"icon": "rune-8",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "ice",
+			"magic_req": 75,
+			"power": 1.5
+		},
+		"price": 400
+	},
+	"light_fire_missile": {
+		"name": "Light Fire Missile",
+		"category": "rune",
+		"icon": "rune-3",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "fire",
+			"magic_req": 25,
+			"power": 0.5
+		},
+		"price": 200
+	},
+	"fire_missile": {
+		"name": "Fire Missile",
+		"category": "rune",
+		"icon": "rune-4",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "fire",
+			"magic_req": 50,
+			"power": 1.0
+		},
+		"price": 300
+	},
+	"heavy_fire_missile": {
+		"name": "Heavy Fire Missile",
+		"category": "rune",
+		"icon": "rune-5",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "fire",
+			"magic_req": 75,
+			"power": 1.5
+		},
+		"price": 400
+	},
+	"light_nature_missile": {
+		"name": "Light Nature Missile",
+		"category": "rune",
+		"icon": "rune-12",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "nature",
+			"magic_req": 25,
+			"power": 0.5
+		},
+		"price": 200
+	},
+	"nature_missile": {
+		"name": "Nature Missile",
+		"category": "rune",
+		"icon": "rune-13",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "nature",
+			"magic_req": 50,
+			"power": 1.0
+		},
+		"price": 300
+	},
+	"heavy_nature_missile": {
+		"name": "Heavy Nature Missile",
+		"category": "rune",
+		"icon": "rune-14",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "nature",
+			"magic_req": 75,
+			"power": 1.5
+		},
+		"price": 400
+	},
+	"light_energy_missile": {
+		"name": "Light Energy Missile",
+		"category": "rune",
+		"icon": "rune-9",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "energy",
+			"magic_req": 25,
+			"power": 0.5
+		},
+		"price": 200
+	},
+	"energy_missile": {
+		"name": "Energy Missile",
+		"category": "rune",
+		"icon": "rune-10",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "energy",
+			"magic_req": 50,
+			"power": 1.0
+		},
+		"price": 300
+	},
+	"heavy_energy_missile": {
+		"name": "Heavy Energy Missile",
+		"category": "rune",
+		"icon": "rune-11",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "energy",
+			"magic_req": 75,
+			"power": 1.5
+		},
+		"price": 400
+	},
+	"light_death_missile": {
+		"name": "Light Death Missile",
+		"category": "rune",
+		"icon": "rune-21",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "death",
+			"magic_req": 25,
+			"power": 0.5
+		},
+		"price": 200
+	},
+	"death_missile": {
+		"name": "Death Missile",
+		"category": "rune",
+		"icon": "rune-22",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "death",
+			"magic_req": 50,
+			"power": 1.0
+		},
+		"price": 300
+	},
+	"heavy_death_missile": {
+		"name": "Heavy Death Missile",
+		"category": "rune",
+		"icon": "rune-23",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "death",
+			"magic_req": 75,
+			"power": 1.5
+		},
+		"price": 400
+	},
+	"light_physical_missile": {
+		"name": "Light Physical Missile",
+		"category": "rune",
+		"icon": "rune-26",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "physical",
+			"magic_req": 25,
+			"power": 0.5
+		},
+		"price": 200
+	},
+	"physical_missile": {
+		"name": "Physical Missile",
+		"category": "rune",
+		"icon": "rune-27",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "physical",
+			"magic_req": 50,
+			"power": 1.0
+		},
+		"price": 300
+	},
+	"heavy_physical_missile": {
+		"name": "Heavy Physical Missile",
+		"category": "rune",
+		"icon": "rune-28",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "physical",
+			"magic_req": 75,
+			"power": 1.5
+		},
+		"price": 400
+	},
+	"light_heal": {
+		"name": "Light Heal",
+		"category": "rune",
+		"icon": "rune-15",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "heal",
+			"magic_req": 15,
+			"power": 0.5
+		},
+		"price": 160
+	},
+	"heal": {
+		"name": "Heal",
+		"category": "rune",
+		"icon": "rune-16",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "heal",
+			"magic_req": 30,
+			"power": 1.0
+		},
+		"price": 220
+	},
+	"heavy_heal": {
+		"name": "Heavy Heal",
+		"category": "rune",
+		"icon": "rune-17",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "heal",
+			"magic_req": 70,
+			"power": 1.5
+		},
+		"price": 380
+	},
+	"light_holy_missile": {
+		"name": "Light Holy Missile",
+		"category": "rune",
+		"icon": "rune-18",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "holy",
+			"magic_req": 25,
+			"power": 0.5
+		},
+		"price": 200
+	},
+	"holy_missile": {
+		"name": "Holy Missile",
+		"category": "rune",
+		"icon": "rune-19",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "holy",
+			"magic_req": 50,
+			"power": 1.0
+		},
+		"price": 300
+	},
+	"heavy_holy_missile": {
+		"name": "Heavy Holy Missile",
+		"category": "rune",
+		"icon": "rune-20",
+		"weight": 1.0,
+		"stack": true,
+		"rune": {
+			"element": "holy",
+			"magic_req": 75,
+			"power": 1.5
+		},
+		"price": 400
+	},
+	"troll_fur": {
+		"name": "Troll Fur",
+		"category": "material",
+		"icon": "material-29",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"metal_plate": {
+		"name": "Metal Plate",
+		"category": "material",
+		"icon": "material-18",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"broken_staff": {
+		"name": "Broken Staff",
+		"category": "material",
+		"icon": "material-4",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"mandible": {
+		"name": "Mandible",
+		"category": "material",
+		"icon": "material-26",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"spider_leg": {
+		"name": "Spider Leg",
+		"category": "material",
+		"icon": "material-27",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"widow_leg": {
+		"name": "Widow Leg",
+		"category": "material",
+		"icon": "material-30",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"giant_toe": {
+		"name": "Giant Toe",
+		"category": "material",
+		"icon": "material-7",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"giant_eye": {
+		"name": "Giant Eye",
+		"category": "material",
+		"icon": "material-6",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"ponytail": {
+		"name": "Ponytail",
+		"category": "material",
+		"icon": "material-10",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"blue_scales": {
+		"name": "Blue Scales",
+		"category": "material",
+		"icon": "material-3",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"red_scales": {
+		"name": "Red Scales",
+		"category": "material",
+		"icon": "material-23",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"green_goo": {
+		"name": "Green Goo",
+		"category": "material",
+		"icon": "material-11",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"blue_goo": {
+		"name": "Blue Goo",
+		"category": "material",
+		"icon": "material-2",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"red_goo": {
+		"name": "Red Goo",
+		"category": "material",
+		"icon": "material-22",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"bone": {
+		"name": "Bone",
+		"category": "material",
+		"icon": "material-1",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"skull": {
+		"name": "Skull",
+		"category": "material",
+		"icon": "skull",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"branch": {
+		"name": "Branch",
+		"category": "material",
+		"icon": "material-0",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"hoof": {
+		"name": "Hoof",
+		"category": "material",
+		"icon": "material-14",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"blue_tail": {
+		"name": "Blue Tail",
+		"category": "material",
+		"icon": "material-17",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"blue_ear": {
+		"name": "Blue Ear",
+		"category": "material",
+		"icon": "material-16",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"red_tail": {
+		"name": "Red Tail",
+		"category": "material",
+		"icon": "material-12",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"green_leather": {
+		"name": "Green Leather",
+		"category": "material",
+		"icon": "material-21",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"minotaur_horn": {
+		"name": "Minotaur Horn",
+		"category": "material",
+		"icon": "material-19",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"demon_bone": {
+		"name": "Demon Bone",
+		"category": "material",
+		"icon": "material-8",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"molten_core": {
+		"name": "Molten Core",
+		"category": "material",
+		"icon": "material-20",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"giant_horn": {
+		"name": "Giant Horn",
+		"category": "material",
+		"icon": "material-9",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"ice_shard": {
+		"name": "Ice Shard",
+		"category": "material",
+		"icon": "material-15",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"razor_claws": {
+		"name": "Razor Claws",
+		"category": "material",
+		"icon": "material-13",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"cursed_teeth": {
+		"name": "Cursed Teeth",
+		"category": "material",
+		"icon": "material-28",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"cursed_eye": {
+		"name": "Cursed Eye",
+		"category": "material",
+		"icon": "material-24",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"ectoplasm": {
+		"name": "Ectoplasm",
+		"category": "material",
+		"icon": "material-31",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"blank_rune": {
+		"name": "Blank Rune",
+		"category": "material",
+		"icon": "blank-rune",
+		"weight": 0.2,
+		"stack": true,
+		"price": 10,
+		"sold": true
+	},
+	"crab_claw": {
+		"name": "Crab Claw",
+		"category": "material",
+		"icon": "material-33",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"human_ear": {
+		"name": "Human Ear",
+		"category": "material",
+		"icon": "material-34",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"wasp_stinger": {
+		"name": "Wasp Stinger",
+		"category": "material",
+		"icon": "material-35",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"wasp_wing": {
+		"name": "Wasp Wing",
+		"category": "material",
+		"icon": "material-36",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"chaos_shard": {
+		"name": "Chaos Shard",
+		"category": "material",
+		"icon": "material-37",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"chaos_fragments": {
+		"name": "Chaos Fragments",
+		"category": "material",
+		"icon": "material-38",
+		"weight": 1.0,
+		"stack": true,
+		"price": 5,
+		"sold": false
+	},
+	"copper": {
+		"name": "Copper",
+		"category": "currency",
+		"icon": "copper",
+		"weight": 0,
+		"price": 1
+	},
+	"sealed_letter": {
+		"name": "Sealed Letter",
+		"category": "quest",
+		"icon": "arbitrary-1",
+		"weight": 0.1,
+		"price": 0
+	}
+}

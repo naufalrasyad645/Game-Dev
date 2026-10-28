@@ -1,0 +1,6 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://client/world.gd" id="1_miarf"]
+
+[node name="World" type="Node2D" unique_id=1156301764]
+script = ExtResource("1_miarf")

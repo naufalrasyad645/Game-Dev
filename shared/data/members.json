@@ -1,0 +1,35 @@
+[
+	{
+		"id": "m1",
+		"name": "Vijaypal Singh Brara",
+		"nim": "240533607845",
+		"role": "Programmer",
+		"class": "mage",
+		"detail": "Builds the grid, movement and netcode.",
+		"face": "res://assets/faces/m1.png",
+		"gender": "male",
+		"spawn": "Member1"
+	},
+	{
+		"id": "m2",
+		"name": "Anggota 2",
+		"nim": "belum diisi",
+		"role": "Artist",
+		"class": "ranger",
+		"detail": "Detail pribadi belum diisi.",
+		"face": "res://assets/faces/m2.png",
+		"gender": "male",
+		"spawn": "Member2"
+	},
+	{
+		"id": "m3",
+		"name": "Anggota 3",
+		"nim": "belum diisi",
+		"role": "Project + Level",
+		"class": "knight",
+		"detail": "Detail pribadi belum diisi.",
+		"face": "res://assets/faces/m3.png",
+		"gender": "male",
+		"spawn": "Member3"
+	}
+]

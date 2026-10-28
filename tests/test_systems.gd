@@ -1,0 +1,1035 @@
+extends Node
+## Automated checks for the game systems: Mirage Realms wiki rules where it has data, design spec otherwise.
+## Run: godot --headless --path . res://tests/test_systems.tscn   (exit code 0 = all passed)
+
+const PLAYER := 1
+const MAGE := 0
+const RANGER := 1
+const KNIGHT := 2
+## Cells on the imported Mirage world (game space, see shared/data/world.json).
+## Open tunnel floor in Carlislian Fields (B1): free tiles at least 8 in every direction.
+const FIELD := Vector2i(1450, 358)
+## Open grass in Carlislian Fields, where the spec §3.2 heal and damage tiles sit.
+const FIELDS := Vector2i(499, 355)
+const SHRINE := Vector2i(498, 354)
+const THORNS := Vector2i(502, 358)
+## Inside Emberton's TOWN zone.
+const TOWN := Vector2i(507, 262)
+## An Emberton hole down to the sewers (stairs "down-south"); its ladder is the same cell one floor down.
+const HOLE := Vector2i(455, 274)
+const SEWER_LADDER := Vector2i(1455, 274)
+## Jericho's island: a PvP zone.
+const JERICHO := Vector2i(570, 352)
+
+var _failures := 0
+var _world: World
+var _events: Array[Array] = []
+var _stashed: Dictionary[String, String] = {}
+
+
+func _ready() -> void:
+	SaveStore.prefix = "test_save_"
+	_test_formulas()
+	_test_items_data()
+	_setup_world()
+	_test_data_consistency()
+	_test_maps()
+	_test_warps_and_locks()
+	_test_melee_auto_attack()
+	_test_ranged_and_magic()
+	_test_death_and_charms()
+	_test_regen_and_nourishment()
+	_test_levels_and_skills()
+	_test_monsters()
+	_test_spells()
+	_test_runes()
+	_test_inventory()
+	_test_equipment()
+	_test_loot()
+	_test_quests()
+	_test_npcs()
+	_test_enchanting()
+	_test_ferry()
+	_test_monster_spells()
+	_test_pvp()
+	_test_appearance()
+	_test_emotes()
+	_test_chat_and_party()
+	_test_trade()
+	_test_guild()
+	_test_save_round_trip()
+	_teardown_world()
+	print("RESULT: %s (%d failed)" % ["PASS" if _failures == 0 else "FAIL", _failures])
+	get_tree().quit(1 if _failures > 0 else 0)
+
+
+# --- pure formulas ---
+
+func _test_formulas() -> void:
+	_check("wiki: a new character has 5 Stamina = 25 HP", Rules.max_hp(Rules.stamina_at(1, 3)) == 25)
+	_check("wiki: 1 Spirit = 5 mana", Rules.max_mp(Rules.spirit_at(1, 3)) == 5)
+	_check("wiki: a Knight gains 3 Stamina a level", Rules.stamina_at(11, 3) == 35)
+	_check("wiki: a Mage gains 3 Spirit a level", Rules.spirit_at(11, 3) == 31)
+	_check("wiki: +1 regen per 50 Stamina", Rules.hp_regen(10, 99, 0) == 11 and Rules.hp_regen(10, 100, 0) == 12)
+	_check("wiki: cap is 400 + 10 per level", Rules.cap(1) == 410 and Rules.cap(20) == 600)
+	_check("wiki: crit is 1.5x", Rules.damage(100, 1.0, 0, 0, true) == 150)
+	_check("spec §5.3: 60 mitigation halves damage", Rules.damage(100, 1.0, 60, 0, false) == 50)
+	_check("spec §5.2: a fully mitigated hit still does 1", Rules.damage(1, 0.85, 100000, 0.9, false) == 1)
+	_check("wiki: 12.5% experience lost on death", Rules.death_penalty(1000, 0.0) == 125)
+	_check("wiki: Charm of Fate cancels an innocent's loss", Rules.death_penalty(1000, 0.125) == 0)
+	_check("wiki: PvP damage -15%, -25% more below level 50", Rules.pvp_damage(100, 60, 60) == 85 and Rules.pvp_damage(100, 10, 60) == 64)
+	_check("wiki: regen modifier by item level", Rules.regen_mod(10) == 1 and Rules.regen_mod(40) == 2 and Rules.regen_mod(80) == 3)
+	_check("Mirage client: monster speed is tiles per second (1.5 -> 13 ticks, 1.0 -> 20)", Rules.monster_step_ticks(1.5) == 13 and Rules.monster_step_ticks(1.0) == 20)
+	_check("Mirage client: players walk 2.25 + 0.006 x level tiles/s (9 ticks at 1, 7 at 100)", Rules.step_ticks(1) == 9 and Rules.step_ticks(100) == 7)
+	_check("wiki monster experience maps to a display level", Rules.level_from_experience(50) == 4 and Rules.level_from_experience(5) == 1)
+	_check("money reads in gold, silver and copper", Rules.money_text(21540) == "2g 15s 40c" and Rules.money_text(0) == "0c")
+	_check("spec §8: arrows sell back by the bundle, 30%", Rules.shop_buy_price(10, 100, 100) == 3)
+	_check("skill training gets slower each level", Rules.skill_exp_to_next(20, 1.0) > Rules.skill_exp_to_next(10, 1.0))
+	_check("Mirage client: a higher vocation factor needs more exp", Rules.skill_exp_to_next(10, 10.0) > 10 * Rules.skill_exp_to_next(10, 1.0) - 10)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var misses := 0
+	var blocks := 0
+	for i in 1000:
+		if Rules.roll_hit(rng, "melee", 0.0, 0.0, true) != Rules.Hit.HIT:
+			misses += 1
+		if Rules.roll_hit(rng, "magic", 0.0, 1.0, true) != Rules.Hit.HIT:
+			blocks += 1
+	_check("wiki: melee never misses", misses == 0)
+	_check("wiki: a player's magic can't be blocked", blocks == 0)
+	_check("wiki: monster magic can be blocked", Rules.roll_hit(rng, "magic", 1.0, 1.0, false) == Rules.Hit.BLOCK)
+	var bow_misses := 0
+	for i in 2000:
+		if Rules.roll_hit(rng, "distance", Constants.ACCURACY_BASE, 0.0, true) == Rules.Hit.MISS:
+			bow_misses += 1
+	_check("wiki: bows hit 95% of the time", bow_misses > 50 and bow_misses < 160)
+	var straight := Rules.line(Vector2i(0, 0), Vector2i(4, 0))
+	_check("spec §5.6: Bresenham line", straight.size() == 5 and straight[4] == Vector2i(4, 0))
+	var wall := func(cell: Vector2i) -> bool: return cell == Vector2i(2, 0)
+	_check("spec §5.6: a blocked tile breaks LOS", not Rules.has_los(Vector2i(0, 0), Vector2i(4, 0), wall))
+
+
+func _test_items_data() -> void:
+	_check("wiki: 370 items generated", Db.items().size() >= 360)
+	_check("wiki: Spiked Club has attack 3 and costs 2 silver", int(Db.item("spiked_club").attack) == 3 and Items.price("spiked_club") == 200)
+	_check("wiki: Health Vial restores 200", int(Db.item("health_vial").use.heal) == 200)
+	_check("wiki: Meat gives 5 nourishment", int(Db.item("meat").use.nourish) == 5)
+	_check("wiki: staves are Mana, rods Nature", Db.item("warped_staff").element == "mana" and Db.item("cracked_rod").element == "nature")
+	_check("wiki: Wooden Shield blocks 10%", is_equal_approx(float(Db.item("wooden_shield").block), 0.10))
+	_check("wiki: charms reduce death loss", is_equal_approx(float(Db.item("charm_of_war").exp_loss_reduction), 0.5))
+	_check("every item icon exists", Db.items().keys().all(func(id: String) -> bool: return ResourceLoader.exists(Items.icon_path(id))))
+	_check("every spell icon exists", Db.skills().values().all(func(s: Dictionary) -> bool:
+		return ResourceLoader.exists(Items.ICON_PATH % s.icon)))
+	_check("every monster sprite exists", Db.mobs().values().all(func(m: Dictionary) -> bool: return ResourceLoader.exists(m.sprite)))
+	_check("every NPC sprite exists", Db.npcs().values().all(func(n: Dictionary) -> bool: return ResourceLoader.exists(n.sprite)))
+	var loot_ok := true
+	for mob: Dictionary in Db.mobs().values():
+		for row: Array in mob.loot:
+			loot_ok = loot_ok and Items.exists(str(row[0]))
+	_check("every loot item exists", loot_ok)
+	var stock_ok := true
+	for npc: Dictionary in Db.npcs().values():
+		for row: Array in npc.get("shop", {}).get("stock", []):
+			stock_ok = stock_ok and Items.exists(str(row[0]))
+	_check("every shop item exists", stock_ok)
+
+
+## Cross-checks every data file against the others, printing each inconsistency it finds.
+func _test_data_consistency() -> void:
+	var problems: Array[String] = []
+	var elements := Constants.ELEMENTS
+	for id: String in Db.mobs():
+		var m: Dictionary = Db.mob(id)
+		if not elements.has(str(m.element)):
+			problems.append("mob %s element %s" % [id, m.element])
+		for e: String in m.get("resist", {}):
+			if not elements.has(e):
+				problems.append("mob %s resist %s" % [id, e])
+		if str(m.get("bleeds", "")) not in ["blood", "slime", "water"]:
+			problems.append("mob %s bleeds %s" % [id, m.get("bleeds")])
+		if float(m.speed) <= 0.0 or int(m.health) <= 0:
+			problems.append("mob %s speed/health" % id)
+	for id: String in Db.items():
+		var item: Dictionary = Db.item(id)
+		if item.has("element") and not elements.has(str(item.element)):
+			problems.append("item %s element %s" % [id, item.element])
+		for skill: String in item.get("skill_req", {}):
+			if not Constants.SKILLS.has(skill):
+				problems.append("item %s skill_req %s" % [id, skill])
+		if item.has("slot") and not Items.EQUIP_SLOTS.has(str(item.slot)):
+			problems.append("item %s slot %s" % [id, item.slot])
+	for id: String in Db.classes():
+		var klass: Dictionary = Db.klass(id)
+		for row: Array in klass.get("starter", []):
+			if not Items.exists(str(row[0])):
+				problems.append("class %s starter %s" % [id, row[0]])
+		if (klass.get("skill_factors", {}) as Dictionary).keys().size() != Constants.SKILLS.size():
+			problems.append("class %s skill_factors" % id)
+	for id: String in Db.skills():
+		var spell: Dictionary = Db.skill(id)
+		for c: String in spell.classes:
+			if Db.klass(c).is_empty():
+				problems.append("spell %s class %s" % [id, c])
+		if spell.has("conjure") and not Items.exists(str(spell.conjure.item)):
+			problems.append("spell %s conjures %s" % [id, spell.conjure.item])
+	for id: String in Db.quests():
+		var q: Dictionary = Db.quest(id)
+		for npc_key in ["giver", "turn_in"]:
+			if Db.npc(str(q.get(npc_key, ""))).is_empty():
+				problems.append("quest %s %s %s" % [id, npc_key, q.get(npc_key)])
+		if q.has("mob") and Db.mob(str(q.mob)).is_empty():
+			problems.append("quest %s mob %s" % [id, q.mob])
+		if q.has("item") and not Items.exists(str(q.item)):
+			problems.append("quest %s item %s" % [id, q.item])
+		if q.has("map") and Grid.map_by_id(str(q.map)).is_empty():
+			problems.append("quest %s map %s" % [id, q.map])
+		if q.has("prereq") and Db.quest(str(q.prereq)).is_empty():
+			problems.append("quest %s prereq %s" % [id, q.prereq])
+	for map: Dictionary in Grid.maps():
+		for row: Dictionary in map.get("npc_spawns", []):
+			if Db.mob(str(row.mob)).is_empty():
+				problems.append("map %s spawns %s" % [map.id, row.mob])
+			if not Grid.is_walkable(Db.cell(row.anchor)):
+				problems.append("map %s spawn anchor %s not walkable" % [map.id, row.anchor])
+		for warp: Dictionary in map.get("warps", []):
+			var to := Db.cell(warp.to_cell)
+			if not Grid.is_walkable(to) or Grid.map_id_at(to) != str(warp.to_map):
+				problems.append("map %s warp %s lands at %s" % [map.id, warp.cell, warp.to_cell])
+	for id: String in Db.npcs():
+		for dest: String in Db.npc(id).get("ferry", {}):
+			var route: Dictionary = Db.npc(id).ferry[dest]
+			if Grid.map_by_id(dest).is_empty() or Grid.map_id_at(Db.cell(route.cell)) != dest or not Grid.is_walkable(Db.cell(route.cell)):
+				problems.append("ferry %s -> %s lands at %s" % [id, dest, route.cell])
+			if route.has("item") and Items.template(str(route.item)).is_empty():
+				problems.append("ferry %s -> %s fare %s" % [id, dest, route.item])
+	for slot in Outfits.SLOTS:
+		for entry: Dictionary in Outfits.entries(slot):
+			if int(entry.sprite) >= 0 and not ResourceLoader.exists(Outfits.sprite_path(int(entry.sprite))):
+				problems.append("outfit %s sprite %d" % [entry.id, entry.sprite])
+	for member: Dictionary in Session.members:
+		if Db.klass(str(member.get("class", ""))).is_empty():
+			problems.append("member %s class %s" % [member.id, member.get("class")])
+	for problem in problems:
+		print("  DATA ", problem)
+	_check("every data file agrees with the others (%d problems)" % problems.size(), problems.is_empty())
+
+
+# --- simulation (real map, real Sim autoload) ---
+
+func _setup_world() -> void:
+	_world = load("res://client/world.tscn").instantiate()
+	add_child(_world)
+	Occupancy.clear()
+	Grid.load_from_layers(_world.layers())
+	Sim.event.connect(_record)
+	# Tests must never read or clobber a real character or guild: park those files for the run.
+	for path in _parked_paths():
+		if FileAccess.file_exists(path):
+			_stashed[path] = FileAccess.get_file_as_string(path)
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+
+
+func _teardown_world() -> void:
+	Sim.stop()
+	Sim.event.disconnect(_record)
+	for path in _parked_paths():
+		if _stashed.has(path):
+			FileAccess.open(path, FileAccess.WRITE).store_string(_stashed[path])
+		elif FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	_world.queue_free()
+	Occupancy.clear()
+
+
+func _parked_paths() -> Array[String]:
+	var paths: Array[String] = [SocialDesk.GUILD_PATH]
+	for data in Session.members:
+		paths.append(SaveStore.path_for(data.id))
+	return paths
+
+
+func _record(name: StringName, args: Array, _scope: int, _subject: int, _recipients: Array) -> void:
+	_events.append([name, args])
+
+
+func _named(name: StringName) -> Array[Array]:
+	return _events.filter(func(e: Array) -> bool: return e[0] == name)
+
+
+func _advance(ticks: int) -> void:
+	for i in ticks:
+		Sim.advance()
+
+
+## A fresh world with player 1 (member `index`) standing on `cell`. Monsters spawn on the first tick.
+func _fresh(index: int, cell: Vector2i) -> SimEntity:
+	Sim.start(4242)
+	Occupancy.clear()
+	_events.clear()
+	# No ambient spawns: each test places exactly the monsters it is about.
+	Sim.brains._tables.clear()
+	# Restarting saved the previous player; each test starts from a brand new character.
+	for data in Session.members:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveStore.path_for(data.id)))
+	return Sim.join_player(PLAYER, index, cell)
+
+
+func _spawn_mob(mob_id: String, cell: Vector2i) -> SimEntity:
+	return Sim.brains.spawn(mob_id, Grid.find_free_cell(cell), -1)
+
+
+func _slot_of(e: SimEntity, item_id: String) -> int:
+	for i in e.inventory.size():
+		var slot: Variant = e.inventory.at(i)
+		if slot is Dictionary and slot.id == item_id:
+			return i
+	return -1
+
+
+func _npc(npc_id: String) -> SimEntity:
+	for e: SimEntity in Sim.entities.values():
+		if e.npc_id == npc_id:
+			return e
+	return null
+
+
+## Moves a player next to an NPC and opens its window, as walking up and pressing E would.
+func _talk_to(e: SimEntity, npc_id: String) -> SimEntity:
+	var npc := _npc(npc_id)
+	var spot := Grid.find_free_cell(npc.cell + Vector2i.DOWN, 2)
+	Occupancy.place(e.id, spot)
+	e.cell = spot
+	Sim.npcs.talk(e, npc.id)
+	return npc
+
+
+func _choose(e: SimEntity, prefix: String) -> void:
+	var index := -1
+	for i in e.dialogue_actions.size():
+		if e.dialogue_actions[i].begins_with(prefix):
+			index = i
+	Sim.npcs.choose(e, index)
+
+
+## Kills a monster for `e` with guaranteed hits, so tests don't depend on dice.
+func _kill_for(e: SimEntity, mob: SimEntity) -> void:
+	Sim.combat.apply_damage(mob, mob.hp + 999, false, e)
+
+
+func _test_maps() -> void:
+	_check("wiki: Emberton is a safe town", Grid.is_safe_map(Grid.spawn_of("emberton")) and Grid.is_safe_map(TOWN))
+	_check("Mirage map: Emberton's holes lead down to Emberton Sewers", Grid.map_id_at(Grid.warp_at(HOLE).cell) == "emberton_sewers")
+	_check("Mirage map: the sewer ladder leads back up to Emberton", Grid.map_id_at(Grid.warp_at(SEWER_LADDER).cell) == "emberton")
+	_check("wiki: Journey's Dawn exits by a hole into Emberton Sewers", Grid.map_id_at(Grid.warp_at(Vector2i(395, 333)).cell) == "emberton_sewers")
+	_check("wiki: a Carlislian Fields hole leads to Carlislian Fields (B1)", Grid.map_id_at(Grid.warp_at(Vector2i(470, 364)).cell) == "carlislian_b1")
+	_check("wiki: Castle Wolverton's holes lead to Castle Wolverton (B1)", Grid.map_id_at(Grid.warp_at(Vector2i(588, 417)).cell) == "wolverton_b1")
+	_check("Mirage map: Carlislian Fields lie south of Emberton", Grid.map_id_at(TOWN + Vector2i(0, 90)) == "carlislian_fields")
+	_check("Mirage map: water is blocked, walls also block sight", not Grid.is_walkable(Vector2i(462, 330)) and Grid.has_los(Vector2i(461, 330), Vector2i(464, 330)))
+	_check("Jericho is a PvP zone", Grid.is_pvp_cell(Vector2i(570, 352)) and not Grid.is_pvp_cell(FIELDS))
+	_check("every map spawn is walkable", Grid.maps().all(func(m: Dictionary) -> bool: return Grid.is_walkable(Db.cell(m.spawn))))
+	_check("wiki: The Underworld (B3)'s West Portal leads to Kolasi", Grid.map_id_at(Grid.warp_at(Vector2i(3358, 450)).cell) == "kolasi")
+	_check("wiki: the Lowlands' rightmost hole leads to Lowland Mines (B1)", Grid.map_id_at(Grid.warp_at(Vector2i(635, 628)).cell) == "lowland_mines")
+	var b3: Vector2i = Grid.warp_at(Vector2i(2735, 650)).get("cell", Vector2i.ZERO)
+	_check("Mirage map: stairs facing a wall below step back out (Ghostlands B2 -> B3)", Grid.map_id_at(b3) == "ghostlands_b3" and Grid.is_walkable(b3))
+	_check("every NPC stands on a walkable tile", Db.npcs().values().all(func(n: Dictionary) -> bool:
+		return Grid.find_free_cell(Db.cell(n.cell), 1) != Occupancy.NO_CELL))
+	_check("spec §2.4: the gap between maps is out of bounds", not Grid.in_bounds(Vector2i(65, 30)))
+	_check("spec §3.2: heal and damage attributes in the Fields", Grid.zone(SHRINE, "heal") > 0 and Grid.zone(THORNS, "damage") > 0)
+
+
+func _test_warps_and_locks() -> void:
+	var e := _fresh(MAGE, HOLE + Vector2i(0, -2))
+	Sim.try_step(PLAYER, Vector2i.DOWN, false)
+	_advance(Constants.BASE_STEP_TICKS)
+	Sim.try_step(PLAYER, Vector2i.DOWN, false)
+	_check("spec §2.5: stepping onto the hole holds the player", e.cell == HOLE and not e.pending_warp.is_empty())
+	_advance(Constants.LOCK_WARP)
+	_check("spec §2.5: after 8 ticks the player is in Emberton Sewers, south of the ladder",
+			Grid.map_id_at(e.cell) == "emberton_sewers" and e.cell == SEWER_LADDER + Vector2i.DOWN)
+	_check("spec §2.5: a map change sends the ground list", not _named(&"ground_list").is_empty())
+	Sim.try_step(PLAYER, Vector2i.UP, false)
+	_advance(Constants.LOCK_WARP + Constants.BASE_STEP_TICKS)
+	_check("climbing the ladder lands north of the hole", e.cell == HOLE + Vector2i.UP)
+	var hole := _fresh(MAGE, HOLE + Vector2i.RIGHT)
+	Sim.try_step(PLAYER, Vector2i.LEFT, false)
+	_advance(Constants.LOCK_WARP)
+	_check("a hole works from any direction", Grid.map_id_at(hole.cell) == "emberton_sewers")
+	var k := _fresh(KNIGHT, FIELD)
+	var mob := _spawn_mob("butterfly", k.cell + Vector2i.RIGHT)
+	Sim.combat.command_attack(k, mob.id)
+	var before := k.cell
+	Sim.try_step(PLAYER, Vector2i.UP, false)
+	_check("spec §2.3: an attack locks movement", k.cell == before)
+	_check("spec §2.1: facing updates even when the step fails", k.facing == Vector2i.UP)
+
+
+func _test_melee_auto_attack() -> void:
+	var k := _fresh(KNIGHT, FIELD)
+	_check("wiki: a Knight starts with a Spiked Club, Wooden Shield and Cloth Shirt",
+			k.equipment.main_hand.id == "spiked_club" and k.equipment.off_hand.id == "wooden_shield" and k.equipment.body.id == "cloth_shirt")
+	_check("wiki: skills start at 10", k.skill("melee") == 10 and k.skill("defence") == 10)
+	_check("wiki: a shield gives 10% block", is_equal_approx(float(k.derived.block), 0.10))
+	var troll := _spawn_mob("troll", k.cell + Vector2i(1, 1))
+	_check("wiki: a Troll has 65 health", troll.hp == 65)
+	Sim.combat.command_attack(k, troll.id)
+	_check("wiki: melee reaches the diagonal tiles", not _named(&"attacked").is_empty())
+	var swings := 0
+	while troll.is_alive() and swings < 40:
+		_advance(Constants.ATTACK_CD_TICKS)
+		swings += 1
+	_check("wiki auto attack keeps swinging until the target dies", not troll.is_alive())
+	_check("wiki: the Troll's 50 experience is awarded", k.xp == 50)
+	_check("wiki: melee attacks train Melee", int(k.skills.melee.exp) > 0 or int(k.skills.melee.level) > 10)
+	_check("auto attack stops once the target is dead", not k.auto_attack)
+	var far := _spawn_mob("troll", k.cell + Vector2i(3, 0))
+	Sim.combat.command_attack(k, far.id)
+	_check("melee can't reach 3 tiles", far.hp == far.max_hp())
+	var safe := _fresh(KNIGHT, TOWN)
+	Sim.combat.command_attack(safe, 0)
+	_check("wiki: no fighting in a safe town", _named(&"attacked").is_empty())
+
+
+func _test_ranged_and_magic() -> void:
+	var r := _fresh(RANGER, FIELD)
+	_check("wiki: a Ranger starts with a Wooden Bow and 1000 Wooden Arrows",
+			r.equipment.main_hand.id == "wooden_bow" and int(r.equipment.off_hand.count) == 1000)
+	var troll := _spawn_mob("troll", r.cell + Vector2i(4, 0))
+	Sim.combat.command_attack(r, troll.id)
+	_check("wiki: a bow shot spends an arrow", int(r.equipment.off_hand.count) == 999)
+	_check("wiki: bows reach 4 tiles", not _named(&"projectile").is_empty())
+	_advance(5)
+	_check("the arrow arrives one tile per tick", troll.hp < troll.max_hp() or not _named(&"missed").is_empty())
+	r.equipment.off_hand.count = 1
+	_advance(Constants.ATTACK_CD_TICKS)
+	_advance(Constants.ATTACK_CD_TICKS)
+	_check("wiki: no arrows, no shooting", not r.equipment.has("off_hand") and not r.auto_attack)
+	var m := _fresh(MAGE, FIELD)
+	_check("wiki: a Mage starts with a Warped Staff", m.equipment.main_hand.id == "warped_staff" and m.attack_type == "magic")
+	var mob := _spawn_mob("troll", m.cell + Vector2i(0, 3))
+	var mana := m.mp
+	Sim.combat.command_attack(m, mob.id)
+	_check("wiki: a staff costs its mana per shot", m.mp == mana - 1)
+	_check("wiki: magic never misses", _named(&"missed").is_empty() and mob.hp < mob.max_hp())
+	_check("wiki: magic trains Magic", int(m.skills.magic.exp) > 0)
+	m.mp = 0
+	_advance(Constants.ATTACK_CD_TICKS)
+	_check("wiki: no mana, no magic", not m.auto_attack)
+
+
+func _test_death_and_charms() -> void:
+	var e := _fresh(KNIGHT, FIELD)
+	e.xp = 64
+	Sim.combat.apply_damage(e, e.hp + 50, false, null)
+	_check("spec §5.8: HP 0 enters dead", e.life == SimEntity.Life.DEAD)
+	_check("wiki: 12.5% experience lost", e.xp == 56)
+	Sim.action(PLAYER, &"respawn", [])
+	_check("Mirage client: Respawn waits out the short death pause", e.life == SimEntity.Life.DEAD)
+	_advance(Constants.ticks(Constants.DEAD_S) + 20)
+	_check("Mirage client: the dead stay down until they press Respawn", e.life == SimEntity.Life.DEAD)
+	Sim.action(PLAYER, &"respawn", [])
+	_check("wiki: a new character wakes in Journey's Dawn with full health", e.life == SimEntity.Life.ALIVE
+			and e.hp == e.max_hp() and Grid.chebyshev(e.cell, Grid.spawn_of("journeys_dawn")) <= 2)
+	_talk_to(e, "temple")
+	_choose(e, "bind")
+	Sim.combat.apply_damage(e, e.hp + 50, false, null)
+	_advance(Constants.ticks(Constants.DEAD_S) + 1)
+	Sim.action(PLAYER, &"respawn", [])
+	_check("Mirage temples: 'Yes Please' makes the Emberton temple home", e.home_temple == "emberton"
+			and Grid.chebyshev(e.cell, Grid.spawn_of("emberton")) <= 2)
+	var c := _fresh(KNIGHT, FIELD)
+	c.level = 20
+	c.equipment.charm = Items.make("charm_of_war")
+	c.rebuild_gear()
+	c.xp = 100
+	Sim.combat.apply_damage(c, c.hp + 50, false, null)
+	_check("wiki: a charm cancels the loss", c.xp == 100)
+	_check("wiki: and crumbles to dust", not c.equipment.has("charm"))
+
+
+func _test_regen_and_nourishment() -> void:
+	var e := _fresh(KNIGHT, FIELD)
+	_check("a new character starts nourished", is_equal_approx(e.nourishment, Constants.NOURISH_MAX))
+	e.hp = 1
+	_advance(Constants.ticks(Constants.REGEN_INTERVAL_S) + 1)
+	_check("wiki: a Knight regains 10 health every 5 s, whatever the pose", e.hp == 1 + 10)
+	e.nourishment = 0.0
+	e.hp = 1
+	_advance(Constants.ticks(Constants.REGEN_INTERVAL_S) + 1)
+	_check("wiki: no regeneration without nourishment", e.hp == 1)
+	e.inventory.add(Items.make("meat"))
+	Sim.items.use(e, _slot_of(e, "meat"))
+	_check("wiki: Meat adds 5 nourishment", int(e.nourishment) == 5)
+	_check("Mirage: eating floats a food noise", _named(&"verbalise").any(func(ev: Array) -> bool:
+		return ev[1][0] == e.id and ItemDesk.FOOD_NOISES.has(ev[1][1])))
+	var other := Sim.join_player(PLAYER + 1, MAGE, e.cell)
+	other.cell = e.cell  # town tiles let players stack; here we force it
+	e.hp = 1
+	_advance(Constants.ticks(Constants.REGEN_INTERVAL_S) + 1)
+	_check("wiki: no regeneration while stacked on another player", e.hp == 1 and Sim.is_stacked(e)
+			and _named(&"status").back()[1][2] == true)
+	Sim.leave_player(other.id)
+	e.nourishment = Constants.NOURISH_MAX
+	Sim.items.use(e, _slot_of(e, "meat"))
+	_check("wiki: nourishment caps at 60", int(e.nourishment) == Constants.NOURISH_MAX)
+	_advance(Constants.ticks(Constants.NOURISH_POINT_S))
+	_check("wiki: a point of nourishment lasts a minute", int(e.nourishment) == Constants.NOURISH_MAX - 1)
+	var town := _fresh(KNIGHT, TOWN)
+	town.hp = 1
+	_advance(Constants.ticks(Constants.REGEN_INTERVAL_S) + 1)
+	_check("wiki: no regeneration in a safe zone", town.hp == 1)
+	var shrine := _fresh(KNIGHT, SHRINE)
+	shrine.hp = 1
+	_advance(Constants.ticks(1.0))
+	_check("spec §3.2: the heal tile heals", shrine.hp > 1)
+
+
+func _test_levels_and_skills() -> void:
+	var e := _fresh(KNIGHT, FIELD)
+	var hp := e.max_hp()
+	e.hp = 1
+	_check("Mirage client: the Tibia curve (100 xp to level 2, 15,694,800 total to level 100)",
+			Rules.xp_to_next(1) == 100 and Rules.total_xp(100) == 15694800)
+	_check("Mirage client: skill exp at 10 is 49 x the vocation factor (a Mage's Magic 0.8 -> 39)",
+			Rules.skill_exp_to_next(10, 0.8) == 39)
+	Sim.grant_xp(e, Rules.xp_to_next(1))
+	_check("level up", e.level == 2)
+	_check("wiki: a Knight level adds 3 Stamina (15 HP)", e.max_hp() == hp + 15)
+	_check("spec §4.4: level up restores health", e.hp == e.max_hp())
+	_check("level up is announced", not _named(&"level_up").is_empty())
+	var exp_needed := Rules.skill_exp_to_next(10, float(e.vocation().skill_factors.defence))
+	Sim.train(e, "defence", exp_needed)
+	_check("wiki: skills grow by use", e.skill("defence") == 11)
+	_check("training a skill raises mitigation", float(e.derived.mitigation) > Rules.mitigation(10, 0))
+	_check("wiki: Knights train Defence faster than Mages do",
+			Rules.skill_exp_to_next(10, float(Db.klass("knight").skill_factors.defence)) < Rules.skill_exp_to_next(10, float(Db.klass("mage").skill_factors.defence)))
+
+
+func _test_monsters() -> void:
+	var e := _fresh(KNIGHT, FIELD)
+	var troll := _spawn_mob("troll", e.cell + Vector2i(5, 0))
+	_advance(2)
+	_check("wiki: monsters detect players 5 tiles away", troll.brain == SimEntity.Brain.CHASE and troll.target == PLAYER)
+	var far := _spawn_mob("troll", e.cell + Vector2i(0, 7))
+	_advance(1)
+	_check("wiki: but not 7 tiles away", far.brain != SimEntity.Brain.CHASE)
+	_advance(140)
+	_check("chasing monsters close in and attack", Grid.chebyshev(troll.cell, e.cell) <= 1 and e.hp < e.max_hp())
+	var cyclops := _spawn_mob("cyclops", FIELD + Vector2i(-6, -6))
+	_check("wiki: a Cyclops has 250 health and 425 experience", cyclops.hp == 250 and cyclops.experience == 425)
+	_check("wiki: a Cyclops moves at speed 1.4", cyclops.step_ticks(false) == Rules.monster_step_ticks(1.4))
+	var mage := _spawn_mob("troll_mage", FIELD + Vector2i(6, -6))
+	_check("wiki: a Troll Mage attacks with Mana magic", mage.attack_type == "magic" and mage.element == "mana")
+	_check("wiki: Trolls are weak to fire", is_equal_approx(float(troll.derived.resist.fire), -0.05))
+	var returning := _spawn_mob("troll", e.cell + Vector2i(0, 3))
+	returning.brain = SimEntity.Brain.RETURN
+	var hp := returning.hp
+	Sim.combat.resolve(e, returning, 999.0, "melee", "physical")
+	_check("spec §10: returning monsters are invulnerable", returning.hp == hp)
+
+
+func _test_spells() -> void:
+	var k := _fresh(KNIGHT, FIELD)
+	_check("wiki: no spells at level 1", Sim.spells.known(k).is_empty())
+	k.level = 15
+	_check("wiki: a level 15 Knight knows Throwing Axe, Devastate and Execute",
+			Sim.spells.known(k).has("throwing_axe") and Sim.spells.known(k).has("devastate") and Sim.spells.known(k).has("execute"))
+	k.rebuild_gear()
+	k.mp = k.max_mp()
+	var troll := _spawn_mob("troll", k.cell + Vector2i.RIGHT)
+	k.target = troll.id
+	_check("wiki: Devastate hits the target", Sim.spells.cast(k, "devastate") and troll.hp < troll.max_hp())
+	_check("wiki: spells cost their mana", k.mp == k.max_mp() - 10)
+	_check("Mirage: the spell words float over the caster", _named(&"verbalise").any(func(ev: Array) -> bool:
+		return ev[1][0] == k.id and ev[1][2] == "spell"))
+	var before := k.hotbar[Constants.HOTBAR_ITEM_SLOTS]
+	Sim.spells.set_hotbar(k, Constants.HOTBAR_ITEM_SLOTS, "throwing_axe" if before != "throwing_axe" else "")
+	_check("wiki: spells cannot be changed in combat", Sim.in_combat(k) and k.hotbar[Constants.HOTBAR_ITEM_SLOTS] == before)
+	_check("wiki: the 1 s global cooldown blocks the next spell", not Sim.spells.cast(k, "throwing_axe"))
+	_advance(Constants.ticks(Constants.GLOBAL_COOLDOWN_S))
+	_check("wiki: Execute needs the target below 20% health", not Sim.spells.cast(k, "execute"))
+	troll.hp = 5
+	_check("wiki: and works once it is", Sim.spells.cast(k, "execute") and not troll.is_alive())
+	_check("Mirage: the combat icon is on while fighting", _named(&"status").back()[1][0] == true)
+	_advance(Constants.ticks(Constants.GLOBAL_COOLDOWN_S))
+	var mob := _spawn_mob("troll", k.cell + Vector2i(0, 1))
+	k.target = mob.id
+	k.mp = k.max_mp()
+	k.cooldowns.erase("devastate")
+	_check("wiki: say the incantation to cast", Sim.spells.cast_words(k, "evasto") and mob.hp < mob.max_hp())
+	_check("wiki: Devastate's cooldown is 4 s", int(k.cooldowns.devastate) - Sim.tick == 80)
+	k.level = 25
+	k.rebuild_gear()
+	k.mp = k.max_mp()
+	_advance(Constants.ticks(Constants.GLOBAL_COOLDOWN_S))
+	var a := _spawn_mob("butterfly", k.cell + Vector2i(-1, 0))
+	var b := _spawn_mob("butterfly", k.cell + Vector2i(-1, -1))
+	Sim.spells.cast(k, "whirlwind")
+	_check("wiki: Whirlwind hits every adjacent enemy", (a.hp < a.max_hp() or not a.is_alive()) and (b.hp < b.max_hp() or not b.is_alive()))
+
+	var r := _fresh(RANGER, FIELD)
+	r.level = 10
+	r.rebuild_gear()
+	r.mp = r.max_mp()
+	var t := _spawn_mob("troll", r.cell + Vector2i(3, 0))
+	r.target = t.id
+	Sim.spells.cast(r, "volley")
+	_check("wiki: Volley spends 3 arrows", int(r.equipment.off_hand.count) == 997)
+
+	var shaman := _fresh(MAGE, FIELD)
+	var ally := Sim.join_player(2, KNIGHT, FIELD + Vector2i(2, 0))
+	shaman.class_id = "shaman"
+	shaman.level = 5
+	shaman.rebuild_gear()
+	shaman.mp = shaman.max_mp()
+	ally.hp = 1
+	shaman.target = ally.id
+	_check("wiki: Healing Hands heals an ally", Sim.spells.cast(shaman, "healing_hands") and ally.hp > 1)
+	var s := _fresh(MAGE, FIELD)
+	s.level = 10
+	s.rebuild_gear()
+	s.mp = s.max_mp()
+	_check("wiki: conjuring a rune needs a Blank Rune", not Sim.spells.cast(s, "conjure_light_mana_missile"))
+	s.inventory.add(Items.make("blank_rune"))
+	_check("wiki: and makes 3 Light Mana Missiles", Sim.spells.cast(s, "conjure_light_mana_missile")
+			and s.inventory.count("light_mana_missile") == 3 and s.inventory.count("blank_rune") == 0)
+
+
+func _test_runes() -> void:
+	var m := _fresh(MAGE, FIELD)
+	m.inventory.add(Items.make("light_mana_missile", 3))
+	var troll := _spawn_mob("troll", m.cell + Vector2i(2, 0))
+	m.target = troll.id
+	Sim.items.use(m, _slot_of(m, "light_mana_missile"))
+	_check("wiki: Light Mana Missile needs Magic 25", m.inventory.count("light_mana_missile") == 3)
+	m.skills.magic.level = 25
+	m.rebuild_gear()
+	Sim.items.use(m, _slot_of(m, "light_mana_missile"))
+	_check("wiki: a rune hits the target and spends a charge", troll.hp < troll.max_hp() and m.inventory.count("light_mana_missile") == 2)
+	Sim.items.use(m, _slot_of(m, "light_mana_missile"))
+	_check("wiki: runes share the global cooldown", m.inventory.count("light_mana_missile") == 2)
+
+
+func _test_inventory() -> void:
+	var bag := Inventory.new(4)
+	_check("spec §7.3: potions stack to 99", bag.add(Items.make("health_vial", 99)) == 0 and bag.add(Items.make("health_vial", 50)) == 0)
+	_check("a full stack spills into the next slot", int(bag.at(0).count) == 99 and int(bag.at(1).count) == 50)
+	var quiver := Inventory.new(2)
+	var arrows := Items.make("wooden_arrow")
+	arrows.count = 1000
+	_check("wiki: arrows stack to 1000", quiver.add(arrows) == 0 and int(quiver.at(0).count) == 1000)
+	var split := Inventory.new(3)
+	split.add(Items.make("health_vial", 7))
+	split.split(0)
+	_check("spec §7.3: split takes half rounded down", int(split.at(0).count) == 4 and int(split.at(1).count) == 3)
+	var e := _fresh(KNIGHT, FIELD)
+	_check("wiki: every vocation starts with 5 Weak Potions and 5 Meat", e.inventory.count("weak_potion") == 5 and e.inventory.count("meat") == 5)
+	Sim.items.drop(e, _slot_of(e, "weak_potion"))
+	_check("wiki: starting items are soulbound", e.inventory.count("weak_potion") == 5)
+	e.hp = 1
+	Sim.items.use(e, _slot_of(e, "weak_potion"))
+	_check("wiki: a Weak Potion restores 50 health", e.hp == mini(51, e.max_hp()))
+	var anvil := Items.make("chain_armour")
+	for i in 20:
+		e.inventory.add(Items.make("chain_armour"))
+	_check("wiki: the weight cap stops looting", not Sim.items.fits_cap(e, anvil))
+	var other := _fresh(MAGE, FIELD)
+	var uid := Sim.items.spawn_ground(other.cell, Items.make("apple", 2), 99)
+	Sim.items.pickup(other)
+	_check("spec §10: someone else's loot is protected for a while", Sim.items.ground.has(uid))
+	Sim.tick += Constants.ticks(Constants.LOOT_OWNER_S)
+	Sim.items.pickup(other)
+	_check("then anyone may take it", not Sim.items.ground.has(uid) and other.inventory.count("apple") == 2)
+
+
+func _test_equipment() -> void:
+	var e := _fresh(KNIGHT, FIELD)
+	e.inventory.add(Items.make("primitive_sword"))
+	Sim.items.equip(e, _slot_of(e, "primitive_sword"))
+	_check("wiki: a Primitive Sword needs Melee 15", e.equipment.main_hand.id == "spiked_club")
+	e.skills.melee.level = 15
+	e.rebuild_gear()
+	Sim.items.equip(e, _slot_of(e, "primitive_sword"))
+	_check("and is wielded once Melee is 15", e.equipment.main_hand.id == "primitive_sword" and e.inventory.count("spiked_club") == 1)
+	_check("weapon attack feeds attack power", is_equal_approx(float(e.derived.attack), Rules.attack_power(4, 15)))
+	e.inventory.add(Items.make("steel_axe"))
+	Sim.items.equip(e, _slot_of(e, "steel_axe"))
+	_check("wiki: axes need both hands", e.equipment.main_hand.id == "steel_axe" and not e.equipment.has("off_hand"))
+	e.inventory.add(Items.make("iron_armour"))
+	Sim.items.equip(e, _slot_of(e, "iron_armour"))
+	_check("wiki: Iron Armour needs level 10", e.equipment.body.id == "cloth_shirt")
+	e.level = 10
+	e.rebuild_gear()
+	Sim.items.equip(e, _slot_of(e, "iron_armour"))
+	_check("wiki: armour adds to mitigation", e.equipment.body.id == "iron_armour" and float(e.gear.armour) >= 2.0)
+	var dur := int(e.equipment.body.dur)
+	for i in Constants.DURABILITY_PER_HITS:
+		Sim.items.wear_on_hit(e)
+	_check("spec §7.5: 1 durability per 300 hits taken", int(e.equipment.body.dur) == dur - 1)
+	e.equipment.body.dur = 1
+	Sim.items.wear_on_death(e)
+	_check("spec §7.5: at 0 the item stops contributing", float(e.gear.get("armour", 0)) < 2.0)
+	e.money = 100000
+	Sim.items.repair_all(e)
+	_check("spec §7.5: repairs restore it", int(e.equipment.body.dur) == int(Db.item("iron_armour").durability))
+	_check("Mirage client: worn gear never changes the character's look", Sim.info(e).look == e.look)
+
+
+func _test_loot() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var rolled := 0
+	var mods_ok := true
+	for i in 300:
+		var drop := Items.roll("plain_ring", 1, rng)
+		if not (drop.rolls as Dictionary).is_empty():
+			rolled += 1
+		mods_ok = mods_ok and (drop.mods as Array).size() == Items.MODS_PER_ITEM
+	_check("wiki: drops roll primary and secondary stats", rolled > 200)
+	_check("wiki: drops roll two bonus modifiers", mods_ok)
+	var plain := Items.make("plain_ring")
+	_check("wiki: shop stock has no rolls", (plain.rolls as Dictionary).is_empty() and (plain.mods as Array).is_empty())
+	var fortified := Items.make("iron_helmet")
+	fortified.mods = ["fortified"]
+	_check("wiki: Fortified adds armour by item level", int(Items.stats_of(fortified).armour) == 1 + 1)
+	var e := _fresh(KNIGHT, FIELD)
+	var troll := _spawn_mob("troll", e.cell + Vector2i.RIGHT)
+	var money_before := e.money
+	_kill_for(e, troll)
+	_check("Mirage: coins from a kill go straight to the purse", e.money > money_before)
+	_check("Mirage: kills no longer scatter loot on the ground", Sim.items.ground.is_empty())
+	var uid := Sim.items.spawn_bag(e, e.cell + Vector2i.RIGHT, [Items.make("apple", 3), Items.make("plain_ring")])
+	_check("Mirage: a bag holding gear is an equipment bag", Sim.items.bags[uid].type == ItemDesk.BAG_EQUIPMENT)
+	var other := SimEntity.new()
+	other.id = 99
+	other.cell = e.cell + Vector2i.DOWN
+	Sim.items.take_loot(other, uid, [0])
+	_check("Mirage: only the bag's owner can loot it", (Sim.items.bags[uid].items as Array).size() == 2)
+	Sim.items.take_loot(e, uid, [0, 0, 7])
+	_check("Take Selected takes each chosen item once", e.inventory.count("apple") == 3
+			and (Sim.items.bags[uid].items as Array).size() == 1)
+	Sim.items.take_loot(e, uid, [0])
+	_check("an emptied bag shows as looted", Sim.items.bags[uid].type == ItemDesk.BAG_LOOTED)
+	Sim.tick += Constants.ticks(Constants.LOOTED_BAG_S)
+	Sim.items.update()
+	_check("a looted bag fades", not Sim.items.bags.has(uid))
+
+
+func _test_quests() -> void:
+	var e := _fresh(MAGE, TOWN)
+	_talk_to(e, "elder")
+	_choose(e, "accept:town_1")
+	_check("spec §11: accept makes it active", Sim.quests.state(e, "town_1") == QuestDesk.ACTIVE)
+	Sim.teleport(e, FIELDS, Vector2i.DOWN)
+	_check("spec §11: visit completes in Carlislian Fields", Sim.quests.state(e, "town_1") == QuestDesk.COMPLETE)
+	Sim.teleport(e, TOWN, Vector2i.UP)
+	_talk_to(e, "elder")
+	_choose(e, "turnin:town_1")
+	_check("spec §11: turn in pays money, experience and the item", Sim.quests.state(e, "town_1") == QuestDesk.TURNED_IN
+			and e.money == 50 and e.inventory.count("health_vial") == 1 and e.xp > 0)
+	_talk_to(e, "elder")
+	_choose(e, "accept:town_2")
+	Sim.teleport(e, FIELDS, Vector2i.UP)
+	_talk_to(e, "ranger_captain")
+	_choose(e, "deliver:town_2")
+	_check("spec §11: delivering the letter completes it", Sim.quests.state(e, "town_2") == QuestDesk.TURNED_IN)
+	e.level = 2
+	_talk_to(e, "ranger_captain")
+	_choose(e, "accept:field_1")
+	for i in 6:
+		Sim.quests.on_kill(e, "troll")
+	_check("spec §11: kill quests count Trolls", Sim.quests.state(e, "field_1") == QuestDesk.COMPLETE)
+	Sim.teleport(e, TOWN, Vector2i.UP)
+	_talk_to(e, "elder")
+	_choose(e, "accept:town_3")
+	e.inventory.add(Items.make("troll_fur", 5))
+	Sim.quests.on_inventory(e)
+	_talk_to(e, "elder")
+	_choose(e, "turnin:town_3")
+	_check("spec §11: collect consumes the Troll Fur", e.inventory.count("troll_fur") == 0 and Sim.quests.state(e, "town_3") == QuestDesk.TURNED_IN)
+
+
+## Wiki Hog: the Ice enchanter in Cyclopian Lands, gear level 30-100, Ice Shards for weapons.
+func _test_enchanting() -> void:
+	var e := _fresh(KNIGHT, FIELD)
+	var weapon_id := ""
+	var helmet_id := ""
+	for id: String in Db.items():
+		var tpl := Items.template(id)
+		var level := Items.item_level(id)
+		if level >= 30 and level <= 100 and weapon_id.is_empty() and tpl.get("slot", "") == "main_hand" and tpl.get("weapon", "") == "sword":
+			weapon_id = id
+		if level >= 30 and level <= 100 and helmet_id.is_empty() and tpl.get("slot", "") == "head":
+			helmet_id = id
+	e.inventory.add(Items.make(weapon_id))
+	e.inventory.add(Items.make(helmet_id))
+	e.inventory.add(Items.make("blue_ear", Items.enchant_cost(helmet_id)))
+	_talk_to(e, "hog")
+	_choose(e, "enchant")
+	_check("wiki Hog: lists the carried gear that qualifies", e.dialogue_actions.size() == 3)
+	var weapon_slot := _slot_of(e, weapon_id)
+	_choose(e, "enchant_item:%d" % weapon_slot)
+	_check("Mirage: no Ice Shards, no weapon enchant", str(e.inventory.at(weapon_slot).get("enchant", "")) == "")
+	e.inventory.add(Items.make("ice_shard", Items.enchant_cost(weapon_id)))
+	_talk_to(e, "hog")
+	_choose(e, "enchant")
+	_choose(e, "enchant_item:%d" % weapon_slot)
+	_check("wiki Elements: an enchanted weapon takes the enchanter's element",
+			Items.element_of(e.inventory.at(weapon_slot)) == "ice" and e.inventory.count("ice_shard") == 0)
+	_talk_to(e, "hog")
+	_choose(e, "enchant")
+	_choose(e, "enchant_item:%d" % _slot_of(e, helmet_id))
+	# Straight onto the paperdoll: equip rules (level 30 gear on a level 1 knight) are tested elsewhere.
+	e.equipment["main_hand"] = e.inventory.take_at(_slot_of(e, weapon_id))
+	e.equipment["head"] = e.inventory.take_at(_slot_of(e, helmet_id))
+	e.rebuild_gear()
+	var base := float(e.vocation().get("resist", {}).get("ice", 0.0))
+	_check("Mirage client: the weapon swings Ice once equipped", e.element == "ice")
+	_check("wiki Elements: an enchanted helmet adds Ice resist", is_equal_approx(float(e.derived.resist.ice), base + Constants.ENCHANT_RESIST))
+
+
+func _test_npcs() -> void:
+	var e := _fresh(RANGER, TOWN)
+	e.money = 1000
+	_talk_to(e, "marc")
+	_choose(e, "shop")
+	_check("wiki: Marc's archery shop opens", not _named(&"shop").is_empty())
+	var arrows := int(e.equipment.off_hand.count)
+	Sim.action(PLAYER, &"buy", ["stone_arrow", 1])
+	_check("wiki: 100 Stone Arrows for 25 copper", e.inventory.count("stone_arrow") == 100 and e.money == 975)
+	Sim.action(PLAYER, &"sell", [_slot_of(e, "stone_arrow"), 100])
+	_check("spec §8: sold back at 30%", e.money == 975 + Rules.shop_buy_price(25, 100, 100))
+	_check("selling arrows can't print money", e.money < 1000 and int(e.equipment.off_hand.count) == arrows)
+	var money := e.money
+	_talk_to(e, "fitch")
+	_choose(e, "shop")
+	Sim.action(PLAYER, &"buy", ["wooden_shield", 1])
+	_check("wiki: Fitch sells a Wooden Shield for 2 silver", e.inventory.count("wooden_shield") == 1 and e.money == money - 200)
+	Sim.action(PLAYER, &"sell", [_slot_of(e, "weak_potion"), 1])
+	_check("soulbound items can't be sold", e.inventory.count("weak_potion") == 5)
+	e.hp = 1
+	_talk_to(e, "temple")
+	_choose(e, "heal")
+	_check("the temple heals for free below level 5", e.hp == e.max_hp())
+	_talk_to(e, "banker")
+	_choose(e, "bank")
+	Sim.action(PLAYER, &"deposit", [_slot_of(e, "wooden_shield")])
+	_check("the banker stores items", e.bank.count("wooden_shield") == 1)
+	Sim.action(PLAYER, &"withdraw", [0])
+	_check("and gives them back", e.inventory.count("wooden_shield") == 1)
+	_talk_to(e, "elder")
+	_check("dialogue offers the first quest", e.dialogue_actions.has("accept:town_1"))
+
+
+func _test_chat_and_party() -> void:
+	var a := _fresh(MAGE, FIELD)
+	var b := Sim.join_player(2, RANGER, FIELD + Vector2i(2, 0))
+	Sim.join_player(3, KNIGHT, TOWN)
+	_events.clear()
+	Sim.social.chat(a, "hello")
+	_check("spec §12.1: local chat reaches players within 20 tiles", _named(&"chat").size() == 1)
+	_events.clear()
+	Sim.social.chat(a, "/g hi all")
+	_check("spec §12.1: /g is global", _named(&"chat")[0][1][1] == "global")
+	Sim.social.chat(a, "/invite %s" % b.display_name)
+	Sim.social.accept(b)
+	_check("spec §12.2: invite and accept form a party", a.party != 0 and a.party == b.party)
+	a.level = 1
+	b.level = 3
+	Sim.social.share_xp(a, 40)
+	_check("spec §12.2: experience shared by level", a.xp == 10 and b.xp == 30)
+	Sim.social.leave_party(a)
+	Sim.social.leave_party(b)
+	_check("spec §12.2: the party disbands when the last member leaves", b.party == 0)
+
+
+func _test_trade() -> void:
+	var a := _fresh(MAGE, FIELD)
+	var b := Sim.join_player(2, RANGER, FIELD + Vector2i(2, 0))
+	a.inventory.add(Items.make("apple", 3))
+	Sim.social.request_trade(a, b)
+	Sim.social.accept(b)
+	Sim.social.offer_item(a, _slot_of(a, "weak_potion"))
+	_check("soulbound items can't be offered", a.inventory.count("weak_potion") == 5)
+	Sim.social.offer_item(a, _slot_of(a, "apple"))
+	Sim.social.confirm_trade(a)
+	Sim.social.confirm_trade(b)
+	_check("spec §8: both confirm: an atomic swap", a.inventory.count("apple") == 0 and b.inventory.count("apple") == 3)
+
+
+func _test_guild() -> void:
+	var a := _fresh(MAGE, FIELD)
+	var b := Sim.join_player(2, RANGER, FIELD + Vector2i(2, 0))
+	Sim.social.chat(a, "/guild create Mirage Devs MRD")
+	_check("spec §12.3: a guild with a tag", a.guild == "Mirage Devs" and Sim.social.tag_of(a) == "MRD")
+	Sim.social.chat(a, "/guild invite %s" % b.display_name)
+	Sim.social.accept(b)
+	_check("spec §12.3: members join by invite", b.guild == "Mirage Devs")
+
+
+func _test_monster_spells() -> void:
+	var e := _fresh(KNIGHT, FIELDS)
+	var failed: Array[String] = []
+	for mob_id: String in Db.mobs():
+		for spell: String in Db.mob(mob_id).get("spells", []):
+			e.life = SimEntity.Life.ALIVE
+			e.hp = e.max_hp()
+			var mob := Sim.brains.spawn(mob_id, Grid.find_free_cell(e.cell + Vector2i.RIGHT), -1)
+			mob.hp = mob.max_hp() / 4
+			Sim.brains._players.assign([e])
+			if Grid.chebyshev(mob.cell, e.cell) != 1 or not Sim.brains.cast(mob, e, spell):
+				failed.append("%s:%s" % [mob_id, spell])
+			Sim.remove_entity(mob.id)
+	_check("wiki: every monster spell lands from beside its target (failed: %s)" % [failed], failed.is_empty())
+
+
+func _test_ferry() -> void:
+	var e := _fresh(RANGER, TOWN)
+	e.money = 600
+	_talk_to(e, "kel")
+	_choose(e, "ferry:gilead")
+	_check("wiki: the Gilead route needs level 10", Grid.map_id_at(e.cell) != "gilead" and e.money == 600)
+	e.level = 10
+	e.money = 400
+	_talk_to(e, "kel")
+	_choose(e, "ferry:gilead")
+	_check("wiki: Kel's fare to Gilead is 5 silver", Grid.map_id_at(e.cell) != "gilead" and e.money == 400)
+	e.money = 600
+	_talk_to(e, "kel")
+	_choose(e, "ferry:gilead")
+	_check("wiki: Kel sails to Gilead", Grid.map_id_at(e.cell) == "gilead" and e.money == 100)
+	_talk_to(e, "lisa")
+	_check("wiki: Lisa only offers Emberton from Gilead", e.dialogue_actions.has("ferry:emberton") and e.dialogue_actions.size() == 2)
+	e.level = 130
+	_talk_to(e, "karon")
+	_choose(e, "ferry:realm_of_loss")
+	_check("wiki: Karon's fare to the Realm of Loss is 5 Chaos Fragments", Grid.map_id_at(e.cell) != "realm_of_loss")
+	e.inventory.add(Items.make("chaos_fragments", 6))
+	_talk_to(e, "karon")
+	_choose(e, "ferry:realm_of_loss")
+	_check("wiki: Karon sails to the Realm of Loss", Grid.map_id_at(e.cell) == "realm_of_loss" and e.inventory.count("chaos_fragments") == 1)
+
+
+func _test_pvp() -> void:
+	var spot := Grid.find_free_cell(JERICHO)
+	var a := _fresh(KNIGHT, spot)
+	var b := Sim.join_player(2, RANGER, spot + Vector2i(2, 0))
+	var c := Sim.join_player(3, MAGE, spot + Vector2i(0, 2))
+	_check("wiki: Jericho lets players fight", Sim.combat.can_harm(a, b))
+	Sim.combat.apply_damage(b, 1, false, a)
+	_check("wiki: hitting a peaceful player gives a white skull", a.skull == PvpDesk.Skull.WHITE and Sim.pvp.is_locked(a))
+	_check("wiki: the PvP lock keeps you out of safe zones", Sim.pvp.blocks_step(a, TOWN))
+	Sim.combat.apply_damage(a, 1, false, b)
+	_check("wiki: defending yourself gives no skull", b.skull == PvpDesk.Skull.NONE and not Sim.pvp.is_locked(b))
+	Sim.combat.apply_damage(a, 1, false, c)
+	_check("wiki: hitting a skulled player unprovoked gives a yellow skull", c.pvp_yellow.has(a.id) and c.skull == PvpDesk.Skull.NONE)
+	b.xp = 80
+	Sim.combat.apply_damage(b, b.hp + 999, false, a)
+	_check("wiki: an innocent victim loses the normal 12.5%", b.xp == 70)
+	_check("wiki: an unjust kill counts and locks for 10 minutes", a.pvp_kills.size() == 1
+			and a.pvp_lock_until >= Sim.tick + Constants.ticks(PvpDesk.LOCK_KILL_S) - 1)
+	a.xp = 100
+	Sim.combat.apply_damage(a, a.hp + 999, false, c)
+	_check("wiki: a white skull loses 25% and the skull on death", a.xp == 75 and a.skull == PvpDesk.Skull.NONE)
+	_check("wiki: a yellow skull ends when its target dies", c.pvp_yellow.is_empty())
+	var now := Time.get_unix_time_from_system()
+	c.pvp_kills = [now, now, now, now, now, now]
+	_advance(Constants.ticks(Constants.DEAD_S) + 1)
+	Sim.action(a.id, &"respawn", [])
+	Sim.teleport(a, c.cell + Vector2i(1, 0), Vector2i.LEFT)
+	Sim.combat.apply_damage(a, a.hp + 999, false, c)
+	_check("wiki: 7 unjust kills in 7 days make an Outlaw", c.skull == PvpDesk.Skull.RED)
+	c.xp = 100
+	Sim.combat.apply_damage(c, c.hp + 999, false, null)
+	_check("wiki: an Outlaw loses 50% and keeps the skull", c.xp == 50 and c.skull == PvpDesk.Skull.RED)
+
+
+func _test_appearance() -> void:
+	var knight := Outfits.default_look("knight", "male")
+	_check("Mirage client: a Knight is body 1 + skin 0 + head 4, body tinted b4b4b4",
+			knight.body == 1 and knight.skin == 0 and knight.head == 4 and knight.body_colour == "b4b4b4" and knight.back == Outfits.NONE)
+	var shaman := Outfits.default_look("shaman", "female")
+	_check("Mirage client: a Shaman has its own body, skin and default head", shaman.body == 123 and shaman.skin == 122 and shaman.head == 88)
+	_check("wiki Outfits: 57 heads, 5 bodies, 51 back items, 72 colours", Outfits.entries("head").size() == 57
+			and Outfits.entries("body").size() == 5 and Outfits.entries("back").size() == 51 and Outfits.colours().size() == 72)
+	var e := _fresh(KNIGHT, TOWN)
+	_check("a player joins with their vocation's look", e.look == Outfits.default_look("knight", e.gender) and Sim.info(e).look == e.look)
+	var wanted := e.look.duplicate()
+	wanted.head = 37
+	Sim.action(PLAYER, &"set_appearance", [wanted])
+	_check("wiki: the Knight Helmet needs level 40", e.look.head == 4)
+	e.level = 40
+	_events.clear()
+	Sim.action(PLAYER, &"set_appearance", [wanted])
+	_check("wiki: at level 40 a Knight can wear it, and everyone nearby sees it", e.look.head == 37 and not _named(&"look").is_empty())
+	var staff := e.look.duplicate()
+	staff.back = 107
+	Sim.action(PLAYER, &"set_appearance", [staff])
+	_check("wiki: a Knight can't carry a Mage's staff on the back", e.look.back == Outfits.NONE)
+	var sword := e.look.duplicate()
+	sword.back = 99
+	Sim.action(PLAYER, &"set_appearance", [sword])
+	_check("wiki: a level 10+ Knight can carry the Wooden Sword on the back", e.look.back == 99)
+	var female_hair := e.look.duplicate()
+	female_hair.head = 81
+	Sim.action(PLAYER, &"set_appearance", [female_hair])
+	_check("wiki: hairstyles follow gender", e.look.head == 37)
+	var painted := e.look.duplicate()
+	painted.body_colour = "123456"
+	Sim.action(PLAYER, &"set_appearance", [painted])
+	_check("only the client's 72 colours can be painted", e.look.body_colour == "b4b4b4")
+	painted.body_colour = "d30000"
+	Sim.action(PLAYER, &"set_appearance", [painted])
+	_check("a palette colour paints the body", e.look.body_colour == "d30000")
+	Sim.save_player(e)
+	var saved := e.look.duplicate()
+	Sim.stop()
+	Occupancy.clear()
+	Sim.start(4242)
+	var back := Sim.join_player(PLAYER, KNIGHT, TOWN)
+	_check("the look is saved with the character", back.look == saved)
+
+
+func _test_emotes() -> void:
+	var e := _fresh(RANGER, TOWN)
+	Sim.action(PLAYER, &"emote_state", ["chatting"])
+	_check("Mirage emote: typing shows the chat bubble to everyone", e.emote == "chatting" and Sim.info(e).emote == "chatting")
+	Sim.action(PLAYER, &"emote_state", ["teleport"])
+	_check("a client can't claim any other emote", e.emote == "chatting")
+	Sim.action(PLAYER, &"emote_state", [""])
+	_talk_to(e, "marc")
+	_check("Mirage emote: talking to an NPC", e.emote == "npc_interaction")
+	Sim.action(PLAYER, &"close_npc", [])
+	_talk_to(e, "banker")
+	_check("Mirage emote: at the bank", e.emote == "bank")
+	Sim.action(PLAYER, &"close_npc", [])
+	_check("the emote clears when the pane closes", e.emote == "")
+	e.skull = PvpDesk.Skull.WHITE
+	Sim.refresh_emote(e)
+	_check("Mirage emote: a white skull shows over a white-skulled player", e.emote == "white_skull")
+
+
+func _test_save_round_trip() -> void:
+	var e := _fresh(KNIGHT, FIELD)
+	e.money = 777
+	Sim.train(e, "melee", 500)
+	Sim.save_player(e)
+	var melee := e.skill("melee")
+	var cell := e.cell
+	Sim.stop()
+	Occupancy.clear()
+	Sim.start(4242)
+	var back := Sim.join_player(PLAYER, KNIGHT, TOWN)
+	_check("spec §13: a rejoin restores money, skills and position", back.money == 777 and back.skill("melee") == melee and back.cell == cell)
+	_check("spec §13: and the equipment", back.equipment.main_hand.id == "spiked_club")
+	Sim.stop()
+	SaveStore.write(e.member_id, Vector2i(500, -3), Vector2i.DOWN, 0, {"level": 1, "skills": {}, "inventory": []})
+	Occupancy.clear()
+	Sim.start(4242)
+	var repaired := Sim.join_player(PLAYER, KNIGHT, TOWN)
+	_check("spec §13: an out-of-bounds save is repaired to the start cell", Grid.chebyshev(repaired.cell, TOWN) <= 2)
+
+
+func _check(label: String, ok: bool) -> void:
+	print("%s  %s" % ["PASS" if ok else "FAIL", label])
+	if not ok:
+		_failures += 1
