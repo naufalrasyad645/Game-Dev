@@ -1,6 +1,6 @@
 # Aset UI Mirage Realms — peta pemakaian
 
-Semua aset berasal dari klien Mirage Realms (© Liam Stewart / HarveyDogs Ltd), dipakai dengan izin tertulis untuk tugas kuliah ini saja. Sumber: `mirage-realms/download/Mirage.jar` dan hasil ekstraksinya `mirage-realms/download/mirage-assets/jar-deob/graphics/_split/graphics`. Disalin oleh `tools/sync_assets.py` ke `assets/mirage/` (hanya yang dirujuk). Acuan visual: `docs/reference/mirage-ui/` (tangkapan layar v0.5 dan v0.9).
+Semua aset berasal dari klien Mirage Realms (© Liam Stewart / HarveyDogs Ltd), dipakai dengan izin tertulis untuk tugas kuliah ini saja. Sumber aset permainan: `mirage-realms/download/Mirage.jar` dan hasil ekstraksinya `mirage-realms/download/mirage-assets/jar-deob/graphics/_split/graphics`. Latar layar awal memakai lapisan menu asli dari `mirage-realms/download/mirage-assets/jar-deob/ui/menu/_split/menu` (animasi air terjun, tebing, dan foreground). Disalin ke `assets/mirage/` hanya untuk aset yang dipakai. Foto pixel anggota disediakan oleh tim. Acuan visual: `docs/reference/mirage-ui/` (tangkapan layar v0.5 dan v0.9).
 
 | Bagian | Aset | Folder | Catatan |
 |---|---|---|---|

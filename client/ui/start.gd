@@ -3,6 +3,14 @@ extends Node2D
 
 const GAME_SCENE := "res://client/main.tscn"
 const CARD_WIDTH := 150.0
+const MENU_FRAMES: Array[Texture2D] = [
+	preload("res://assets/mirage/menu/layer-2-2.png"),
+	preload("res://assets/mirage/menu/layer-2-3.png"),
+	preload("res://assets/mirage/menu/layer-2-4.png"),
+	preload("res://assets/mirage/menu/layer-2-5.png"),
+	preload("res://assets/mirage/menu/layer-2-6.png"),
+]
+const WATERFALL_FRAME_TIME := 0.14
 ## The team's game server (Positron VM, systemd mirage-server).
 const DEFAULT_ADDRESS := "40.81.215.35"
 
@@ -12,9 +20,14 @@ enum Mode { OFFLINE, HOST, JOIN }
 @onready var _mode: OptionButton = %Mode
 @onready var _address: LineEdit = %Address
 @onready var _status: Label = %Status
+@onready var _landscape: TextureRect = %Landscape
+
+var _frame_time := 0.0
+var _frame_index := 0
 
 
 func _ready() -> void:
+	_landscape.texture = MENU_FRAMES[0]
 	# Server box: `-- --server [member index]` hosts headless as that member (default: the last one).
 	var args := OS.get_cmdline_user_args()
 	var flag := args.find("--server")
@@ -48,6 +61,14 @@ func _ready() -> void:
 		first.grab_focus()
 
 
+func _process(delta: float) -> void:
+	_frame_time += delta
+	if _frame_time >= WATERFALL_FRAME_TIME:
+		_frame_time -= WATERFALL_FRAME_TIME
+		_frame_index = (_frame_index + 1) % MENU_FRAMES.size()
+		_landscape.texture = MENU_FRAMES[_frame_index]
+
+
 func _build_card(index: int) -> Control:
 	var data := Session.members[index]
 	var panel := PanelContainer.new()
@@ -62,8 +83,11 @@ func _build_card(index: int) -> Control:
 	face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if ResourceLoader.exists(data.face):
-		face.texture = load(data.face)
+		face.texture = load(data.face) as Texture2D
+	else:
+		push_warning("Portrait is missing for %s: %s" % [data.get("name", "member"), data.get("face", "")])
 	box.add_child(face)
 
 	box.add_child(_label(data.name, Color(1, 0.86, 0.45)))
