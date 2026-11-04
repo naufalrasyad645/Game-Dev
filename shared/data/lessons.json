@@ -1,0 +1,239 @@
+{
+	"_source": "Materi Basis Data (Arsitektur Basis Data Terdistribusi, Optimasi Kinerja Query) sebagai quest bertipe lesson, buatan kami. Tiap langkah dijawab di NPC 'at'; 'rows' = baris/langkah yang dibaca kalau pilihan itu diambil, dasar skor bintang. {n} = jumlah baris tabel items, {log_n} = langkah B-tree, {half_n} = rata-rata full scan.",
+	"fragmentasi": {
+		"name": "Fragmentasi Data",
+		"steps": [
+			{
+				"at": "lyra",
+				"pages": [
+					"Arsip realm menyimpan tabel monster: 300 baris dari tiga wilayah, yaitu Emberton, Carlislian dan Wolverton. Datanya disebar ke tiga node server.",
+					"Pemain di Castle Wolverton paling sering mencari data Troll dan Troll Mage. Di node mana baris monster Wolverton sebaiknya disimpan?"
+				],
+				"choices": [
+					{"text": "Node Emberton, pusat kota", "ok": false, "rows": 100, "why": "Setiap pencarian dari Wolverton harus menyeberang jaringan ke Emberton. Simpan data dekat penggunanya."},
+					{"text": "Node Wolverton", "ok": true, "rows": 1, "why": "Data disimpan dekat lokasi yang paling sering memakainya (lokalitas data), jadi query cukup dijawab node lokal."},
+					{"text": "Salin ke ketiga node", "ok": false, "rows": 50, "why": "Itu replikasi penuh: tiap perubahan harus ditulis tiga kali. Pada fragmentasi, tiap baris punya satu rumah."}
+				]
+			},
+			{
+				"at": "lyra",
+				"pages": [
+					"Tabel monster dibagi menurut nilai kolom wilayah: baris Emberton ke Node Emberton, baris Wolverton ke Node Wolverton.",
+					"Pembagian seperti ini disebut apa?"
+				],
+				"choices": [
+					{"text": "Fragmentasi vertikal", "ok": false, "rows": 20, "why": "Fragmentasi vertikal membagi kolom, misalnya nama dan HP dipisah dari data drop. Di sini yang dibagi adalah baris."},
+					{"text": "Replikasi", "ok": false, "rows": 20, "why": "Replikasi menyalin data yang sama ke beberapa node, bukan membaginya."},
+					{"text": "Fragmentasi horizontal", "ok": true, "rows": 1, "why": "Baris dipilih dengan predikat (WHERE wilayah = ...) dan tiap fragmen tetap memuat semua kolom."}
+				]
+			},
+			{
+				"at": "lyra",
+				"pages": [
+					"Ini rancangan fragmen dari murid magang arsip:",
+					"F1: wilayah = 'Emberton'\nF2: wilayah = 'Carlislian'\nF3: wilayah = 'Wolverton' AND level > 10",
+					"Apa yang salah?"
+				],
+				"choices": [
+					{"text": "Tidak ada, tiap wilayah sudah punya fragmen", "ok": false, "rows": 30, "why": "Coba cek monster Wolverton yang levelnya 10 ke bawah."},
+					{"text": "Ada baris yang tersimpan dua kali", "ok": false, "rows": 30, "why": "Predikat F1, F2 dan F3 tidak tumpang tindih, jadi tidak ada duplikat. Masalahnya justru ada baris yang hilang."},
+					{"text": "Monster Wolverton level 10 ke bawah hilang", "ok": true, "rows": 1, "why": "Syarat kelengkapan: gabungan semua fragmen harus sama dengan tabel asli. F3 cukup wilayah = 'Wolverton'."}
+				]
+			}
+		]
+	},
+	"replikasi": {
+		"name": "Replikasi dan Konsistensi",
+		"steps": [
+			{
+				"at": "node_emberton",
+				"pages": ["Node Emberton menyimpan replika tabel harga.", "Health Vial = 25 koin, versi 7."],
+				"choices": [
+					{"text": "Catat: versi 7", "ok": true, "rows": 1, "why": "Versi 7 tercatat. Sekarang periksa Node Carlislian di dekat Kapten Rhea."},
+					{"text": "Lewati, pasti sama semua", "ok": false, "rows": 10, "why": "Replika bisa tertinggal. Konsistensi harus diperiksa, bukan diasumsikan."}
+				]
+			},
+			{
+				"at": "node_carlislian",
+				"pages": ["Node Carlislian menyimpan replika tabel harga.", "Health Vial = 25 koin, versi 7."],
+				"choices": [
+					{"text": "Lewati, pasti sama semua", "ok": false, "rows": 10, "why": "Replika bisa tertinggal. Konsistensi harus diperiksa, bukan diasumsikan."},
+					{"text": "Catat: versi 7", "ok": true, "rows": 1, "why": "Versi 7 lagi. Tinggal Node Wolverton di gerbang Castle Wolverton."}
+				]
+			},
+			{
+				"at": "node_wolverton",
+				"pages": ["Link ke node ini sempat putus semalam.", "Health Vial = 20 koin, versi 5. Node lain sudah versi 7."],
+				"choices": [
+					{"text": "Pakai versi 5, yang lama paling aman", "ok": false, "rows": 30, "why": "Versi lama adalah data basi (stale). Pembeli di Wolverton akan dapat harga yang salah."},
+					{"text": "Salin versi 7 ke node ini", "ok": true, "rows": 1, "why": "Replika disinkronkan ke versi terbaru dan ketiga node konsisten lagi. Laporkan ke Lyra."},
+					{"text": "Hapus replika Wolverton", "ok": false, "rows": 30, "why": "Tanpa replika, pemain Wolverton harus bertanya ke node jauh dan tidak ada cadangan kalau node lain mati."}
+				]
+			},
+			{
+				"at": "lyra",
+				"pages": [
+					"Supaya kejadian ini tidak terulang, kita pakai quorum. Ada N = 3 replika dan setiap baca menanyai R = 2 replika.",
+					"Berapa W minimal, yaitu jumlah replika yang wajib ditulis tiap update, supaya baca selalu menemukan versi terbaru? Syaratnya R + W > N."
+				],
+				"choices": [
+					{"text": "W = 1", "ok": false, "rows": 20, "why": "1 + 2 = 3, tidak lebih dari N. Baca bisa kena dua replika yang belum ditulis."},
+					{"text": "W = 2", "ok": true, "rows": 1, "why": "2 + 2 = 4 > 3, jadi set baca pasti beririsan dengan set tulis dan versi terbaru selalu terbaca."},
+					{"text": "W = 3", "ok": false, "rows": 5, "why": "Aman tapi boros: tiap update menunggu ketiga node dan gagal kalau satu node mati. Cari nilai minimal."}
+				]
+			}
+		]
+	},
+	"koneksi": {
+		"name": "Gangguan Koneksi dan Two-Phase Commit",
+		"steps": [
+			{
+				"at": "node_wolverton",
+				"pages": ["Link Node Wolverton putus lagi! Pemain di sini sedang mencari harga.", "Apa yang harus dilakukan sistem supaya pencarian tetap terjawab?"],
+				"choices": [
+					{"text": "Tunggu sampai link pulih", "ok": false, "rows": 30, "why": "Selama menunggu, semua query di Wolverton gagal. Sistem terdistribusi harus tahan gangguan."},
+					{"text": "Alihkan ke replika lain (failover)", "ok": true, "rows": 1, "why": "Replika di Emberton dan Carlislian masih hidup, jadi query tetap terjawab. Inilah gunanya replikasi. Kembali ke Lyra."},
+					{"text": "Kembalikan hasil kosong", "ok": false, "rows": 30, "why": "Pemain akan mengira itemnya tidak ada. Jawaban salah lebih buruk daripada jawaban lambat."}
+				]
+			},
+			{
+				"at": "lyra",
+				"pages": [
+					"Link pulih. Sekarang satu transaksi harus mengubah stok di ketiga node sekaligus: semua berhasil, atau semua batal.",
+					"Bagaimana urutan two-phase commit (2PC) yang benar?"
+				],
+				"choices": [
+					{"text": "Langsung kirim COMMIT ke semua node", "ok": false, "rows": 30, "why": "Kalau satu node gagal di tengah, node lain sudah terlanjur berubah dan data jadi tidak konsisten."},
+					{"text": "PREPARE semua, tunggu VOTE-COMMIT, lalu COMMIT", "ok": true, "rows": 1, "why": "Fase 1 menanyakan kesiapan, fase 2 baru mengeksekusi. Tidak ada node yang berubah sebelum semua siap."},
+					{"text": "Ubah satu per satu, perbaiki manual", "ok": false, "rows": 30, "why": "Tanpa koordinator, kegagalan di tengah meninggalkan data setengah jadi."}
+				]
+			},
+			{
+				"at": "lyra",
+				"pages": [
+					"Fase 1 berjalan. Node Emberton dan Carlislian menjawab VOTE-COMMIT, tapi Node Wolverton menjawab VOTE-ABORT.",
+					"Apa keputusan koordinator?"
+				],
+				"choices": [
+					{"text": "COMMIT, karena mayoritas setuju", "ok": false, "rows": 30, "why": "2PC butuh suara bulat. Satu ABORT berarti transaksi tidak boleh jalan di mana pun."},
+					{"text": "COMMIT di dua node saja", "ok": false, "rows": 30, "why": "Node Wolverton jadi berbeda dari yang lain. Ketidakkonsistenan inilah yang mau dicegah 2PC."},
+					{"text": "Kirim ABORT ke semua node (rollback)", "ok": true, "rows": 1, "why": "Atomisitas terjaga: transaksi batal di semua node dan data tetap konsisten. Transaksi bisa diulang nanti."}
+				]
+			}
+		]
+	},
+	"indeks": {
+		"name": "Full Scan dan Indeks",
+		"steps": [
+			{
+				"at": "odo",
+				"pages": [
+					"Arsip item realm punya {n} baris dan belum ada indeks. Query ini dijalankan:",
+					"SELECT * FROM items WHERE name = 'Health Vial';",
+					"Berapa baris yang dibaca pada kasus terburuk?"
+				],
+				"choices": [
+					{"text": "1 baris", "ok": false, "rows": 20, "why": "Tanpa indeks, database tidak tahu letak baris itu dan harus memeriksa baris satu per satu."},
+					{"text": "{n} baris (full table scan)", "ok": true, "rows": 1, "why": "Full table scan membaca semua {n} baris karena Health Vial bisa ada di mana saja, bahkan di baris terakhir."},
+					{"text": "{log_n} baris", "ok": false, "rows": 20, "why": "Itu angka pencarian dengan indeks B-tree, padahal indeksnya belum dibuat."}
+				]
+			},
+			{
+				"at": "odo",
+				"pages": [
+					"Sekarang kita buat indeks:",
+					"CREATE INDEX idx_items_name ON items(name);",
+					"Dengan indeks B-tree, kira-kira berapa langkah untuk menemukan Health Vial?"
+				],
+				"choices": [
+					{"text": "Sekitar {half_n} langkah", "ok": false, "rows": 20, "why": "Itu rata-rata full scan. B-tree jauh lebih cepat."},
+					{"text": "Sekitar {log_n} langkah", "ok": true, "rows": 1, "why": "B-tree membagi dua ruang pencarian tiap langkah: log2({n}) kira-kira {log_n}. Dari {n} baris jadi {log_n} langkah."},
+					{"text": "Tetap {n} langkah", "ok": false, "rows": 20, "why": "Indeks justru dibuat supaya tidak perlu membaca semua baris."}
+				]
+			},
+			{
+				"at": "odo",
+				"pages": ["Kolom mana yang paling layak diberi indeks untuk fitur cari item di bank?"],
+				"choices": [
+					{"text": "Kolom name, yang dipakai di WHERE", "ok": true, "rows": 1, "why": "Indeks dipasang di kolom yang sering dipakai untuk mencari, menyaring atau JOIN."},
+					{"text": "Kolom description, teks panjang", "ok": false, "rows": 20, "why": "Description jarang dicari persis. Indeks teks panjang besar dan jarang terpakai."},
+					{"text": "Semua kolom sekalian", "ok": false, "rows": 20, "why": "Setiap indeks memperlambat INSERT dan UPDATE serta memakan ruang. Pasang hanya yang dibutuhkan."}
+				]
+			}
+		]
+	},
+	"query_hemat": {
+		"name": "Memilih Query yang Hemat",
+		"steps": [
+			{
+				"at": "odo",
+				"pages": ["Pedagang hanya butuh harga Health Vial. Query mana yang paling hemat?"],
+				"choices": [
+					{"text": "SELECT * FROM items;", "ok": false, "rows": "{n}", "why": "Semua baris dan kolom dibaca lalu disaring di aplikasi. Biarkan database yang menyaring."},
+					{"text": "SELECT price FROM items WHERE id = 'health_vial';", "ok": true, "rows": 1, "why": "Hanya satu kolom dan satu baris, lewat primary key yang sudah terindeks."},
+					{"text": "SELECT * FROM items, shops WHERE items.id = 'health_vial';", "ok": false, "rows": "{n}", "why": "JOIN tanpa syarat ke tabel shops tidak dibutuhkan dan melipatgandakan baris."}
+				]
+			},
+			{
+				"at": "odo",
+				"pages": ["Papan peringkat butuh 10 item termahal saja."],
+				"choices": [
+					{"text": "SELECT name, price FROM items ORDER BY price DESC;", "ok": false, "rows": "{n}", "why": "Tanpa LIMIT, semua {n} baris dikirim padahal yang tampil hanya 10."},
+					{"text": "SELECT name, price FROM items ORDER BY price DESC LIMIT 10;", "ok": true, "rows": 10, "why": "LIMIT menghentikan query setelah 10 baris. Dengan indeks di price, cukup 10 baris teratas yang dibaca."},
+					{"text": "SELECT * FROM items; lalu urutkan di aplikasi", "ok": false, "rows": "{n}", "why": "Mengurutkan di aplikasi berarti memindahkan seluruh tabel lewat jaringan."}
+				]
+			},
+			{
+				"at": "odo",
+				"pages": ["Kolom name sudah punya indeks. Apakah query ini memakainya?", "SELECT * FROM items WHERE UPPER(name) = 'HEALTH VIAL';"],
+				"choices": [
+					{"text": "Ya, kolomnya sama", "ok": false, "rows": "{n}", "why": "Fungsi UPPER() mengubah nilai kolom, jadi indeks pada name tidak terpakai dan terjadi full scan."},
+					{"text": "Tidak, fungsi pada kolom mematikan indeks", "ok": true, "rows": 1, "why": "Bandingkan kolom apa adanya (WHERE name = 'Health Vial') atau buat indeks atas UPPER(name)."}
+				]
+			}
+		]
+	},
+	"rencana_query": {
+		"name": "Membaca Rencana Query",
+		"steps": [
+			{
+				"at": "odo",
+				"pages": [
+					"EXPLAIN menampilkan dua rencana untuk query yang sama:",
+					"A: Seq Scan on items (cost 0..{n})\nB: Index Scan using idx_items_name (cost 0..{log_n})",
+					"Rencana mana yang dipilih optimizer?"
+				],
+				"choices": [
+					{"text": "A, Seq Scan", "ok": false, "rows": "{n}", "why": "Cost A jauh lebih besar. Optimizer memilih rencana dengan perkiraan cost terkecil."},
+					{"text": "B, Index Scan", "ok": true, "rows": "{log_n}", "why": "Cost B lebih kecil karena indeks langsung menunjuk letak barisnya."}
+				]
+			},
+			{
+				"at": "odo",
+				"pages": [
+					"Query paling sering di fitur drop monster:",
+					"SELECT * FROM drops WHERE map = 'emberton' AND level > 5;",
+					"Indeks gabungan mana yang paling cocok?"
+				],
+				"choices": [
+					{"text": "INDEX (level, map)", "ok": false, "rows": 20, "why": "Dengan level di depan, indeks membaca semua level > 5 di semua map lalu baru menyaring map."},
+					{"text": "INDEX (map, level)", "ok": true, "rows": 1, "why": "Kolom bersyarat sama dengan (=) ditaruh dulu, kolom rentang (>) belakangan. Indeks langsung lompat ke Emberton lalu membaca rentang level."},
+					{"text": "INDEX (map) dan INDEX (level) terpisah", "ok": false, "rows": 10, "why": "Bisa jalan, tapi database harus menggabungkan dua indeks. Indeks gabungan (map, level) lebih langsung."}
+				]
+			},
+			{
+				"at": "odo",
+				"pages": [
+					"Jendela loot menampilkan drop dari 20 monster. Kode lama menjalankan satu query per monster:",
+					"SELECT * FROM drops WHERE mob = ?;  (diulang 20 kali)",
+					"Cara yang lebih efisien?"
+				],
+				"choices": [
+					{"text": "Tetap 20 query, servernya dipercepat", "ok": false, "rows": 20, "why": "Ini masalah N+1 query: tiap query membayar ongkos round-trip sendiri."},
+					{"text": "SELECT * FROM drops; lalu saring di aplikasi", "ok": false, "rows": "{n}", "why": "Seluruh tabel drops dibaca hanya untuk 20 monster. Biarkan WHERE yang menyaring."},
+					{"text": "Satu query: WHERE mob IN (20 id)", "ok": true, "rows": 1, "why": "Satu round-trip menggantikan 20. Menghindari N+1 query adalah optimasi yang paling sering dipakai."}
+				]
+			}
+		]
+	}
+}

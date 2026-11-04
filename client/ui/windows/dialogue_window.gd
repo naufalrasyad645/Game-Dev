@@ -78,3 +78,19 @@ func _build(npc_name: String) -> void:
 	else:
 		for i in _choices.size():
 			buttons.add_child(MenuPage.button(str(_choices[i]), Net.send_action.bind(&"choose", [i])))
+		if buttons.get_combined_minimum_size().x > WIDTH - 24.0:
+			_stack(buttons)
+
+
+# pilihan panjang (query SQL) ditumpuk ke bawah supaya panel tidak melebar
+func _stack(row: HBoxContainer) -> void:
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 4)
+	for button: Button in row.get_children():
+		row.remove_child(button)
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.custom_minimum_size.x = WIDTH - 24.0
+		column.add_child(button)
+	_box.remove_child(row)
+	row.queue_free()
+	_box.add_child(column)

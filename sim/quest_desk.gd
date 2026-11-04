@@ -24,6 +24,8 @@ func load_from(e: SimEntity, save: Dictionary) -> void:
 		var entry: Variant = saved[quest_id]
 		if not Db.quest(quest_id).is_empty() and entry is Dictionary and str(entry.get("state", "")) in [ACTIVE, COMPLETE, TURNED_IN]:
 			e.quest_log[quest_id] = {"state": str(entry.state), "progress": maxi(int(entry.get("progress", 0)), 0)}
+			if entry.has("rows"):
+				e.quest_log[quest_id].rows = maxi(int(entry.rows), 0)
 
 
 func save_into(e: SimEntity) -> Dictionary:
@@ -41,6 +43,8 @@ func state(e: SimEntity, quest_id: String) -> String:
 
 
 func goal(quest: Dictionary) -> int:
+	if quest.get("type", "") == "lesson":
+		return Db.lesson(str(quest.lesson)).get("steps", []).size()
 	return int(quest.get("count", 1))
 
 
@@ -112,10 +116,13 @@ func turn_in(e: SimEntity, quest_id: String, npc_id: String) -> void:
 		if not e.inventory.remove(str(quest.item), goal(quest)):
 			return
 		_sim.items.inventory_changed(e)
-	e.quest_log[quest_id] = {"state": TURNED_IN, "progress": goal(quest)}
 	var rewards: Dictionary = quest.get("rewards", {})
-	e.money += int(rewards.get("money", 0))
-	_sim.system(e.id, "Quest complete: %s (+%s)" % [quest.name, Rules.money_text(int(rewards.get("money", 0)))])
+	var money := int(rewards.get("money", 0))
+	if quest.type == "lesson":
+		money += _sim.lessons.turn_in_bonus(e, quest_id, money)
+	e.quest_log[quest_id] = {"state": TURNED_IN, "progress": goal(quest)}
+	e.money += money
+	_sim.system(e.id, "Quest complete: %s (+%s)" % [quest.name, Rules.money_text(money)])
 	_sim.emit_event(&"quest_done", [quest_id], Sim.Scope.OWNER, e.id)
 	if rewards.has("item"):
 		_sim.items.give(e, Items.make(str(rewards.item)))
@@ -176,6 +183,12 @@ func on_enter(e: SimEntity) -> void:
 			e.quest_log[quest_id].progress = 1
 			_check_complete(e, quest_id)
 			send_journal(e)
+
+
+## Lesson: LessonDesk sudah menaikkan progress, tinggal cek selesai dan kirim journal.
+func on_lesson(e: SimEntity, quest_id: String) -> void:
+	_check_complete(e, quest_id)
+	send_journal(e)
 
 
 func _check_complete(e: SimEntity, quest_id: String) -> void:

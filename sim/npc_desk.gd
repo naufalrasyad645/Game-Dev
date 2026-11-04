@@ -110,6 +110,9 @@ func _send_node(e: SimEntity, npc: SimEntity, node: Dictionary) -> void:
 
 
 func _pick_node(e: SimEntity, npc: SimEntity) -> Dictionary:
+	var lesson_node: Dictionary = _sim.lessons.node_for(e, npc.npc_id)
+	if not lesson_node.is_empty():
+		return lesson_node
 	var quest_nodes: Array[Dictionary] = _sim.quests.nodes_for(e, npc.npc_id)
 	if not quest_nodes.is_empty():
 		return quest_nodes[0]
@@ -145,6 +148,11 @@ func choose(e: SimEntity, index: int) -> void:
 			_sim.quests.turn_in(e, arg, npc.npc_id)
 		"deliver":
 			_sim.quests.deliver(e, arg, npc.npc_id)
+		"lesson":
+			var next: Dictionary = _sim.lessons.answer(e, npc.npc_id, arg, index)
+			if not next.is_empty():
+				_send_node(e, npc, next)
+				return
 		"shop":
 			open_shop(e, npc)
 			return

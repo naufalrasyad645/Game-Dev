@@ -35,6 +35,14 @@ static func quests() -> Dictionary:
 	return _load("quests", {})
 
 
+static func lessons() -> Dictionary:
+	return _load("lessons", {})
+
+
+static func lesson(lesson_id: String) -> Dictionary:
+	return lessons().get(lesson_id, {})
+
+
 static func map(map_id: String) -> Dictionary:
 	for entry: Dictionary in maps():
 		if entry.id == map_id:

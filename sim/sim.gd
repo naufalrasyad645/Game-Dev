@@ -35,6 +35,7 @@ var items: ItemDesk
 var spells: SpellDesk
 var npcs: NpcDesk
 var quests: QuestDesk
+var lessons: LessonDesk
 var social: SocialDesk
 var pvp: PvpDesk
 
@@ -54,6 +55,7 @@ func start(rng_seed: int = 0) -> void:
 	spells = SpellDesk.new(self)
 	npcs = NpcDesk.new(self)
 	quests = QuestDesk.new(self)
+	lessons = LessonDesk.new(self)
 	social = SocialDesk.new(self)
 	pvp = PvpDesk.new(self)
 	brains.setup_spawns()
@@ -476,6 +478,8 @@ func step_ticks_of(id: int, run: bool) -> int:
 func _check_warp(e: SimEntity) -> void:
 	var warp := Grid.warp_at(e.cell)
 	if warp.is_empty() or (warp.facing != Vector2i.ZERO and warp.facing != e.facing):
+		return
+	if not lessons.gate_open(e, Grid.map_id_at(warp.cell)):
 		return
 	var facing: Vector2i = warp.facing if warp.facing != Vector2i.ZERO else e.facing
 	e.pending_warp = {"tick": tick + Constants.LOCK_WARP, "cell": warp.cell, "facing": facing}

@@ -761,6 +761,68 @@ func _test_quests() -> void:
 	_talk_to(e, "elder")
 	_choose(e, "turnin:town_3")
 	_check("spec §11: collect consumes the Troll Fur", e.inventory.count("troll_fur") == 0 and Sim.quests.state(e, "town_3") == QuestDesk.TURNED_IN)
+	_test_lessons()
+
+
+# materi basis data: jawaban dinilai server, skor dari baris yang dibaca, gerbang Wolverton B1
+func _test_lessons() -> void:
+	for quest_id: String in Db.quests():
+		var quest := Db.quest(quest_id)
+		if quest.type != "lesson":
+			continue
+		var steps: Array = Db.lesson(str(quest.get("lesson", ""))).get("steps", [])
+		_check("lesson %s: every step has a right answer at a real NPC" % quest_id, not steps.is_empty() and steps.all(
+			func(s: Dictionary) -> bool: return not Db.npc(str(s.at)).is_empty() and s.choices.any(func(c: Dictionary) -> bool: return c.ok)))
+	var e := _fresh(MAGE, TOWN)
+	_talk_to(e, "lyra")
+	_choose(e, "accept:data_1")
+	_answer_lesson(e, "data_1", false)
+	_check("lesson: a wrong answer costs rows but no progress", Sim.quests.progress(e, "data_1") == 0 and int(e.quest_log.data_1.rows) > 0)
+	_check("lesson: the same question comes back after a wrong answer", e.dialogue_actions.size() == 3 and e.dialogue_actions[0] == "lesson:data_1")
+	for i in 3:
+		_answer_lesson(e, "data_1", true)
+	_check("lesson: right answers finish the lesson", Sim.quests.state(e, "data_1") == QuestDesk.COMPLETE)
+	var stars := Sim.lessons.stars(e, "data_1")
+	_talk_to(e, "lyra")
+	_choose(e, "turnin:data_1")
+	_check("lesson: a wrong answer drops the score below 3 stars", stars < 3)
+	_check("lesson: turn in pays the stars bonus", Sim.quests.state(e, "data_1") == QuestDesk.TURNED_IN and e.money == 100 + 100 * (stars - 1) / 2)
+	_check("lesson: Castle Wolverton (B1) is gated until Two-Phase Commit", not Sim.lessons.gate_open(e, "wolverton_b1") and Sim.lessons.gate_open(e, "castle_wolverton"))
+	var hole := Vector2i(588, 417)
+	for dir: Vector2i in Grid.STAIR_DIRS:
+		if Grid.is_walkable(hole - dir) and Grid.warp_at(hole - dir).is_empty():
+			Sim.teleport(e, hole - dir, dir)
+			_advance(Constants.BASE_STEP_TICKS)
+			Sim.try_step(PLAYER, dir, false)
+			break
+	_check("lesson: the gated hole holds no warp", e.cell == hole and e.pending_warp.is_empty())
+	e.level = 3
+	for quest_id in ["data_2", "data_3"]:
+		_talk_to(e, "lyra")
+		_choose(e, "accept:" + quest_id)
+		for i in Sim.quests.goal(Db.quest(quest_id)):
+			_answer_lesson(e, quest_id, true)
+		_talk_to(e, "lyra")
+		_choose(e, "turnin:" + quest_id)
+	_check("lesson: replication visits all three nodes", Db.lesson("replikasi").steps.map(func(s: Dictionary) -> String: return s.at).has("node_wolverton")
+		and Sim.quests.state(e, "data_2") == QuestDesk.TURNED_IN)
+	_check("lesson: a perfect run scores 3 stars", Sim.lessons.stars(e, "data_3") == 3 and Sim.lessons.gate_open(e, "wolverton_b1"))
+	_talk_to(e, "odo")
+	_choose(e, "accept:query_1")
+	_talk_to(e, "odo")
+	_check("lesson: index numbers come from the real items table", e.dialogue_actions.size() == 3
+		and LessonDesk.fill("{n}/{log_n}") == "%d/%d" % [Db.items().size(), ceili(log(Db.items().size()) / log(2.0))])
+
+
+func _answer_lesson(e: SimEntity, quest_id: String, correct: bool) -> void:
+	var steps: Array = Db.lesson(str(Db.quest(quest_id).lesson)).steps
+	var step: Dictionary = steps[Sim.quests.progress(e, quest_id)]
+	_talk_to(e, str(step.at))
+	var pick := -1
+	for i in step.choices.size():
+		if bool(step.choices[i].ok) == correct and pick < 0:
+			pick = i
+	Sim.npcs.choose(e, pick)
 
 
 ## Wiki Hog: the Ice enchanter in Cyclopian Lands, gear level 30-100, Ice Shards for weapons.

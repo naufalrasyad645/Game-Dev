@@ -1913,5 +1913,10 @@
 				]
 			}
 		]
-	}
+	},
+	"lyra": {"name": "Penjaga Arsip Lyra", "type": "quest", "sprite": "res://assets/mirage/sprites/sprite-14.png", "cell": [490, 292], "facing": [0, 1], "dialogue": [{"pages": ["Arsip realm tersebar di tiga node server: Emberton, Carlislian dan Wolverton. Kalau satu node bermasalah, seluruh realm ikut kacau."]}]},
+	"odo": {"name": "Pustakawan Odo", "type": "quest", "sprite": "res://assets/mirage/sprites/sprite-54.png", "cell": [482, 292], "facing": [0, 1], "dialogue": [{"pages": ["Mencari satu item di antara ratusan catatan? Tanpa indeks, itu sama saja membaca seluruh perpustakaan."]}]},
+	"node_emberton": {"name": "Operator Node Emberton", "type": "quest", "sprite": "res://assets/mirage/sprites/sprite-32.png", "cell": [494, 297], "facing": [0, 1], "dialogue": [{"pages": ["Node Emberton aktif. Semua replika di sini sehat."]}]},
+	"node_carlislian": {"name": "Operator Node Carlislian", "type": "quest", "sprite": "res://assets/mirage/sprites/sprite-32.png", "cell": [500, 352], "facing": [0, 1], "dialogue": [{"pages": ["Node Carlislian aktif. Lalu lintas data dari ladang aman hari ini."]}]},
+	"node_wolverton": {"name": "Operator Node Wolverton", "type": "quest", "sprite": "res://assets/mirage/sprites/sprite-32.png", "cell": [584, 415], "facing": [0, 1], "dialogue": [{"pages": ["Node Wolverton paling jauh dari kota. Link ke sini sering putus."]}]}
 }

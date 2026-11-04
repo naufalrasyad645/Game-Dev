@@ -53,5 +53,41 @@
 		"prereq": "castle_2", "giver": "castle_knight", "turn_in": "castle_knight",
 		"text": "The Troll Warlord rules the underground castle beneath Castle Wolverton (B2). End him and the castle is free.",
 		"rewards": {"money": 2000, "item": "tarnished_necklace"}
+	},
+	"data_1": {
+		"name": "Fragmentasi Arsip", "chain": "arsip", "order": 1, "level": 1, "type": "lesson", "lesson": "fragmentasi",
+		"giver": "lyra", "turn_in": "lyra",
+		"text": "Bantu Penjaga Arsip Lyra di Emberton membagi tabel monster ke tiga node server.",
+		"rewards": {"money": 100, "item": "health_vial"}
+	},
+	"data_2": {
+		"name": "Replika yang Tertinggal", "chain": "arsip", "order": 2, "level": 2, "type": "lesson", "lesson": "replikasi",
+		"prereq": "data_1", "giver": "lyra", "turn_in": "lyra",
+		"text": "Periksa versi data di Node Emberton (dekat Lyra), Node Carlislian (dekat Kapten Rhea) dan Node Wolverton (gerbang Castle Wolverton), lalu laporkan ke Lyra.",
+		"rewards": {"money": 200, "item": "mana_vial"}
+	},
+	"data_3": {
+		"name": "Two-Phase Commit", "chain": "arsip", "order": 3, "level": 3, "type": "lesson", "lesson": "koneksi",
+		"prereq": "data_2", "giver": "lyra", "turn_in": "lyra",
+		"text": "Link Node Wolverton putus. Temui operatornya di gerbang Castle Wolverton, lalu bantu Lyra menjalankan two-phase commit. Kalau jaringan pulih, jalan ke Castle Wolverton (B1) terbuka.",
+		"rewards": {"money": 400, "item": "mana_flask"}
+	},
+	"query_1": {
+		"name": "Kekuatan Indeks", "chain": "pustaka", "order": 1, "level": 1, "type": "lesson", "lesson": "indeks",
+		"giver": "odo", "turn_in": "odo",
+		"text": "Pustakawan Odo di Emberton ingin tahu kenapa pencarian di arsip item terasa lambat.",
+		"rewards": {"money": 100, "item": "health_vial"}
+	},
+	"query_2": {
+		"name": "Query yang Hemat", "chain": "pustaka", "order": 2, "level": 2, "type": "lesson", "lesson": "query_hemat",
+		"prereq": "query_1", "giver": "odo", "turn_in": "odo",
+		"text": "Bantu Odo memilih query yang membaca data sesedikit mungkin.",
+		"rewards": {"money": 200, "item": "mana_vial"}
+	},
+	"query_3": {
+		"name": "Membaca Rencana Query", "chain": "pustaka", "order": 3, "level": 3, "type": "lesson", "lesson": "rencana_query",
+		"prereq": "query_2", "giver": "odo", "turn_in": "odo",
+		"text": "Odo menunjukkan hasil EXPLAIN. Pilih rencana dan indeks yang tepat.",
+		"rewards": {"money": 400, "item": "mana_flask"}
 	}
 }
