@@ -335,6 +335,21 @@ func _test_maps() -> void:
 		return Grid.find_free_cell(Db.cell(n.cell), 1) != Occupancy.NO_CELL))
 	_check("spec §2.4: the gap between maps is out of bounds", not Grid.in_bounds(Vector2i(65, 30)))
 	_check("spec §3.2: heal and damage attributes in the Fields", Grid.zone(SHRINE, "heal") > 0 and Grid.zone(THORNS, "damage") > 0)
+	_test_map_scenes()
+
+
+# tiap map punya scene sendiri, sel tidak keluar dari rect map
+func _test_map_scenes() -> void:
+	var index: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(World.INDEX_PATH))
+	_check("every map has its own scene", Grid.maps().all(func(m: Dictionary) -> bool:
+		return index.has(m.id) and ResourceLoader.exists(index[m.id].scene)))
+	_check("map scenes stay inside their map", Grid.maps().all(func(m: Dictionary) -> bool:
+		return (m.bounds as Rect2i).encloses(Db.rect(index[m.id].bounds))))
+	_world.update_view(Grid.spawn_of("emberton"))
+	_check("the town loads its own scene and its neighbours only", _world.loaded_maps().has("emberton")
+		and _world.loaded_maps().has("carlislian_fields") and not _world.loaded_maps().has("kolasi"))
+	_world.update_view(Grid.spawn_of("kolasi"))
+	_check("walking away unloads far map scenes", _world.loaded_maps().has("kolasi") and not _world.loaded_maps().has("emberton"))
 
 
 func _test_warps_and_locks() -> void:

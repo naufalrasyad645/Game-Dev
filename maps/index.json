@@ -1,0 +1,308 @@
+{
+	"_rest_ghost_1": {
+		"bounds": [
+			1628,
+			494,
+			68,
+			66
+		],
+		"scene": "res://maps/_rest_ghost_1.tscn"
+	},
+	"_rest_gilead_0": {
+		"bounds": [
+			621,
+			619,
+			104,
+			136
+		],
+		"scene": "res://maps/_rest_gilead_0.tscn"
+	},
+	"_rest_start_0": {
+		"bounds": [
+			545,
+			209,
+			81,
+			111
+		],
+		"scene": "res://maps/_rest_start_0.tscn"
+	},
+	"_rest_start_1": {
+		"bounds": [
+			1528,
+			209,
+			98,
+			181
+		],
+		"scene": "res://maps/_rest_start_1.tscn"
+	},
+	"carlislian_b1": {
+		"bounds": [
+			1440,
+			350,
+			88,
+			105
+		],
+		"scene": "res://maps/carlislian_b1.tscn"
+	},
+	"carlislian_fields": {
+		"bounds": [
+			380,
+			332,
+			160,
+			88
+		],
+		"scene": "res://maps/carlislian_fields.tscn"
+	},
+	"castle_wolverton": {
+		"bounds": [
+			540,
+			395,
+			86,
+			110
+		],
+		"scene": "res://maps/castle_wolverton.tscn"
+	},
+	"cyclopian_b1": {
+		"bounds": [
+			1380,
+			350,
+			60,
+			155
+		],
+		"scene": "res://maps/cyclopian_b1.tscn"
+	},
+	"cyclopian_lands": {
+		"bounds": [
+			380,
+			420,
+			70,
+			85
+		],
+		"scene": "res://maps/cyclopian_lands.tscn"
+	},
+	"emberton": {
+		"bounds": [
+			380,
+			209,
+			165,
+			123
+		],
+		"scene": "res://maps/emberton.tscn"
+	},
+	"emberton_sewers": {
+		"bounds": [
+			1380,
+			209,
+			165,
+			141
+		],
+		"scene": "res://maps/emberton_sewers.tscn"
+	},
+	"ghostlands": {
+		"bounds": [
+			638,
+			560,
+			87,
+			59
+		],
+		"scene": "res://maps/ghostlands.tscn"
+	},
+	"ghostlands_b1": {
+		"bounds": [
+			1696,
+			494,
+			130,
+			142
+		],
+		"scene": "res://maps/ghostlands_b1.tscn"
+	},
+	"ghostlands_b2": {
+		"bounds": [
+			2678,
+			582,
+			132,
+			132
+		],
+		"scene": "res://maps/ghostlands_b2.tscn"
+	},
+	"ghostlands_b3": {
+		"bounds": [
+			3709,
+			624,
+			148,
+			148
+		],
+		"scene": "res://maps/ghostlands_b3.tscn"
+	},
+	"gilead": {
+		"bounds": [
+			480,
+			664,
+			141,
+			91
+		],
+		"scene": "res://maps/gilead.tscn"
+	},
+	"jericho": {
+		"bounds": [
+			530,
+			320,
+			96,
+			75
+		],
+		"scene": "res://maps/jericho.tscn"
+	},
+	"journeys_dawn": {
+		"bounds": [
+			390,
+			298,
+			32,
+			40
+		],
+		"scene": "res://maps/journeys_dawn.tscn"
+	},
+	"kolasi": {
+		"bounds": [
+			3274,
+			332,
+			256,
+			266
+		],
+		"scene": "res://maps/kolasi.tscn"
+	},
+	"lowland_mines": {
+		"bounds": [
+			1628,
+			560,
+			68,
+			76
+		],
+		"scene": "res://maps/lowland_mines.tscn"
+	},
+	"lowlands": {
+		"bounds": [
+			480,
+			560,
+			158,
+			135
+		],
+		"scene": "res://maps/lowlands.tscn"
+	},
+	"mordreds_lair": {
+		"bounds": [
+			2380,
+			209,
+			246,
+			296
+		],
+		"scene": "res://maps/mordreds_lair.tscn"
+	},
+	"realm_of_fury": {
+		"bounds": [
+			9250,
+			503,
+			263,
+			114
+		],
+		"scene": "res://maps/realm_of_fury.tscn"
+	},
+	"realm_of_loss": {
+		"bounds": [
+			9305,
+			252,
+			263,
+			118
+		],
+		"scene": "res://maps/realm_of_loss.tscn"
+	},
+	"realm_of_wrath": {
+		"bounds": [
+			9376,
+			386,
+			263,
+			117
+		],
+		"scene": "res://maps/realm_of_wrath.tscn"
+	},
+	"stifling_outskirts": {
+		"bounds": [
+			3419,
+			394,
+			62,
+			45
+		],
+		"scene": "res://maps/stifling_outskirts.tscn"
+	},
+	"tartarus": {
+		"bounds": [
+			3424,
+			336,
+			58,
+			65
+		],
+		"scene": "res://maps/tartarus.tscn"
+	},
+	"the_abyss": {
+		"bounds": [
+			4350,
+			456,
+			198,
+			195
+		],
+		"scene": "res://maps/the_abyss.tscn"
+	},
+	"the_underworld": {
+		"bounds": [
+			2380,
+			415,
+			75,
+			90
+		],
+		"scene": "res://maps/the_underworld.tscn"
+	},
+	"the_underworld_b3": {
+		"bounds": [
+			3350,
+			344,
+			142,
+			170
+		],
+		"scene": "res://maps/the_underworld_b3.tscn"
+	},
+	"widows_plateau": {
+		"bounds": [
+			450,
+			420,
+			90,
+			85
+		],
+		"scene": "res://maps/widows_plateau.tscn"
+	},
+	"widows_plateau_b1": {
+		"bounds": [
+			1435,
+			455,
+			93,
+			50
+		],
+		"scene": "res://maps/widows_plateau_b1.tscn"
+	},
+	"wolverton_b1": {
+		"bounds": [
+			1528,
+			390,
+			98,
+			115
+		],
+		"scene": "res://maps/wolverton_b1.tscn"
+	},
+	"wolverton_b2": {
+		"bounds": [
+			2515,
+			350,
+			111,
+			115
+		],
+		"scene": "res://maps/wolverton_b2.tscn"
+	}
+}

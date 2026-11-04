@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/bake_map_scenes.gd" id="1_bake"]
+
+[node name="BakeMapScenes" type="Node"]
+script = ExtResource("1_bake")
