@@ -4,6 +4,7 @@
 		"name": "Vijaypal Singh Brara",
 		"nim": "240533607845",
 		"role": "Programmer",
+		"admin": true,
 		"class": "mage",
 		"detail": "Builds the grid, movement and netcode.",
 		"face": "res://assets/faces/m1.png",

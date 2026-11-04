@@ -11,11 +11,12 @@ func _ready() -> void:
 	for data in Session.members:
 		Net.member_cells.append(Db.cell(markers.get(str(data.get("spawn", "")))))
 	Occupancy.clear()
-	Sim.start()
+	# host dulu, baru Sim: NPC yang muncul saat start harus masuk bucket interest Net
 	var err := Net.host()
 	if err != OK:
 		push_error("Could not host on UDP %d: %s" % [Constants.PORT, error_string(err)])
 		get_tree().quit(1)
 		return
+	Sim.start()
 	Net.enter_world()
 	print("Mirage server on UDP %d, DTLS %s" % [Constants.PORT, "on" if FileAccess.file_exists(Net.KEY_PATH) else "OFF"])

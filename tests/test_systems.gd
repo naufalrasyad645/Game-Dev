@@ -59,6 +59,7 @@ func _ready() -> void:
 	_test_guild()
 	_test_save_round_trip()
 	_test_accounts()
+	_test_admin()
 	_teardown_world()
 	print("RESULT: %s (%d failed)" % ["PASS" if _failures == 0 else "FAIL", _failures])
 	get_tree().quit(1 if _failures > 0 else 0)
@@ -860,6 +861,29 @@ func _test_accounts() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveStore.path_for(str(enter.hero.id))))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	AccountStore.prefix = ""
+
+
+# command developer hanya untuk hero admin (Vijaypal), ditolak untuk pemain lain
+func _test_admin() -> void:
+	var dev := _fresh(MAGE, TOWN)
+	var other := Sim.join_player(PLAYER + 1, Members.hero(RANGER), FIELD)
+	_check("admin: only the developer hero is an admin", Sim.admin.is_admin(dev) and not Sim.admin.is_admin(other))
+	var other_cell := other.cell
+	Sim.social.chat(other, "/tp kolasi")
+	_check("admin: other players cannot teleport", other.cell == other_cell)
+	Sim.social.chat(dev, "/tp kolasi")
+	_check("admin: /tp map_id teleports to that map", Grid.map_id_at(dev.cell) == "kolasi")
+	Sim.social.chat(dev, "/tp 481 321")
+	_check("admin: /tp x y teleports to the cell", Grid.chebyshev(dev.cell, Vector2i(481, 321)) <= 2)
+	Sim.social.chat(dev, "/goto Maria")
+	_check("admin: /goto moves next to a player", Grid.chebyshev(dev.cell, other.cell) <= 2)
+	Sim.social.chat(dev, "/give health_vial 3")
+	Sim.social.chat(dev, "/level 50")
+	_check("admin: /give and /level", dev.inventory.count("health_vial") >= 3 and dev.level == 50 and dev.hp == dev.max_hp())
+	var mobs_before := Sim.entities.values().filter(func(x: SimEntity) -> bool: return x.is_mob()).size()
+	Sim.social.chat(dev, "/spawn troll 2")
+	_check("admin: /spawn places monsters", Sim.entities.values().filter(func(x: SimEntity) -> bool: return x.is_mob()).size() == mobs_before + 2)
+	Sim.leave_player(PLAYER + 1)
 
 
 func _answer_lesson(e: SimEntity, quest_id: String, correct: bool) -> void:

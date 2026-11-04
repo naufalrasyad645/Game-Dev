@@ -85,6 +85,8 @@ func chat(e: SimEntity, text: String) -> void:
 	var parts := clean.split(" ", false, 1)
 	var command := parts[0].to_lower()
 	var rest := parts[1].strip_edges() if parts.size() > 1 else ""
+	if _sim.admin.handle(e, command, rest):
+		return
 	match command:
 		"/g":
 			if not rest.is_empty():

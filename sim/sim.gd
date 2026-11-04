@@ -36,6 +36,7 @@ var spells: SpellDesk
 var npcs: NpcDesk
 var quests: QuestDesk
 var lessons: LessonDesk
+var admin: AdminDesk
 var social: SocialDesk
 var pvp: PvpDesk
 
@@ -56,6 +57,7 @@ func start(rng_seed: int = 0) -> void:
 	npcs = NpcDesk.new(self)
 	quests = QuestDesk.new(self)
 	lessons = LessonDesk.new(self)
+	admin = AdminDesk.new(self)
 	social = SocialDesk.new(self)
 	pvp = PvpDesk.new(self)
 	brains.setup_spawns()
