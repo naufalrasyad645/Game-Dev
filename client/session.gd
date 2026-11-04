@@ -19,9 +19,10 @@ const BINDINGS: Dictionary[StringName, Array] = {
 }
 
 var members: Array[Dictionary] = Members.load_all()
-var selected: int = 0
-## The start screen may auto-skip only once per launch; coming back to it later always shows it.
-var boot_checked := false
+## Hero yang dipilih di Hero Selection: {id, name, class, gender, member}; member = indeks tim atau -1.
+var hero: Dictionary = {}
+## Server dedicated tidak punya hero sendiri.
+var dedicated := false
 
 
 func _ready() -> void:
@@ -34,32 +35,19 @@ func _ready() -> void:
 			InputMap.action_add_event(action, event)
 
 
-func selected_member() -> Dictionary:
-	return members[selected]
-
-
 func member_index(member_id: String) -> int:
-	for i in members.size():
-		if members[i].id == member_id:
-			return i
-	return -1
+	return Members.index_of(member_id)
 
 
-## R-13: remember the pick so a restart skips the start screen during testing.
-func remember_choice() -> void:
+## R-13: email login terakhir diingat, seperti kolom email Mirage.
+func remember_email(email: String) -> void:
 	var file := FileAccess.open(CHOICE_PATH, FileAccess.WRITE)
 	if file:
-		file.store_string(JSON.stringify({"member_id": selected_member().id}))
+		file.store_string(JSON.stringify({"email": email}))
 
 
-func recall_choice() -> bool:
+func recalled_email() -> String:
 	if not FileAccess.file_exists(CHOICE_PATH):
-		return false
+		return ""
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(CHOICE_PATH))
-	if not parsed is Dictionary:
-		return false
-	var index := member_index(str(parsed.get("member_id", "")))
-	if index < 0:
-		return false
-	selected = index
-	return true
+	return str(parsed.get("email", "")) if parsed is Dictionary else ""

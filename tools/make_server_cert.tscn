@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/make_server_cert.gd" id="1_cert"]
+
+[node name="MakeServerCert" type="Node"]
+script = ExtResource("1_cert")

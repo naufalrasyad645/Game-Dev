@@ -86,7 +86,7 @@ func _ready() -> void:
 		if part in [&"quests", &"sheet"]:
 			_refresh_quest_markers())
 	_spawn_members()
-	var me := Session.selected_member()
+	var me := Session.hero
 	_player.setup(me.name, null)
 	_player.set_look(Outfits.default_look(str(me.get("class", "knight")), str(me.get("gender", "male"))))
 	_player.hide()

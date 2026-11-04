@@ -20,3 +20,19 @@ static func load_all() -> Array[Dictionary]:
 
 static func entity_id(index: int) -> int:
 	return ENTITY_ID_BASE - index
+
+
+## Indeks anggota tim untuk id hero (m1..m3), -1 untuk hero biasa.
+static func index_of(hero_id: String) -> int:
+	var all := load_all()
+	for i in all.size():
+		if all[i].id == hero_id:
+			return i
+	return -1
+
+
+## Hero bawaan anggota tim, bentuknya sama dengan hero dari AccountStore.
+static func hero(index: int) -> Dictionary:
+	var data: Dictionary = load_all()[index]
+	return {"id": data.id, "name": data.name, "class": str(data.get("class", "knight")),
+		"gender": str(data.get("gender", "male")), "member": index}

@@ -114,14 +114,14 @@ func system(player_id: int, text: String) -> void:
 
 # --- players ---
 
-## Brings a team member into the world as player `id`. `fallback` is used when there is no save.
-func join_player(id: int, member_index: int, fallback: Vector2i) -> SimEntity:
-	var data: Dictionary = Session.members[member_index]
+## Brings a hero ({id, name, class, gender, member}, from AccountStore or Members.hero) into the world as
+## player `id`. `fallback` is used when the hero has no position yet.
+func join_player(id: int, data: Dictionary, fallback: Vector2i) -> SimEntity:
 	var save := SaveStore.load_save(data.id)
 	var e := SimEntity.new()
 	e.id = id
 	e.kind = SimEntity.Kind.PLAYER
-	e.member = member_index
+	e.member = int(data.get("member", -1))
 	e.member_id = data.id
 	e.display_name = data.name
 	e.class_id = str(data.get("class", "knight"))
@@ -342,6 +342,8 @@ func save_player(e: SimEntity) -> void:
 		"created": e.created,
 		"look": e.look.duplicate(),
 		"home": e.home_temple,
+		"name": e.display_name,
+		"gender": e.gender,
 	}
 	data.merge(items.save_into(e))
 	data.merge(spells.save_into(e))

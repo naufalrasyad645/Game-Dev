@@ -49,7 +49,9 @@ func _ready() -> void:
 
 
 func set_identity(data: Dictionary) -> void:
-	_identity.text = "You are %s (%s)" % [data.name, data.nim]
+	var member := int(data.get("member", -1))
+	var nim := str(Session.members[member].get("nim", "")) if member >= 0 else ""
+	_identity.text = "You are %s (%s)" % [data.name, nim] if not nim.is_empty() else "You are %s" % data.name
 
 
 func set_connection(state: String, player_count: int) -> void:

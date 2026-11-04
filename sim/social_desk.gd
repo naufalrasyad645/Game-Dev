@@ -571,8 +571,8 @@ func _guild_info(e: SimEntity) -> void:
 	var guild: Dictionary = _guilds[e.guild]
 	var lines: Array = []
 	for member_id: String in guild.members:
-		var index := Session.member_index(member_id)
-		var member_name: String = Session.members[index].name if index >= 0 else member_id
+		var index := Members.index_of(member_id)
+		var member_name := str(SaveStore.load_save(member_id).get("name", Session.members[index].name if index >= 0 else member_id))
 		lines.append("%s (%s)" % [member_name, RANKS[int(guild.members[member_id])]])
 	_sim.system(e.id, "%s [%s]: %s" % [e.guild, guild.tag, ", ".join(lines)])
 

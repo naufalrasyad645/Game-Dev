@@ -58,6 +58,7 @@ func _ready() -> void:
 	_test_trade()
 	_test_guild()
 	_test_save_round_trip()
+	_test_accounts()
 	_teardown_world()
 	print("RESULT: %s (%d failed)" % ["PASS" if _failures == 0 else "FAIL", _failures])
 	get_tree().quit(1 if _failures > 0 else 0)
@@ -271,7 +272,7 @@ func _fresh(index: int, cell: Vector2i) -> SimEntity:
 	# Restarting saved the previous player; each test starts from a brand new character.
 	for data in Session.members:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveStore.path_for(data.id)))
-	return Sim.join_player(PLAYER, index, cell)
+	return Sim.join_player(PLAYER, Members.hero(index), cell)
 
 
 func _spawn_mob(mob_id: String, cell: Vector2i) -> SimEntity:
@@ -476,7 +477,7 @@ func _test_regen_and_nourishment() -> void:
 	_check("wiki: Meat adds 5 nourishment", int(e.nourishment) == 5)
 	_check("Mirage: eating floats a food noise", _named(&"verbalise").any(func(ev: Array) -> bool:
 		return ev[1][0] == e.id and ItemDesk.FOOD_NOISES.has(ev[1][1])))
-	var other := Sim.join_player(PLAYER + 1, MAGE, e.cell)
+	var other := Sim.join_player(PLAYER + 1, Members.hero(MAGE), e.cell)
 	other.cell = e.cell  # town tiles let players stack; here we force it
 	e.hp = 1
 	_advance(Constants.ticks(Constants.REGEN_INTERVAL_S) + 1)
@@ -591,7 +592,7 @@ func _test_spells() -> void:
 	_check("wiki: Volley spends 3 arrows", int(r.equipment.off_hand.count) == 997)
 
 	var shaman := _fresh(MAGE, FIELD)
-	var ally := Sim.join_player(2, KNIGHT, FIELD + Vector2i(2, 0))
+	var ally := Sim.join_player(2, Members.hero(KNIGHT), FIELD + Vector2i(2, 0))
 	shaman.class_id = "shaman"
 	shaman.level = 5
 	shaman.rebuild_gear()
@@ -814,6 +815,53 @@ func _test_lessons() -> void:
 		and LessonDesk.fill("{n}/{log_n}") == "%d/%d" % [Db.items().size(), ceili(log(Db.items().size()) / log(2.0))])
 
 
+# akun: login/sign up, slot hero, dan semua keputusan di authority (Net._handle_account)
+func _test_accounts() -> void:
+	AccountStore.prefix = "test_"
+	var path := AccountStore.PATH % AccountStore.prefix
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	var store := AccountStore.new()
+	_check("account: the team account logs in with its password", store.log_in("MirageRealms@gmail.com ", "pass123").is_empty())
+	_check("account: a wrong password is refused", not store.log_in("miragerealms@gmail.com", "pass124").is_empty())
+	var team := store.heroes("miragerealms@gmail.com")
+	_check("account: the team account's slots are the three members with their vocations", team.size() == 3
+		and team.map(func(h: Dictionary) -> String: return h.id) == ["m1", "m2", "m3"]
+		and team.map(func(h: Dictionary) -> String: return h.class) == ["mage", "ranger", "knight"]
+		and team.map(func(h: Dictionary) -> int: return h.member) == [0, 1, 2])
+	_check("account: sign up rejects a bad email and a short password", not store.sign_up("nope", "secret1").is_empty()
+		and not store.sign_up("a@b.co", "123").is_empty())
+	_check("account: sign up works once per email", store.sign_up("Tester@Example.com", "secret1").is_empty()
+		and not store.sign_up("tester@example.com", "secret2").is_empty())
+	_check("account: a new account has three empty slots", store.heroes("tester@example.com").all(func(h: Dictionary) -> bool: return h.is_empty()))
+	_check("account: names are checked", not store.create_hero("tester@example.com", 0, "x", "mage", "male").is_empty()
+		and not store.create_hero("tester@example.com", 0, "Bad_Name1", "mage", "male").is_empty())
+	_check("account: a hero fills its slot", store.create_hero("tester@example.com", 1, "Aria Vale", "shaman", "female").is_empty()
+		and str(store.heroes("tester@example.com")[1].name) == "Aria Vale" and store.heroes("tester@example.com")[1].level == 1)
+	_check("account: a taken slot or name is refused", not store.create_hero("tester@example.com", 1, "Other One", "mage", "male").is_empty()
+		and not store.create_hero("tester@example.com", 2, "aria vale", "mage", "male").is_empty())
+	_check("account: passwords are stored only as salted hashes", not FileAccess.get_file_as_string(path).contains("secret1"))
+	Net._accounts = null
+	var peer := 77
+	_check("account: entering before login is refused", not Net._handle_account(peer, &"enter", [0]).ok)
+	_check("account: bad argument types are refused", not Net._handle_account(peer, &"login", [1, 2]).ok)
+	var login := Net._handle_account(peer, &"login", ["tester@example.com", "secret1"])
+	_check("account: login returns the hero slots", login.ok and (login.heroes as Array).size() == 3)
+	_check("account: an empty slot cannot be entered", not Net._handle_account(peer, &"enter", [0]).ok)
+	var enter := Net._handle_account(peer, &"enter", [1])
+	_check("account: entering picks the account's own hero", enter.ok and str(enter.hero.name) == "Aria Vale" and int(enter.hero.member) == -1)
+	var e := Sim.join_player(PLAYER + 5, enter.hero, Grid.spawn_of("journeys_dawn"))
+	_check("account: a created hero joins with its vocation and gender", e.class_id == "shaman" and e.gender == "female" and e.display_name == "Aria Vale")
+	Sim.leave_player(PLAYER + 5)
+	for i in Net.MAX_LOGIN_FAILS:
+		Net._handle_account(peer + 1, &"login", ["tester@example.com", "wrong%d" % i])
+	_check("account: too many wrong passwords lock the connection", not Net._handle_account(peer + 1, &"login", ["tester@example.com", "secret1"]).ok)
+	Net._sessions.clear()
+	Net._accounts = null
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveStore.path_for(str(enter.hero.id))))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	AccountStore.prefix = ""
+
+
 func _answer_lesson(e: SimEntity, quest_id: String, correct: bool) -> void:
 	var steps: Array = Db.lesson(str(Db.quest(quest_id).lesson)).steps
 	var step: Dictionary = steps[Sim.quests.progress(e, quest_id)]
@@ -899,8 +947,8 @@ func _test_npcs() -> void:
 
 func _test_chat_and_party() -> void:
 	var a := _fresh(MAGE, FIELD)
-	var b := Sim.join_player(2, RANGER, FIELD + Vector2i(2, 0))
-	Sim.join_player(3, KNIGHT, TOWN)
+	var b := Sim.join_player(2, Members.hero(RANGER), FIELD + Vector2i(2, 0))
+	Sim.join_player(3, Members.hero(KNIGHT), TOWN)
 	_events.clear()
 	Sim.social.chat(a, "hello")
 	_check("spec §12.1: local chat reaches players within 20 tiles", _named(&"chat").size() == 1)
@@ -921,7 +969,7 @@ func _test_chat_and_party() -> void:
 
 func _test_trade() -> void:
 	var a := _fresh(MAGE, FIELD)
-	var b := Sim.join_player(2, RANGER, FIELD + Vector2i(2, 0))
+	var b := Sim.join_player(2, Members.hero(RANGER), FIELD + Vector2i(2, 0))
 	a.inventory.add(Items.make("apple", 3))
 	Sim.social.request_trade(a, b)
 	Sim.social.accept(b)
@@ -935,7 +983,7 @@ func _test_trade() -> void:
 
 func _test_guild() -> void:
 	var a := _fresh(MAGE, FIELD)
-	var b := Sim.join_player(2, RANGER, FIELD + Vector2i(2, 0))
+	var b := Sim.join_player(2, Members.hero(RANGER), FIELD + Vector2i(2, 0))
 	Sim.social.chat(a, "/guild create Mirage Devs MRD")
 	_check("spec §12.3: a guild with a tag", a.guild == "Mirage Devs" and Sim.social.tag_of(a) == "MRD")
 	Sim.social.chat(a, "/guild invite %s" % b.display_name)
@@ -989,8 +1037,8 @@ func _test_ferry() -> void:
 func _test_pvp() -> void:
 	var spot := Grid.find_free_cell(JERICHO)
 	var a := _fresh(KNIGHT, spot)
-	var b := Sim.join_player(2, RANGER, spot + Vector2i(2, 0))
-	var c := Sim.join_player(3, MAGE, spot + Vector2i(0, 2))
+	var b := Sim.join_player(2, Members.hero(RANGER), spot + Vector2i(2, 0))
+	var c := Sim.join_player(3, Members.hero(MAGE), spot + Vector2i(0, 2))
 	_check("wiki: Jericho lets players fight", Sim.combat.can_harm(a, b))
 	Sim.combat.apply_damage(b, 1, false, a)
 	_check("wiki: hitting a peaceful player gives a white skull", a.skull == PvpDesk.Skull.WHITE and Sim.pvp.is_locked(a))
@@ -1062,7 +1110,7 @@ func _test_appearance() -> void:
 	Sim.stop()
 	Occupancy.clear()
 	Sim.start(4242)
-	var back := Sim.join_player(PLAYER, KNIGHT, TOWN)
+	var back := Sim.join_player(PLAYER, Members.hero(KNIGHT), TOWN)
 	_check("the look is saved with the character", back.look == saved)
 
 
@@ -1095,14 +1143,14 @@ func _test_save_round_trip() -> void:
 	Sim.stop()
 	Occupancy.clear()
 	Sim.start(4242)
-	var back := Sim.join_player(PLAYER, KNIGHT, TOWN)
+	var back := Sim.join_player(PLAYER, Members.hero(KNIGHT), TOWN)
 	_check("spec §13: a rejoin restores money, skills and position", back.money == 777 and back.skill("melee") == melee and back.cell == cell)
 	_check("spec §13: and the equipment", back.equipment.main_hand.id == "spiked_club")
 	Sim.stop()
 	SaveStore.write(e.member_id, Vector2i(500, -3), Vector2i.DOWN, 0, {"level": 1, "skills": {}, "inventory": []})
 	Occupancy.clear()
 	Sim.start(4242)
-	var repaired := Sim.join_player(PLAYER, KNIGHT, TOWN)
+	var repaired := Sim.join_player(PLAYER, Members.hero(KNIGHT), TOWN)
 	_check("spec §13: an out-of-bounds save is repaired to the start cell", Grid.chebyshev(repaired.cell, TOWN) <= 2)
 
 

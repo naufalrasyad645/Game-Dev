@@ -1,0 +1,12 @@
+{
+	"_note": "Akun tim Mirage Team Intro; slot = tiga anggota tim. Hash PBKDF2-HMAC-SHA256, dibuat di luar game.",
+	"email": "miragerealms@gmail.com",
+	"salt": "e823e7ed72f83cb200fcbbf2c11434aa",
+	"hash": "a5b2163e2f98c9ced1e8ecd6692108fe4096e6b643589875da1eacc95d8fad6a",
+	"iterations": 10000,
+	"heroes": [
+		"m1",
+		"m2",
+		"m3"
+	]
+}

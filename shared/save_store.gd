@@ -35,6 +35,15 @@ static func write(member_id: String, tile: Vector2i, facing: Vector2i, playtime_
 		file.store_string(JSON.stringify(data, "\t"))
 
 
+## Hero baru dari Character Creation: nama, vocation, gender, belum punya posisi.
+static func write_meta(member_id: String, meta: Dictionary) -> void:
+	var data := {"member_id": member_id, "created": Time.get_datetime_string_from_system()}
+	data.merge(meta, true)
+	var file := FileAccess.open(path_for(member_id), FileAccess.WRITE)
+	if file:
+		file.store_string(JSON.stringify(data, "\t"))
+
+
 static func saved_tile(save: Dictionary) -> Vector2i:
 	var tile: Array = save.get("tile", [])
 	return Vector2i(int(tile[0]), int(tile[1])) if tile.size() == 2 else Occupancy.NO_CELL

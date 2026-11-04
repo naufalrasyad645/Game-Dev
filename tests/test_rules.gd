@@ -194,12 +194,8 @@ func _test_interest() -> void:
 func _test_session() -> void:
 	var had_choice := FileAccess.file_exists(Session.CHOICE_PATH)
 	var previous := FileAccess.get_file_as_string(Session.CHOICE_PATH) if had_choice else ""
-	var keep := Session.selected
-	Session.selected = 2
-	Session.remember_choice()
-	Session.selected = 0
-	_check("R-13 the pick is remembered in user://", Session.recall_choice() and Session.selected == 2)
-	Session.selected = keep
+	Session.remember_email("miragerealms@gmail.com")
+	_check("R-13 the login email is remembered in user://", Session.recalled_email() == "miragerealms@gmail.com")
 	if had_choice:
 		FileAccess.open(Session.CHOICE_PATH, FileAccess.WRITE).store_string(previous)
 	else:
@@ -209,7 +205,7 @@ func _test_session() -> void:
 func _test_main_scene() -> void:
 	_world.queue_free()
 	await get_tree().process_frame
-	Session.selected = 1
+	Session.hero = Members.hero(1)
 	# Leaving the solo scene writes this member's save; don't leave a test artefact behind.
 	var save_path := ProjectSettings.globalize_path(SaveStore.path_for(Session.members[1].id))
 	var had_save := FileAccess.file_exists(save_path)

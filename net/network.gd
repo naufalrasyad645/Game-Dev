@@ -10,10 +10,20 @@ signal event_received(name: StringName, args: Array)
 signal snapshot_received(entries: Array)
 signal own_corrected(cell: Vector2i, facing: Vector2i)
 signal disconnected(reason: String)
+## Jawaban login / sign up / create / enter / logout: {ok, message, heroes, hero}.
+signal account_replied(kind: StringName, reply: Dictionary)
+signal connected_to_host
 
 enum Mode { OFFLINE, HOST, CLIENT }
 
 const HOST_ID := 1
+## DTLS: klien hanya percaya sertifikat ini, kunci privatnya hanya ada di mesin server.
+const CERT_PATH := "res://net/server.crt"
+const KEY_PATH := "user://server.key"
+const CERT_NAME := "mirage-server"
+## Salah password sebanyak ini memutus akses login koneksi itu.
+const MAX_LOGIN_FAILS := 5
+const ACCOUNT_KINDS: Array[StringName] = [&"signup", &"login", &"create", &"enter", &"logout"]
 ## Actions a client may send; anything else is dropped before Sim sees it.
 const CLIENT_ACTIONS: Array[StringName] = [
 	&"turn", &"set_appearance", &"respawn", &"emote_state", &"attack", &"stop_attack", &"target", &"sit", &"chat", &"cast", &"pickup", &"use_item", &"equip", &"unequip", &"drop",
@@ -44,6 +54,11 @@ var _peers: Dictionary[int, Dictionary] = {}
 var _buckets: Dictionary[Vector2i, Dictionary] = {}
 var _entity_bucket: Dictionary[int, Vector2i] = {}
 var _visible: Dictionary[int, Dictionary] = {}
+# Authority: akun per koneksi (email, salah login, hero yang dipilih).
+var _accounts: AccountStore
+var _sessions: Dictionary[int, Dictionary] = {}
+# Client: permintaan akun yang menunggu koneksi tersambung.
+var _queued: Array = []
 
 
 func _ready() -> void:
@@ -76,6 +91,16 @@ func host() -> Error:
 	var err := peer.create_server(Constants.PORT, Constants.MAX_CLIENTS)
 	if err != OK:
 		return err
+	if FileAccess.file_exists(KEY_PATH):
+		var key := CryptoKey.new()
+		var cert := X509Certificate.new()
+		if key.load(KEY_PATH) != OK or cert.load(CERT_PATH) != OK:
+			return ERR_FILE_CORRUPT
+		err = peer.host.dtls_server_setup(TLSOptions.server(key, cert))
+		if err != OK:
+			return err
+	else:
+		push_warning("No %s: hosting without DTLS, clients will not connect" % KEY_PATH)
 	multiplayer.multiplayer_peer = peer
 	if not multiplayer.peer_disconnected.is_connected(_on_peer_disconnected):
 		multiplayer.peer_disconnected.connect(_on_peer_disconnected)
@@ -87,6 +112,14 @@ func join(address: String) -> Error:
 	var peer := ENetMultiplayerPeer.new()
 	var err := peer.create_client(address, Constants.PORT)
 	if err != OK:
+		return err
+	# password lewat internet: wajib DTLS ke sertifikat server tim
+	var cert := X509Certificate.new()
+	err = cert.load(CERT_PATH)
+	if err == OK:
+		err = peer.host.dtls_client_setup(CERT_NAME, TLSOptions.client(cert))
+	if err != OK:
+		peer.close()
 		return err
 	multiplayer.multiplayer_peer = peer
 	multiplayer.connected_to_server.connect(_on_connected, CONNECT_ONE_SHOT)
@@ -102,9 +135,10 @@ func join(address: String) -> Error:
 func enter_world() -> void:
 	_world_ready = true
 	if is_authority():
-		_server_join(HOST_ID, Session.selected)
+		if not Session.hero.is_empty():
+			_server_join(HOST_ID, Session.hero)
 	elif multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED:
-		_hello.rpc_id(HOST_ID, Session.selected)
+		_hello.rpc_id(HOST_ID)
 
 
 ## Leaves the world: the authority saves everyone (Sim.stop) before the connection closes.
@@ -183,12 +217,43 @@ func server_tick() -> void:
 			_snapshot.rpc_id(viewer, entries)
 
 
+## Menu akun: online ke server, offline ke AccountStore di PC ini. Jawaban lewat account_replied.
+func request_account(kind: StringName, args: Array = []) -> void:
+	if mode == Mode.CLIENT:
+		if multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED:
+			_account.rpc_id(HOST_ID, kind, args)
+		else:
+			_queued.append([kind, args])
+		return
+	var reply := _handle_account(HOST_ID, kind, args)
+	_reply_local.call_deferred(kind, reply)
+
+
+func _reply_local(kind: StringName, reply: Dictionary) -> void:
+	account_replied.emit(kind, reply)
+
+
 # --- client -> server ---
 
+## Masuk dunia dengan hero yang sudah dipilih lewat "enter"; tanpa itu diabaikan.
 @rpc("any_peer", "call_remote", "reliable")
-func _hello(member_index: int) -> void:
+func _hello() -> void:
 	if mode == Mode.HOST:
-		_server_join(multiplayer.get_remote_sender_id(), member_index)
+		var peer := multiplayer.get_remote_sender_id()
+		_server_join(peer, _sessions.get(peer, {}).get("hero", {}))
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _account(kind: StringName, args: Array) -> void:
+	if mode != Mode.HOST:
+		return
+	var peer := multiplayer.get_remote_sender_id()
+	_account_reply.rpc_id(peer, kind, _handle_account(peer, kind, args))
+
+
+@rpc("authority", "call_remote", "reliable")
+func _account_reply(kind: StringName, reply: Dictionary) -> void:
+	account_replied.emit(kind, reply)
 
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -281,18 +346,70 @@ func _track(name: StringName, args: Array) -> void:
 
 # --- server logic ---
 
-func _server_join(peer: int, member_index: int) -> void:
-	if _peers.has(peer):
+func _server_join(peer: int, hero: Dictionary) -> void:
+	if _peers.has(peer) or hero.is_empty():
 		return
-	member_index = clampi(member_index, 0, Session.members.size() - 1)
-	# R-12: the player takes the member's tile; the static member leaves the world.
-	Occupancy.release(Members.entity_id(member_index))
-	var fallback := member_cells[member_index] if member_index < member_cells.size() else spawn_cell
-	_peers[peer] = {"member": member_index, "queue": [], "last_seq": 0}
+	var member := int(hero.get("member", -1))
+	# R-12: a team hero takes the member's tile; the static member leaves the world.
+	if member >= 0:
+		Occupancy.release(Members.entity_id(member))
+	var fallback := member_cells[member] if member >= 0 and member < member_cells.size() else spawn_cell
+	_peers[peer] = {"member": member, "hero_id": str(hero.id), "name": str(hero.name), "queue": [], "last_seq": 0}
 	_visible[peer] = {}
-	Sim.join_player(peer, member_index, fallback)
+	Sim.join_player(peer, hero, fallback)
 	_broadcast_roster()
-	_announce("%s joined the realm." % Session.members[member_index].name)
+	_announce("%s joined the realm." % hero.name)
+
+
+## Semua permintaan akun dicek di sini; client hanya mengirim email/password atau indeks slot.
+func _handle_account(peer: int, kind: StringName, args: Array) -> Dictionary:
+	if not ACCOUNT_KINDS.has(kind):
+		return _account_fail("Unknown request.")
+	if _accounts == null:
+		_accounts = AccountStore.new()
+	var session: Dictionary = _sessions.get(peer, {})
+	var email := str(session.get("email", ""))
+	match kind:
+		&"signup", &"login":
+			if args.size() != 2 or not args[0] is String or not args[1] is String:
+				return _account_fail("Bad request.")
+			if int(session.get("fails", 0)) >= MAX_LOGIN_FAILS:
+				return _account_fail("Too many attempts. Restart the game to try again.")
+			var error := _accounts.sign_up(args[0], args[1]) if kind == &"signup" else _accounts.log_in(args[0], args[1])
+			if not error.is_empty():
+				session.fails = int(session.get("fails", 0)) + 1
+				_sessions[peer] = session
+				return _account_fail(error)
+			email = AccountStore.normalize(args[0])
+			_sessions[peer] = {"email": email, "fails": 0}
+		&"create":
+			if email.is_empty():
+				return _account_fail("Log in first.")
+			if args.size() != 4 or not args[0] is int or not args[1] is String or not args[2] is String or not args[3] is String:
+				return _account_fail("Bad request.")
+			var error := _accounts.create_hero(email, args[0], args[1], args[2], args[3])
+			if not error.is_empty():
+				return _account_fail(error, _accounts.heroes(email))
+		&"enter":
+			if email.is_empty() or args.size() != 1 or not args[0] is int:
+				return _account_fail("Log in first.")
+			var hero := _accounts.hero_of(email, args[0])
+			if hero.is_empty():
+				return _account_fail("Pick a hero first.", _accounts.heroes(email))
+			for other in _peers:
+				if _peers[other].hero_id == hero.id:
+					return _account_fail("%s is already in the realm." % hero.name, _accounts.heroes(email))
+			session.hero = hero
+			_sessions[peer] = session
+			return {"ok": true, "message": "", "heroes": _accounts.heroes(email), "hero": hero}
+		&"logout":
+			_sessions.erase(peer)
+			return {"ok": true, "message": "", "heroes": [], "hero": {}}
+	return {"ok": true, "message": "", "heroes": _accounts.heroes(email), "hero": {}}
+
+
+func _account_fail(message: String, heroes: Array = []) -> Dictionary:
+	return {"ok": false, "message": message, "heroes": heroes, "hero": {}}
 
 
 func _queue_intent(peer: int, seq: int, dir: Vector2i, run: bool) -> void:
@@ -326,7 +443,7 @@ func _process_peer(peer: int) -> void:
 func _broadcast_roster() -> void:
 	var taken: Array = []
 	for peer in _peers:
-		if not taken.has(_peers[peer].member):
+		if _peers[peer].member >= 0 and not taken.has(_peers[peer].member):
 			taken.append(_peers[peer].member)
 	Sim.emit_event(&"roster", [taken, _peers.size()], Sim.Scope.ALL, 0)
 
@@ -336,9 +453,10 @@ func _announce(text: String) -> void:
 
 
 func _on_peer_disconnected(peer: int) -> void:
+	_sessions.erase(peer)
 	if not _peers.has(peer):
 		return
-	var member_name: String = Session.members[_peers[peer].member].name
+	var member_name := str(_peers[peer].name)
 	_peers.erase(peer)
 	_visible.erase(peer)
 	Sim.leave_player(peer)
@@ -467,8 +585,12 @@ func _force_own_cell(cell: Vector2i) -> void:
 
 
 func _on_connected() -> void:
+	connected_to_host.emit()
+	for queued: Array in _queued:
+		_account.rpc_id(HOST_ID, queued[0], queued[1])
+	_queued.clear()
 	if _world_ready:
-		_hello.rpc_id(HOST_ID, Session.selected)
+		_hello.rpc_id(HOST_ID)
 
 
 func _drop(reason: String) -> void:
@@ -489,6 +611,8 @@ func _reset(new_mode: Mode) -> void:
 	_buckets.clear()
 	_entity_bucket.clear()
 	_visible.clear()
+	_sessions.clear()
+	_queued.clear()
 
 
 func _exit_tree() -> void:

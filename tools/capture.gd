@@ -20,7 +20,7 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	var out_dir := args[1]
-	Session.selected = int(args[2]) if args.size() > 2 else 0
+	Session.hero = Members.hero(int(args[2]) if args.size() > 2 else 0)
 	var steps := args[3] if args.size() > 3 and args[3] != "-" else ""
 	var net := args[4] if args.size() > 4 else "offline"
 	var wait_s := float(args[5]) if args.size() > 5 else 0.0
@@ -131,7 +131,7 @@ func _ready() -> void:
 				continue
 			if letter == "O":
 				# A level 1 outfit change any vocation may make: backpack, another hairstyle, red body.
-				var me_data: Dictionary = Session.selected_member()
+				var me_data: Dictionary = Session.hero
 				var look := Outfits.default_look(str(me_data.get("class", "knight")), str(me_data.get("gender", "male")))
 				look.back = 93
 				look.head = 6
