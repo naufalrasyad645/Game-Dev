@@ -1,3 +1,4 @@
+@tool
 class_name World
 extends Node2D
 ## The real Mirage Realms world, drawn from one scene per map (res://maps/, baked by tools/bake_map_scenes.tscn).
@@ -45,15 +46,20 @@ var _loaded: Dictionary[String, Array] = {}
 
 
 func _ready() -> void:
-	var world: Variant = JSON.parse_string(FileAccess.get_file_as_string(Grid.WORLD_PATH))
-	if world is Dictionary:
-		_markers = world.get("markers", {})
 	var index: Variant = JSON.parse_string(FileAccess.get_file_as_string(INDEX_PATH))
 	if not index is Dictionary:
 		push_error("Map index %s missing; run tools/bake_map_scenes.tscn" % INDEX_PATH)
 		return
 	for id: String in index:
 		_index[id] = {"scene": str(index[id].scene), "bounds": Db.rect(index[id].bounds)}
+	# di editor tampilkan seluruh dunia sebagai preview, tidak ikut tersimpan
+	if Engine.is_editor_hint():
+		for id in _index:
+			_load_map(id)
+		return
+	var world: Variant = JSON.parse_string(FileAccess.get_file_as_string(Grid.WORLD_PATH))
+	if world is Dictionary:
+		_markers = world.get("markers", {})
 
 
 ## Layers of every map scene loaded right now.
@@ -112,6 +118,7 @@ func _load_map(id: String) -> void:
 		push_error("Map scene %s failed to load" % _index[id].scene)
 		return
 	var root: Node2D = scene.instantiate()
+	root.position = Vector2((_index[id].bounds as Rect2i).position * Constants.TILE_SIZE)
 	var map_layers: Array[TileMapLayer] = []
 	for n in LAYER_COUNT:
 		map_layers.append(root.get_node("Layer%d" % n))
@@ -120,8 +127,9 @@ func _load_map(id: String) -> void:
 
 
 func _has_tile(layer: int, cell: Vector2i) -> bool:
-	for map_layers: Array in _loaded.values():
-		if (map_layers[layer] as TileMapLayer).get_cell_source_id(cell) >= 0:
+	for id in _loaded:
+		var origin: Vector2i = (_index[id].bounds as Rect2i).position
+		if (_loaded[id][layer] as TileMapLayer).get_cell_source_id(cell - origin) >= 0:
 			return true
 	return false
 
