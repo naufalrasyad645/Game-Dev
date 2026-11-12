@@ -1060,138 +1060,9 @@
 			}
 		]
 	},
-	"kel": {
-		"name": "Kel",
-		"type": "ferry",
-		"sprite": "res://assets/mirage/sprites/sprite-15.png",
-		"cell": [
-			516,
-			319
-		],
-		"facing": [
-			0,
-			1
-		],
-		"ferry": {
-			"gilead": {
-				"cost": 500,
-				"cell": [
-					559,
-					742
-				],
-				"level": 10
-			},
-			"jericho": {
-				"cost": 1500,
-				"cell": [
-					569,
-					335
-				],
-				"level": 85
-			}
-		},
-		"dialogue": [
-			{
-				"pages": [
-					"Where to? The fare is paid up front.",
-					"The routes to Farthing Wood and Isle of Conquest are closed for now."
-				],
-				"choices": [
-					{
-						"text": "Gilead (5 silver)",
-						"do": "ferry:gilead"
-					},
-					{
-						"text": "Jericho (15 silver)",
-						"do": "ferry:jericho"
-					},
-					{
-						"text": "Goodbye"
-					}
-				]
-			}
-		]
-	},
-	"lisa": {
-		"name": "Lisa",
-		"type": "ferry",
-		"sprite": "res://assets/mirage/sprites/sprite-15.png",
-		"cell": [
-			559,
-			743
-		],
-		"facing": [
-			0,
-			1
-		],
-		"ferry": {
-			"emberton": {
-				"cost": 500,
-				"cell": [
-					516,
-					320
-				],
-				"level": 10
-			}
-		},
-		"dialogue": [
-			{
-				"pages": [
-					"Where to? The fare is paid up front.",
-					"The routes to Lorule Fortress and King's End and Isle of Conquest are closed for now."
-				],
-				"choices": [
-					{
-						"text": "Emberton (5 silver)",
-						"do": "ferry:emberton"
-					},
-					{
-						"text": "Goodbye"
-					}
-				]
-			}
-		]
-	},
-	"captain_owo": {
-		"name": "Captain Owo",
-		"type": "ferry",
-		"sprite": "res://assets/mirage/sprites/sprite-72.png",
-		"cell": [
-			569,
-			334
-		],
-		"facing": [
-			0,
-			1
-		],
-		"ferry": {
-			"emberton": {
-				"cost": 500,
-				"cell": [
-					516,
-					320
-				],
-				"level": 10
-			}
-		},
-		"dialogue": [
-			{
-				"pages": [
-					"Where to? The fare is paid up front.",
-					"The routes to Farthing Wood are closed for now."
-				],
-				"choices": [
-					{
-						"text": "Emberton (5 silver)",
-						"do": "ferry:emberton"
-					},
-					{
-						"text": "Goodbye"
-					}
-				]
-			}
-		]
-	},
+	"kel": {"name": "Kel", "type": "ferry", "sprite": "res://assets/mirage/sprites/sprite-15.png", "cell": [516, 319], "facing": [0, 1], "ferry": {"gilead": {"cost": 500, "cell": [559, 742], "level": 10}, "farthing_wood": {"cost": 500, "cell": [494, 545], "level": 10}, "jericho": {"cost": 1500, "cell": [569, 335], "level": 85}, "isle_of_conquest": {"cost": 500, "cell": [462, 212], "level": 10}}, "dialogue": [{"pages": ["Where to? The fare is paid up front."], "choices": [{"text": "Gilead (5 silver)", "do": "ferry:gilead"}, {"text": "Farthing Wood (5 silver)", "do": "ferry:farthing_wood"}, {"text": "Jericho (15 silver)", "do": "ferry:jericho"}, {"text": "Isle of Conquest (5 silver)", "do": "ferry:isle_of_conquest"}, {"text": "Goodbye"}]}]},
+	"lisa": {"name": "Lisa", "type": "ferry", "sprite": "res://assets/mirage/sprites/sprite-15.png", "cell": [559, 743], "facing": [0, 1], "ferry": {"emberton": {"cost": 500, "cell": [516, 320], "level": 10}, "lorule_fortress": {"cost": 1500, "cell": [273, 673], "level": 75}, "kings_end": {"cost": 1500, "cell": [288, 771], "level": 90}, "isle_of_conquest": {"cost": 500, "cell": [462, 212], "level": 10}}, "dialogue": [{"pages": ["Where to? The fare is paid up front."], "choices": [{"text": "Emberton (5 silver)", "do": "ferry:emberton"}, {"text": "Lorule Fortress (15 silver)", "do": "ferry:lorule_fortress"}, {"text": "King's End (15 silver)", "do": "ferry:kings_end"}, {"text": "Isle of Conquest (5 silver)", "do": "ferry:isle_of_conquest"}, {"text": "Goodbye"}]}]},
+	"captain_owo": {"name": "Captain Owo", "type": "ferry", "sprite": "res://assets/mirage/sprites/sprite-72.png", "cell": [569, 334], "facing": [0, 1], "ferry": {"farthing_wood": {"cost": 500, "cell": [494, 545], "level": 10}, "emberton": {"cost": 500, "cell": [516, 320], "level": 10}}, "dialogue": [{"pages": ["Where to? The fare is paid up front."], "choices": [{"text": "Farthing Wood (5 silver)", "do": "ferry:farthing_wood"}, {"text": "Emberton (5 silver)", "do": "ferry:emberton"}, {"text": "Goodbye"}]}]},
 	"temple_jd": {
 		"name": "Temple Keeper",
 		"type": "healer",
@@ -1918,5 +1789,17 @@
 	"odo": {"name": "Pustakawan Odo", "type": "quest", "sprite": "res://assets/mirage/sprites/sprite-54.png", "cell": [482, 292], "facing": [0, 1], "dialogue": [{"pages": ["Mencari satu item di antara ratusan catatan? Tanpa indeks, itu sama saja membaca seluruh perpustakaan."]}]},
 	"node_emberton": {"name": "Operator Node Emberton", "type": "quest", "sprite": "res://assets/mirage/sprites/sprite-32.png", "cell": [494, 297], "facing": [0, 1], "dialogue": [{"pages": ["Node Emberton aktif. Semua replika di sini sehat."]}]},
 	"node_carlislian": {"name": "Operator Node Carlislian", "type": "quest", "sprite": "res://assets/mirage/sprites/sprite-32.png", "cell": [500, 352], "facing": [0, 1], "dialogue": [{"pages": ["Node Carlislian aktif. Lalu lintas data dari ladang aman hari ini."]}]},
-	"node_wolverton": {"name": "Operator Node Wolverton", "type": "quest", "sprite": "res://assets/mirage/sprites/sprite-32.png", "cell": [584, 415], "facing": [0, 1], "dialogue": [{"pages": ["Node Wolverton paling jauh dari kota. Link ke sini sering putus."]}]}
+	"node_wolverton": {"name": "Operator Node Wolverton", "type": "quest", "sprite": "res://assets/mirage/sprites/sprite-32.png", "cell": [584, 415], "facing": [0, 1], "dialogue": [{"pages": ["Node Wolverton paling jauh dari kota. Link ke sini sering putus."]}]},
+	"data_portal": {"name": "Portal Data Realm", "type": "db_portal", "sprite": "res://assets/mirage/sprites/sprite-69.png", "cell": [486, 295], "facing": [0, 1]},
+	"captain_uwu": {"name": "Captain Uwu", "type": "ferry", "sprite": "res://assets/mirage/sprites/sprite-70.png", "cell": [494, 546], "facing": [0, 1], "ferry": {"jericho": {"cost": 1500, "cell": [569, 335], "level": 85}, "emberton": {"cost": 500, "cell": [516, 320], "level": 5}}, "dialogue": [{"pages": ["Where to? The fare is paid up front."], "choices": [{"text": "Jericho (15 silver)", "do": "ferry:jericho"}, {"text": "Emberton (5 silver)", "do": "ferry:emberton"}, {"text": "Goodbye"}]}]},
+	"dazzie": {"name": "Dazzie", "type": "ferry", "sprite": "res://assets/mirage/sprites/sprite-73.png", "cell": [462, 213], "facing": [0, 1], "ferry": {"gilead": {"cost": 500, "cell": [559, 742], "level": 10}, "emberton": {"cost": 500, "cell": [516, 320], "level": 10}}, "dialogue": [{"pages": ["Where to? The fare is paid up front."], "choices": [{"text": "Gilead (5 silver)", "do": "ferry:gilead"}, {"text": "Emberton (5 silver)", "do": "ferry:emberton"}, {"text": "Goodbye"}]}]},
+	"fisherman_bork": {"name": "Fisherman Bork", "type": "ferry", "sprite": "res://assets/mirage/sprites/sprite-62.png", "cell": [288, 772], "facing": [0, 1], "ferry": {"gilead": {"cost": 500, "cell": [559, 742], "level": 10}, "lorule_fortress": {"cost": 1500, "cell": [273, 673], "level": 75}}, "dialogue": [{"pages": ["Where to? The fare is paid up front."], "choices": [{"text": "Gilead (5 silver)", "do": "ferry:gilead"}, {"text": "Lorule Fortress (15 silver)", "do": "ferry:lorule_fortress"}, {"text": "Goodbye"}]}]},
+	"fisherman_zugg": {"name": "Fisherman Zugg", "type": "ferry", "sprite": "res://assets/mirage/sprites/sprite-62.png", "cell": [272, 673], "facing": [0, 1], "ferry": {"kings_end": {"cost": 1500, "cell": [288, 771], "level": 90}, "gilead": {"cost": 500, "cell": [559, 742], "level": 10}}, "dialogue": [{"pages": ["Where to? The fare is paid up front."], "choices": [{"text": "King's End (15 silver)", "do": "ferry:kings_end"}, {"text": "Gilead (5 silver)", "do": "ferry:gilead"}, {"text": "Goodbye"}]}]},
+	"blind_cyclops": {"name": "Blind Cyclops", "type": "ferry", "sprite": "res://assets/mirage/sprites/sprite-25.png", "cell": [349, 539], "facing": [0, 1], "ferry": {"braconis": {"cost": 5, "cell": [312, 535], "level": 85, "item": "giant_toe"}}, "dialogue": [{"pages": ["Who goes there? I row to Braconis for a handful of toes."], "choices": [{"text": "Braconis (5 Giant Toes)", "do": "ferry:braconis"}, {"text": "Goodbye"}]}]},
+	"deaf_cyclops": {"name": "Deaf Cyclops", "type": "ferry", "sprite": "res://assets/mirage/sprites/sprite-25.png", "cell": [312, 534], "facing": [0, 1], "ferry": {"cyclopian_lands": {"cost": 1500, "cell": [348, 539], "level": 10}}, "dialogue": [{"pages": ["WHAT? Back to the Cyclopian Lands? Pay first."], "choices": [{"text": "Cyclopian Lands (15 silver)", "do": "ferry:cyclopian_lands"}, {"text": "Goodbye"}]}]},
+	"angry_wizard": {"name": "Angry Wizard", "type": "ferry", "sprite": "res://assets/mirage/sprites/sprite-113.png", "cell": [474, 471], "facing": [0, 1], "ferry": {"khazads_pass": {"cost": 500, "cell": [4485, 364], "level": 10}}, "dialogue": [{"pages": ["What do you want?! Fine. I can send you down to Khazad's Pass."], "choices": [{"text": "Khazad's Pass (5 silver)", "do": "ferry:khazads_pass"}, {"text": "Goodbye"}]}]},
+	"bored_wizard": {"name": "Bored Wizard", "type": "ferry", "sprite": "res://assets/mirage/sprites/sprite-20.png", "cell": [4484, 364], "facing": [0, 1], "ferry": {"widows_plateau": {"cost": 500, "cell": [474, 470], "level": 10}}, "dialogue": [{"pages": ["Nothing ever happens down here. Want to go up to Widow's Plateau?"], "choices": [{"text": "Widow's Plateau (5 silver)", "do": "ferry:widows_plateau"}, {"text": "Goodbye"}]}]},
+	"hedge": {"name": "Hedge", "type": "enchanter", "sprite": "res://assets/mirage/sprites/sprite-56.png", "cell": [575, 577], "facing": [0, 1], "enchant": {"element": "fire", "min_level": 30, "max_level": 100, "materials": {"main_hand": "molten_core", "head": "red_goo", "body": "red_tail", "feet": "skull", "hands": "red_scales"}}, "dialogue": [{"pages": ["Fire is my trade. Bring me the right materials and I will bind it into your gear."], "choices": [{"text": "Enchant", "do": "enchant"}, {"text": "Goodbye"}]}]},
+	"parker": {"name": "Parker", "type": "enchanter", "sprite": "res://assets/mirage/sprites/sprite-24.png", "cell": [1617, 621], "facing": [0, 1], "enchant": {"element": "nature", "min_level": 30, "max_level": 100, "materials": {"main_hand": "mandible", "head": "cursed_eye", "body": "widow_leg", "feet": "green_goo", "hands": "spider_leg"}}, "dialogue": [{"pages": ["Nature is my trade. Bring me the right materials and I will bind it into your gear."], "choices": [{"text": "Enchant", "do": "enchant"}, {"text": "Goodbye"}]}]},
+	"shell": {"name": "Shell", "type": "enchanter", "sprite": "res://assets/mirage/sprites/sprite-55.png", "cell": [3449, 669], "facing": [0, 1], "enchant": {"element": "energy", "min_level": 30, "max_level": 100, "materials": {"main_hand": "ectoplasm", "head": "branch", "body": "demon_bone", "feet": "troll_fur", "hands": "blue_tail"}}, "dialogue": [{"pages": ["Energy is my trade. Bring me the right materials and I will bind it into your gear."], "choices": [{"text": "Enchant", "do": "enchant"}, {"text": "Goodbye"}]}]}
 }

@@ -1,4 +1,5 @@
 extends Node
+const DATA_DESK_SCRIPT := preload("res://sim/data_desk.gd")
 ## Authoritative game simulation (autoload "Sim"). Runs in the solo game and on the host, never on a
 ## client. Owns every SimEntity and advances the world at the 20 Hz tick (design spec §1.2).
 ## It renders nothing: every change leaves as an `event`, and Net delivers each event to the players
@@ -29,6 +30,8 @@ var running := false
 var tick := 0
 var rng := RandomNumberGenerator.new()
 var entities: Dictionary[int, SimEntity] = {}
+## The players among `entities`, kept apart: most per-tick work is about them, not the monsters.
+var players: Array[SimEntity] = []
 var combat: Combat
 var brains: MobBrain
 var items: ItemDesk
@@ -39,6 +42,7 @@ var lessons: LessonDesk
 var admin: AdminDesk
 var social: SocialDesk
 var pvp: PvpDesk
+var data: RefCounted
 
 var _accum := 0.0
 
@@ -60,8 +64,10 @@ func start(rng_seed: int = 0) -> void:
 	admin = AdminDesk.new(self)
 	social = SocialDesk.new(self)
 	pvp = PvpDesk.new(self)
+	data = DATA_DESK_SCRIPT.new(self)
 	brains.setup_spawns()
 	npcs.spawn_all()
+	data.spawn_all()
 
 
 func stop() -> void:
@@ -72,6 +78,7 @@ func stop() -> void:
 			save_player(entities[id])
 		Occupancy.release(id)
 	entities.clear()
+	players.clear()
 	running = false
 
 
@@ -89,21 +96,20 @@ func _process(delta: float) -> void:
 func advance() -> void:
 	tick += 1
 	Net.server_tick()
-	for e: SimEntity in entities.values():
-		if e.is_player():
-			_update_player(e)
+	for e in players.duplicate():
+		_update_player(e)
 	brains.update()
 	npcs.update()
 	combat.update()
 	items.update()
 	social.update()
 	pvp.update()
+	data.update()
 	if tick % Constants.ticks(Constants.REALM_SYNC_S) == 0:
 		emit_event(&"realm_time", [realm_ms()], Scope.ALL, 0)
 	if tick % Constants.ticks(Constants.SAVE_INTERVAL) == 0:
-		for e: SimEntity in entities.values():
-			if e.is_player():
-				save_player(e)
+		for e in players:
+			save_player(e)
 
 
 func emit_event(name: StringName, args: Array, scope: Scope, subject: int, recipients: Array = []) -> void:
@@ -188,6 +194,7 @@ func send_full_state(e: SimEntity) -> void:
 	items.send_bag_list(e)
 	# Mirage sends the realm time with the entered-realm packet; the client snaps to it.
 	emit_event(&"realm_time", [realm_ms(), true], Scope.OWNER, e.id)
+	data.send_on_enter(e)
 
 
 func leave_player(id: int) -> void:
@@ -195,6 +202,7 @@ func leave_player(id: int) -> void:
 	if e == null:
 		return
 	social.on_leave(e)
+	data.on_leave(e)
 	save_player(e)
 	remove_entity(id)
 
@@ -202,6 +210,8 @@ func leave_player(id: int) -> void:
 func add_entity(e: SimEntity) -> void:
 	Occupancy.place(e.id, e.cell)
 	entities[e.id] = e
+	if e.is_player():
+		players.append(e)
 	emit_event(&"spawned", [e.id, info(e)], Scope.VISIBLE, e.id)
 
 
@@ -210,6 +220,7 @@ func remove_entity(id: int) -> void:
 		return
 	emit_event(&"despawned", [id], Scope.VISIBLE, id)
 	Occupancy.release(id)
+	players.erase(entities[id])
 	entities.erase(id)
 
 
@@ -411,8 +422,8 @@ func local_announce(origin: Vector2i, text: String) -> void:
 func players_near(origin: Vector2i, radius: int) -> Array:
 	var ids: Array = []
 	var map_id := Grid.map_id_at(origin)
-	for e: SimEntity in entities.values():
-		if e.is_player() and Grid.map_id_at(e.cell) == map_id and Grid.chebyshev(origin, e.cell) <= radius:
+	for e in players:
+		if Grid.chebyshev(origin, e.cell) <= radius and Grid.map_id_at(e.cell) == map_id:
 			ids.append(e.id)
 	return ids
 
@@ -420,8 +431,8 @@ func players_near(origin: Vector2i, radius: int) -> Array:
 ## Player ids on a map; an empty map id means every player in the world.
 func players_on_map(map_id: String) -> Array:
 	var ids: Array = []
-	for e: SimEntity in entities.values():
-		if e.is_player() and (map_id.is_empty() or Grid.map_id_at(e.cell) == map_id):
+	for e in players:
+		if map_id.is_empty() or Grid.map_id_at(e.cell) == map_id:
 			ids.append(e.id)
 	return ids
 
@@ -507,6 +518,7 @@ func teleport(e: SimEntity, cell: Vector2i, facing: Vector2i) -> void:
 		items.send_ground_list(e)
 		items.send_bag_list(e)
 		quests.on_enter(e)
+		data.send_on_enter(e)
 
 
 func set_sitting(e: SimEntity, value: bool) -> void:
@@ -540,8 +552,8 @@ func in_combat(e: SimEntity) -> bool:
 
 ## Wiki (Stats): another player on the same tile disables regeneration.
 func is_stacked(e: SimEntity) -> bool:
-	for other: SimEntity in entities.values():
-		if other != e and other.is_player() and other.cell == e.cell and other.life == SimEntity.Life.ALIVE:
+	for other in players:
+		if other != e and other.cell == e.cell and other.life == SimEntity.Life.ALIVE:
 			return true
 	return false
 

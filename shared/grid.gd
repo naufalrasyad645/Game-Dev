@@ -25,7 +25,12 @@ const STAIR_DIRS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN,
 var _blocked: Dictionary[Vector2i, bool] = {}
 ## Imported areas: {rect: Rect2i, floor: int, data: PackedByteArray}.
 var _crops: Array[Dictionary] = []
+## The imported area the last lookup fell in: lookups come in runs over neighbouring cells.
+var _last_crop := 0
 var _maps: Array[Dictionary] = []
+## Per imported area, one byte per cell: 1 + the index in `_maps` of the map that owns the cell, 0 for none.
+## map_at() is asked several times for every step, shot and monster thought, so it must not scan the maps.
+var _owners: Array[PackedByteArray] = []
 var _warps: Dictionary[Vector2i, Dictionary] = {}
 ## Cell -> {type: amount} for heal / damage / safe zones (§3.2).
 var _zones: Dictionary[Vector2i, Dictionary] = {}
@@ -74,6 +79,25 @@ func load_maps(maps: Array) -> void:
 						if not _zones.has(cell):
 							_zones[cell] = {}
 						_zones[cell][zone.type] = int(zone.get("amount", 0))
+	_index_owners()
+	for crop in _crops:
+		_add_stairs(crop)
+
+
+## Where map rectangles overlap the first in the list wins, so they are painted last to first.
+func _index_owners() -> void:
+	_owners.clear()
+	for crop in _crops:
+		var area: Rect2i = crop.rect
+		var owners := PackedByteArray()
+		owners.resize(area.get_area())
+		for i in range(_maps.size() - 1, -1, -1):
+			var part := area.intersection(_maps[i].bounds as Rect2i)
+			for y in range(part.position.y, part.end.y):
+				var row := (y - area.position.y) * area.size.x - area.position.x
+				for x in range(part.position.x, part.end.x):
+					owners[row + x] = i + 1
+		_owners.append(owners)
 
 
 func _load_world() -> void:
@@ -88,12 +112,12 @@ func _load_world() -> void:
 			push_error("World area %s has %d bytes, expected %d" % [crop.id, data.size(), rect.get_area() * CELL_BYTES])
 			continue
 		_crops.append({"rect": rect, "floor": int(crop.floor), "data": data})
-	for crop in _crops:
-		_add_stairs(crop)
 
 
 ## Mirage stairs (holes and ladders) lead to the same cell one floor down or up; the actor steps off
-## in the stairs' direction there. Stairs into an area that was not imported stay inert.
+## in the stairs' direction there. Stairs that would land outside every map stay inert: a few of the
+## client's stairs open onto solid rock or a floor area that was never built. A map's own warp on a
+## stairs cell wins.
 func _add_stairs(crop: Dictionary) -> void:
 	var rect: Rect2i = crop.rect
 	var data: PackedByteArray = crop.data
@@ -106,18 +130,23 @@ func _add_stairs(crop: Dictionary) -> void:
 		var down := code > STAIR_DIRS.size()
 		var dir := STAIR_DIRS[(code - 1) % STAIR_DIRS.size()]
 		var target := cell + Vector2i(FLOOR_STRIDE if down else -FLOOR_STRIDE, 0)
-		if _crop_index(target) < 0:
+		if _warps.has(cell) or _crop_index(target) < 0:
 			continue
 		# Stairs are walked into along `dir`; when a wall stands beyond the stairs below/above, step back out.
 		var landing := target + dir
 		if _zone_blocks(landing):
 			landing = target - dir
+		if not is_walkable(landing):
+			continue
 		_warps[cell] = {"facing": Vector2i.ZERO, "map": "", "cell": landing}
 
 
 func _crop_index(cell: Vector2i) -> int:
+	if _last_crop < _crops.size() and (_crops[_last_crop].rect as Rect2i).has_point(cell):
+		return _last_crop
 	for i in _crops.size():
 		if (_crops[i].rect as Rect2i).has_point(cell):
+			_last_crop = i
 			return i
 	return -1
 
@@ -181,6 +210,12 @@ func blocks_sight(cell: Vector2i) -> bool:
 
 
 func map_at(cell: Vector2i) -> Dictionary:
+	var i := _crop_index(cell)
+	if i >= 0:
+		var area: Rect2i = _crops[i].rect
+		var owner := _owners[i][(cell.y - area.position.y) * area.size.x + cell.x - area.position.x]
+		return _maps[owner - 1] if owner > 0 else {}
+	# Off the imported world: rooms laid out by hand (the Data Realm).
 	for map in _maps:
 		if (map.bounds as Rect2i).has_point(cell):
 			return map

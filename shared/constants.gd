@@ -10,11 +10,12 @@ const TILE_SIZE := 16
 ## The town map. Other maps take their size from shared/data/maps.json.
 const MAP_W := 60
 const MAP_H := 60
-## The spec's view is 20 x 11.25 tiles; with 16 px tiles on the 1280x720 canvas that needs 4x zoom.
-## The canvas is full resolution for the Mirage menu; the pixel HUD layers draw at PIXEL_SCALE.
+## The canvas is the Mirage desktop client's 1024x768 window (project.godot), full resolution for the
+## Mirage menu; wider screens show more of the world (stretch aspect "expand"). At 4x zoom on 16 px tiles
+## that is 16 x 12 tiles, and the pixel HUD layers draw at PIXEL_SCALE.
 const CAMERA_ZOOM := 4
-const VIEW_W := 1280
-const VIEW_H := 720
+const VIEW_W := 1024
+const VIEW_H := 768
 const PIXEL_SCALE := 2
 
 # --- time (spec §1.2, §2) ---

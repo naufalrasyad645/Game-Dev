@@ -39,10 +39,10 @@ func _test_constants() -> void:
 	_check("R-22 pixel snapping is on", ProjectSettings.get_setting("rendering/2d/snap/snap_2d_transforms_to_pixel"))
 	var viewport := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"),
 			ProjectSettings.get_setting("display/window/size/viewport_height"))
-	# The canvas is 1280x720 for the full-resolution Mirage menu; the spec's 640x360 pixel grid is kept
-	# by drawing the HUD layers at PIXEL_SCALE.
-	_check("§1 pixel grid is 640x360", viewport / Constants.PIXEL_SCALE == Vector2(640, 360))
-	_check("§1 view is 20 tiles wide", viewport.x / (Constants.TILE_SIZE * Constants.CAMERA_ZOOM) == 20.0)
+	# The canvas is the Mirage client's 1024x768 window; the HUD's pixel grid is half that (PIXEL_SCALE).
+	_check("§1 the canvas is the 1024x768 the constants name", viewport == Vector2(Constants.VIEW_W, Constants.VIEW_H))
+	_check("§1 the HUD pixel grid is 512x384", viewport / Constants.PIXEL_SCALE == Vector2(512, 384))
+	_check("§1 the base view is 16 tiles wide", viewport.x / (Constants.TILE_SIZE * Constants.CAMERA_ZOOM) == 16.0)
 
 
 func _test_collision() -> void:

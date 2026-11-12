@@ -43,6 +43,11 @@ static func lesson(lesson_id: String) -> Dictionary:
 	return lessons().get(lesson_id, {})
 
 
+## Ruang materi basis data (shared/data/data_realm.json).
+static func data_realm() -> Dictionary:
+	return _load("data_realm", {})
+
+
 static func map(map_id: String) -> Dictionary:
 	for entry: Dictionary in maps():
 		if entry.id == map_id:

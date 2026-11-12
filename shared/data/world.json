@@ -1,23 +1,170 @@
 {
-	"_source": "Areas cut from the Mirage Realms client map cache by tools/import_mirage_world.py. 'real' is [x, y, w, h] in the client's y-up tile coordinates (lower-left corner); 'rect' is the same area in game space, written by the importer; 'slot' replaces -floor in game x for The Mirage (floor -100), which is reached by portals. 'markers' are named game-space cells for client/world.gd (Journey's Dawn temple, where new Mirage characters start).",
+	"_source": "Areas cut from the Mirage Realms client map cache by tools/import_mirage_world.py: one per floor, around everything the floor holds (the two GM-only islands on floor 0, Nexus and Isle of Serenity, are left out). 'real' is [x, y, w, h] in the client's y-up tile coordinates (lower-left corner); 'rect' is the same area in game space, written by the importer; 'slot' replaces -floor in game x for The Mirage (floor -100), which is reached by portals. 'markers' are named game-space cells for client/world.gd (Journey's Dawn temple, where new Mirage characters start).",
 	"markers": {
-		"Spawn": [415, 307],
-		"Member1": [411, 303],
-		"Member2": [419, 303],
-		"Member3": [413, 301]
+		"Spawn": [
+			415,
+			307
+		],
+		"Member1": [
+			411,
+			303
+		],
+		"Member2": [
+			419,
+			303
+		],
+		"Member3": [
+			413,
+			301
+		]
 	},
 	"crops": [
-		{"id": "start_0", "floor": 0, "real": [380, 495, 246, 296], "rect": [380, 209, 246, 296]},
-		{"id": "start_1", "floor": -1, "real": [380, 495, 246, 296], "rect": [1380, 209, 246, 296]},
-		{"id": "start_2", "floor": -2, "real": [380, 495, 246, 296], "rect": [2380, 209, 246, 296]},
-		{"id": "gilead_0", "floor": 0, "real": [480, 245, 245, 195], "rect": [480, 560, 245, 195]},
-		{"id": "ghost_1", "floor": -1, "real": [628, 364, 198, 142], "rect": [1628, 494, 198, 142]},
-		{"id": "ghost_2", "floor": -2, "real": [678, 286, 132, 132], "rect": [2678, 582, 132, 132]},
-		{"id": "underworld_3", "floor": -3, "real": [274, 402, 256, 266], "rect": [3274, 332, 256, 266]},
-		{"id": "ghost_3", "floor": -3, "real": [709, 228, 148, 148], "rect": [3709, 624, 148, 148]},
-		{"id": "abyss_4", "floor": -4, "real": [350, 349, 198, 195], "rect": [4350, 456, 198, 195]},
-		{"id": "realm_fury", "floor": -100, "slot": 9, "real": [250, 383, 263, 114], "rect": [9250, 503, 263, 114]},
-		{"id": "realm_wrath", "floor": -100, "slot": 9, "real": [376, 497, 263, 117], "rect": [9376, 386, 263, 117]},
-		{"id": "realm_loss", "floor": -100, "slot": 9, "real": [305, 630, 263, 118], "rect": [9305, 252, 263, 118]}
+		{
+			"id": "start_0",
+			"floor": 0,
+			"real": [
+				231,
+				216,
+				519,
+				589
+			],
+			"rect": [
+				231,
+				195,
+				519,
+				589
+			]
+		},
+		{
+			"id": "start_1",
+			"floor": -1,
+			"real": [
+				177,
+				223,
+				650,
+				568
+			],
+			"rect": [
+				1177,
+				209,
+				650,
+				568
+			]
+		},
+		{
+			"id": "start_2",
+			"floor": -2,
+			"real": [
+				149,
+				179,
+				662,
+				551
+			],
+			"rect": [
+				2149,
+				270,
+				662,
+				551
+			]
+		},
+		{
+			"id": "underworld_3",
+			"floor": -3,
+			"real": [
+				232,
+				197,
+				626,
+				481
+			],
+			"rect": [
+				3232,
+				322,
+				626,
+				481
+			]
+		},
+		{
+			"id": "abyss_4",
+			"floor": -4,
+			"real": [
+				256,
+				299,
+				307,
+				349
+			],
+			"rect": [
+				4256,
+				352,
+				307,
+				349
+			]
+		},
+		{
+			"id": "abyss_5",
+			"floor": -5,
+			"real": [
+				344,
+				451,
+				114,
+				112
+			],
+			"rect": [
+				5344,
+				437,
+				114,
+				112
+			]
+		},
+		{
+			"id": "realm_fury",
+			"floor": -100,
+			"slot": 9,
+			"real": [
+				250,
+				383,
+				263,
+				114
+			],
+			"rect": [
+				9250,
+				503,
+				263,
+				114
+			]
+		},
+		{
+			"id": "realm_wrath",
+			"floor": -100,
+			"slot": 9,
+			"real": [
+				376,
+				497,
+				263,
+				117
+			],
+			"rect": [
+				9376,
+				386,
+				263,
+				117
+			]
+		},
+		{
+			"id": "realm_loss",
+			"floor": -100,
+			"slot": 9,
+			"real": [
+				305,
+				630,
+				263,
+				118
+			],
+			"rect": [
+				9305,
+				252,
+				263,
+				118
+			]
+		}
 	]
 }

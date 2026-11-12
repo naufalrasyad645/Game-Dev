@@ -5,7 +5,7 @@ extends RefCounted
 
 const SPAWN_MAX := 10
 const MONEY_MAX := 100000000
-const HELP := "/tp map_id | /tp x y   /goto name   /summon name   /heal   /level n   /give item_id [n]   /money n   /spawn mob_id [n]   /maps   /pos"
+const HELP := "/tp map_id | /tp x y   /goto name   /summon name   /heal   /level n   /give item_id [n]   /money n   /spawn mob_id [n]   /maps   /pos   /dbdemo"
 
 var _sim
 
@@ -42,6 +42,10 @@ func handle(e: SimEntity, command: String, rest: String) -> bool:
 			else:
 				_sim.teleport(target, Grid.find_free_cell(e.cell), target.facing)
 				_sim.system(target.id, "%s summoned you." % e.display_name)
+		"/dbdemo":
+			# langsung ke Data Realm untuk presentasi, materi dimulai dari awal
+			_sim.data.on_leave(e)
+			_sim.data.enter(e)
 		"/heal":
 			e.hp = e.max_hp()
 			e.mp = e.max_mp()

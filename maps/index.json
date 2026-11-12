@@ -1,39 +1,93 @@
 {
-	"_rest_ghost_1": {
+	"_rest_abyss_4": {
 		"bounds": [
-			1628,
-			494,
-			68,
-			66
+			4256,
+			352,
+			307,
+			349
 		],
-		"scene": "res://maps/_rest_ghost_1.tscn"
+		"scene": "res://maps/_rest_abyss_4.tscn"
 	},
-	"_rest_gilead_0": {
+	"_rest_abyss_5": {
 		"bounds": [
-			621,
-			619,
-			104,
-			136
+			5344,
+			437,
+			114,
+			112
 		],
-		"scene": "res://maps/_rest_gilead_0.tscn"
+		"scene": "res://maps/_rest_abyss_5.tscn"
 	},
 	"_rest_start_0": {
 		"bounds": [
-			545,
-			209,
-			81,
-			111
+			231,
+			195,
+			519,
+			589
 		],
 		"scene": "res://maps/_rest_start_0.tscn"
 	},
 	"_rest_start_1": {
 		"bounds": [
-			1528,
-			209,
-			98,
-			181
+			1177,
+			211,
+			650,
+			566
 		],
 		"scene": "res://maps/_rest_start_1.tscn"
+	},
+	"_rest_start_2": {
+		"bounds": [
+			2149,
+			270,
+			662,
+			551
+		],
+		"scene": "res://maps/_rest_start_2.tscn"
+	},
+	"_rest_underworld_3": {
+		"bounds": [
+			3232,
+			322,
+			626,
+			481
+		],
+		"scene": "res://maps/_rest_underworld_3.tscn"
+	},
+	"bastion_of_lost_souls": {
+		"bounds": [
+			554,
+			590,
+			45,
+			9
+		],
+		"scene": "res://maps/bastion_of_lost_souls.tscn"
+	},
+	"bastion_of_lost_souls_west": {
+		"bounds": [
+			540,
+			576,
+			14,
+			22
+		],
+		"scene": "res://maps/bastion_of_lost_souls_west.tscn"
+	},
+	"braconis": {
+		"bounds": [
+			236,
+			407,
+			125,
+			142
+		],
+		"scene": "res://maps/braconis.tscn"
+	},
+	"burning_cauldron": {
+		"bounds": [
+			3478,
+			323,
+			242,
+			166
+		],
+		"scene": "res://maps/burning_cauldron.tscn"
 	},
 	"carlislian_b1": {
 		"bounds": [
@@ -46,9 +100,9 @@
 	},
 	"carlislian_fields": {
 		"bounds": [
-			380,
+			377,
 			332,
-			160,
+			163,
 			88
 		],
 		"scene": "res://maps/carlislian_fields.tscn"
@@ -62,23 +116,68 @@
 		],
 		"scene": "res://maps/castle_wolverton.tscn"
 	},
+	"caverns_of_spite_b2": {
+		"bounds": [
+			2153,
+			596,
+			134,
+			102
+		],
+		"scene": "res://maps/caverns_of_spite_b2.tscn"
+	},
+	"caverns_of_spite_b3": {
+		"bounds": [
+			3236,
+			682,
+			101,
+			102
+		],
+		"scene": "res://maps/caverns_of_spite_b3.tscn"
+	},
+	"creeping_caverns": {
+		"bounds": [
+			1437,
+			579,
+			199,
+			161
+		],
+		"scene": "res://maps/creeping_caverns.tscn"
+	},
+	"cuddle_corner": {
+		"bounds": [
+			1602,
+			608,
+			26,
+			23
+		],
+		"scene": "res://maps/cuddle_corner.tscn"
+	},
 	"cyclopian_b1": {
 		"bounds": [
-			1380,
+			1333,
 			350,
-			60,
-			155
+			115,
+			208
 		],
 		"scene": "res://maps/cyclopian_b1.tscn"
 	},
 	"cyclopian_lands": {
 		"bounds": [
-			380,
-			420,
-			70,
-			85
+			342,
+			416,
+			108,
+			129
 		],
 		"scene": "res://maps/cyclopian_lands.tscn"
+	},
+	"data_realm": {
+		"bounds": [
+			5000.0,
+			200.0,
+			62.0,
+			44.0
+		],
+		"scene": "res://maps/data_realm.tscn"
 	},
 	"emberton": {
 		"bounds": [
@@ -97,6 +196,33 @@
 			141
 		],
 		"scene": "res://maps/emberton_sewers.tscn"
+	},
+	"farthing_wood": {
+		"bounds": [
+			437,
+			493,
+			120,
+			55
+		],
+		"scene": "res://maps/farthing_wood.tscn"
+	},
+	"forgotten_temple": {
+		"bounds": [
+			2507,
+			620,
+			191,
+			191
+		],
+		"scene": "res://maps/forgotten_temple.tscn"
+	},
+	"gates_of_asterion": {
+		"bounds": [
+			4455,
+			459,
+			102,
+			88
+		],
+		"scene": "res://maps/gates_of_asterion.tscn"
 	},
 	"ghostlands": {
 		"bounds": [
@@ -134,6 +260,24 @@
 		],
 		"scene": "res://maps/ghostlands_b3.tscn"
 	},
+	"giants_deep": {
+		"bounds": [
+			2283,
+			516,
+			201,
+			163
+		],
+		"scene": "res://maps/giants_deep.tscn"
+	},
+	"giants_deep_passage": {
+		"bounds": [
+			1384,
+			592,
+			18,
+			19
+		],
+		"scene": "res://maps/giants_deep_passage.tscn"
+	},
 	"gilead": {
 		"bounds": [
 			480,
@@ -142,6 +286,42 @@
 			91
 		],
 		"scene": "res://maps/gilead.tscn"
+	},
+	"halls_of_sorrow_b2": {
+		"bounds": [
+			2382,
+			679,
+			101,
+			96
+		],
+		"scene": "res://maps/halls_of_sorrow_b2.tscn"
+	},
+	"halls_of_sorrow_b3": {
+		"bounds": [
+			3373,
+			640,
+			185,
+			158
+		],
+		"scene": "res://maps/halls_of_sorrow_b3.tscn"
+	},
+	"hidden_grove": {
+		"bounds": [
+			442,
+			348,
+			46,
+			30
+		],
+		"scene": "res://maps/hidden_grove.tscn"
+	},
+	"isle_of_conquest": {
+		"bounds": [
+			449,
+			199,
+			26,
+			22
+		],
+		"scene": "res://maps/isle_of_conquest.tscn"
 	},
 	"jericho": {
 		"bounds": [
@@ -161,6 +341,51 @@
 		],
 		"scene": "res://maps/journeys_dawn.tscn"
 	},
+	"khazads_pass": {
+		"bounds": [
+			4469,
+			356,
+			45,
+			41
+		],
+		"scene": "res://maps/khazads_pass.tscn"
+	},
+	"kilrathi_wilds": {
+		"bounds": [
+			638,
+			540,
+			107,
+			143
+		],
+		"scene": "res://maps/kilrathi_wilds.tscn"
+	},
+	"kings_end": {
+		"bounds": [
+			246,
+			722,
+			57,
+			59
+		],
+		"scene": "res://maps/kings_end.tscn"
+	},
+	"kings_end_b1": {
+		"bounds": [
+			1181,
+			671,
+			99,
+			102
+		],
+		"scene": "res://maps/kings_end_b1.tscn"
+	},
+	"kings_end_b2": {
+		"bounds": [
+			2188,
+			719,
+			99,
+			98
+		],
+		"scene": "res://maps/kings_end_b2.tscn"
+	},
 	"kolasi": {
 		"bounds": [
 			3274,
@@ -169,6 +394,15 @@
 			266
 		],
 		"scene": "res://maps/kolasi.tscn"
+	},
+	"lorule_fortress": {
+		"bounds": [
+			266,
+			595,
+			221,
+			177
+		],
+		"scene": "res://maps/lorule_fortress.tscn"
 	},
 	"lowland_mines": {
 		"bounds": [
@@ -181,9 +415,9 @@
 	},
 	"lowlands": {
 		"bounds": [
-			480,
+			487,
 			560,
-			158,
+			151,
 			135
 		],
 		"scene": "res://maps/lowlands.tscn"
@@ -191,11 +425,65 @@
 	"mordreds_lair": {
 		"bounds": [
 			2380,
-			209,
-			246,
-			296
+			270,
+			311,
+			287
 		],
 		"scene": "res://maps/mordreds_lair.tscn"
+	},
+	"mossy_shelf": {
+		"bounds": [
+			491,
+			548,
+			63,
+			28
+		],
+		"scene": "res://maps/mossy_shelf.tscn"
+	},
+	"mossy_shelf_east": {
+		"bounds": [
+			554,
+			553,
+			73,
+			37
+		],
+		"scene": "res://maps/mossy_shelf_east.tscn"
+	},
+	"orcish_lands": {
+		"bounds": [
+			365,
+			548,
+			125,
+			91
+		],
+		"scene": "res://maps/orcish_lands.tscn"
+	},
+	"outlaw_hideout_b1": {
+		"bounds": [
+			1345,
+			610,
+			98,
+			109
+		],
+		"scene": "res://maps/outlaw_hideout_b1.tscn"
+	},
+	"outlaw_hideout_b2": {
+		"bounds": [
+			2290,
+			615,
+			99,
+			130
+		],
+		"scene": "res://maps/outlaw_hideout_b2.tscn"
+	},
+	"pit_of_suffering": {
+		"bounds": [
+			3339,
+			598,
+			178,
+			102
+		],
+		"scene": "res://maps/pit_of_suffering.tscn"
 	},
 	"realm_of_fury": {
 		"bounds": [
@@ -224,6 +512,15 @@
 		],
 		"scene": "res://maps/realm_of_wrath.tscn"
 	},
+	"skittering_tunnel": {
+		"bounds": [
+			1581,
+			315,
+			120,
+			118
+		],
+		"scene": "res://maps/skittering_tunnel.tscn"
+	},
 	"stifling_outskirts": {
 		"bounds": [
 			3419,
@@ -251,12 +548,39 @@
 		],
 		"scene": "res://maps/the_abyss.tscn"
 	},
+	"the_abyss_b5": {
+		"bounds": [
+			5348,
+			441,
+			106,
+			104
+		],
+		"scene": "res://maps/the_abyss_b5.tscn"
+	},
+	"the_colosseum": {
+		"bounds": [
+			4262,
+			560,
+			182,
+			141
+		],
+		"scene": "res://maps/the_colosseum.tscn"
+	},
+	"the_colosseum_grounds": {
+		"bounds": [
+			4262,
+			513,
+			88,
+			47
+		],
+		"scene": "res://maps/the_colosseum_grounds.tscn"
+	},
 	"the_underworld": {
 		"bounds": [
-			2380,
+			2357,
 			415,
-			75,
-			90
+			98,
+			101
 		],
 		"scene": "res://maps/the_underworld.tscn"
 	},
@@ -268,6 +592,24 @@
 			170
 		],
 		"scene": "res://maps/the_underworld_b3.tscn"
+	},
+	"trollbane": {
+		"bounds": [
+			554,
+			497,
+			87,
+			63
+		],
+		"scene": "res://maps/trollbane.tscn"
+	},
+	"trollbane_b1": {
+		"bounds": [
+			1529,
+			505,
+			152,
+			74
+		],
+		"scene": "res://maps/trollbane_b1.tscn"
 	},
 	"widows_plateau": {
 		"bounds": [

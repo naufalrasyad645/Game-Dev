@@ -39,11 +39,10 @@ func nearest_hostile(e: SimEntity, radius: int) -> SimEntity:
 	var best: SimEntity = null
 	var best_distance := radius + 1
 	for other: SimEntity in _sim.entities.values():
-		if can_harm(e, other):
-			var distance := Grid.chebyshev(e.cell, other.cell)
-			if distance < best_distance:
-				best = other
-				best_distance = distance
+		var distance := Grid.chebyshev(e.cell, other.cell)
+		if distance < best_distance and can_harm(e, other):
+			best = other
+			best_distance = distance
 	return best
 
 
@@ -214,7 +213,8 @@ func _kill(target: SimEntity, killer: SimEntity) -> void:
 	# The corpse is only a picture: it frees its tile at once.
 	Occupancy.release(target.id)
 	_sim.emit_event(&"life", [target.id, "dead"], Sim.Scope.VISIBLE, target.id)
-	for e: SimEntity in _sim.entities.values():
+	_sim.brains.on_death(target)
+	for e: SimEntity in _sim.players:
 		if e.target == target.id:
 			e.auto_attack = false
 	if killer != null and killer.is_player():
@@ -246,8 +246,8 @@ func launch(e: SimEntity, aim: Vector2i, attack_value: float, element: String, k
 
 
 func update() -> void:
-	for e: SimEntity in _sim.entities.values():
-		if e.is_player() and e.auto_attack:
+	for e: SimEntity in _sim.players:
+		if e.auto_attack:
 			try_attack(e)
 	for p in _projectiles.duplicate():
 		p.index += 1
@@ -256,7 +256,7 @@ func update() -> void:
 			_end_projectile(p, Occupancy.NO_CELL)
 			continue
 		var cell := path[p.index]
-		if Grid.is_blocked(cell):
+		if Grid.blocks_sight(cell):
 			_end_projectile(p, cell)
 			continue
 		var occupant_id := Occupancy.occupant(cell)

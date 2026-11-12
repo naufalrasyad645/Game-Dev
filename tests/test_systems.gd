@@ -41,6 +41,11 @@ func _ready() -> void:
 	_test_regen_and_nourishment()
 	_test_levels_and_skills()
 	_test_monsters()
+	_test_pathing()
+	_test_monster_scheduling()
+	_test_spawn_tables()
+	_test_world_regions()
+	_test_shots_over_water()
 	_test_spells()
 	_test_runes()
 	_test_inventory()
@@ -60,6 +65,7 @@ func _ready() -> void:
 	_test_save_round_trip()
 	_test_accounts()
 	_test_admin()
+	_test_data_realm()
 	_teardown_world()
 	print("RESULT: %s (%d failed)" % ["PASS" if _failures == 0 else "FAIL", _failures])
 	get_tree().quit(1 if _failures > 0 else 0)
@@ -542,6 +548,193 @@ func _test_monsters() -> void:
 	var hp := returning.hp
 	Sim.combat.resolve(e, returning, 999.0, "melee", "physical")
 	_check("spec §10: returning monsters are invulnerable", returning.hp == hp)
+
+
+func _test_pathing() -> void:
+	# A wall along x = 3 from y = -4 to y = 6 inside a 25 x 25 yard: the short way round is over the top.
+	var wall := func(cell: Vector2i) -> bool: return not (cell.x == 3 and cell.y >= -4 and cell.y <= 6) and absi(cell.x) <= 12 and absi(cell.y) <= 12
+	var route := Pathing.find(Vector2i.ZERO, Vector2i(6, 0), 0, wall)
+	var legal := not route.is_empty()
+	var at := Vector2i.ZERO
+	for step in route:
+		legal = legal and Grid.is_valid_dir(step - at) and wall.call(step)
+		at = step
+	_check("pathing: a route goes round a wall one legal step at a time", legal and at == Vector2i(6, 0))
+	_check("pathing: and it is the shortest one (16 steps over the top)", route.size() == 16)
+	_check("pathing: reach 1 stops beside the goal", Pathing.find(Vector2i.ZERO, Vector2i(6, 0), 1, wall).size() == 14)
+	_check("pathing: already in reach needs no steps", Pathing.find(Vector2i.ZERO, Vector2i(1, 1), 1, wall).is_empty())
+	var sealed := func(cell: Vector2i) -> bool: return cell.x < 3 and absi(cell.x) <= 12 and absi(cell.y) <= 12
+	_check("pathing: no way through gives no route", Pathing.find(Vector2i.ZERO, Vector2i(6, 0), 0, sealed).is_empty())
+	_check("pathing: the search gives up at its limit", Pathing.find(Vector2i.ZERO, Vector2i(6, 0), 0, wall, 8).is_empty())
+	# In the world: a monster with a wall of other monsters in its way still reaches the player.
+	var e := _fresh(KNIGHT, FIELD)
+	e.hp = e.max_hp()
+	var hunter := _spawn_mob("troll", e.cell + Vector2i(4, 0))
+	for y in range(-1, 2):
+		var blocker := _spawn_mob("troll", e.cell + Vector2i(2, y))
+		blocker.brain = SimEntity.Brain.RETURN
+		blocker.home = blocker.cell
+	_advance(1)
+	var walked_round := false
+	for i in 200:
+		Sim.advance()
+		if Grid.chebyshev(hunter.cell, e.cell) <= 1:
+			walked_round = true
+			break
+		for other: SimEntity in Sim.entities.values():
+			if other.is_mob() and other != hunter:
+				other.brain = SimEntity.Brain.IDLE
+				other.brain_until = Sim.tick + 1000
+				other.target = 0
+	_check("pathing: a monster walks round what blocks the straight line", walked_round)
+
+
+func _test_monster_scheduling() -> void:
+	var e := _fresh(KNIGHT, FIELD)
+	var near := _spawn_mob("troll", e.cell + Vector2i(8, 0))
+	var asleep := _spawn_mob("troll", FIELDS)
+	near.brain_until = Sim.tick
+	asleep.brain_until = Sim.tick
+	_advance(2)
+	_check("monsters near a player think", near.brain != SimEntity.Brain.IDLE)
+	_check("monsters with no player around sleep", asleep.brain == SimEntity.Brain.IDLE)
+	Sim.teleport(e, Grid.find_free_cell(FIELDS + Vector2i(8, 0)), Vector2i.DOWN)
+	_advance(2)
+	_check("and wake when one arrives", asleep.brain != SimEntity.Brain.IDLE)
+	# A corpse far from everyone still frees its spawn slot, so the world refills behind the players.
+	Sim.brains._tables.append({"mob": "rat", "anchor": FIELD + Vector2i(0, 6), "radius": 1, "respawn": 40, "due": [Sim.tick] as Array[int]})
+	Sim.brains._waiting[Sim.brains._tables.size() - 1] = true
+	_advance(1)
+	var rat: SimEntity = null
+	for other: SimEntity in Sim.entities.values():
+		if other.mob_id == "rat":
+			rat = other
+	_check("a spawn row fills its slot", rat != null and Sim.brains._waiting.is_empty())
+	Sim.combat.apply_damage(rat, 9999, false, e)
+	_check("a dead monster leaves a corpse", rat.life == SimEntity.Life.DEAD and Sim.entities.has(rat.id))
+	_advance(Constants.ticks(Constants.CORPSE_S) + 1)
+	_check("the corpse is cleared with no player near", not Sim.entities.has(rat.id))
+	_advance(45)
+	var again := 0
+	for other: SimEntity in Sim.entities.values():
+		if other.mob_id == "rat" and other.is_alive():
+			again += 1
+	_check("and the monster respawns after its respawn time", again == 1)
+
+
+## The whole Mirage world is imported: every hunting ground can be walked, climbed, warped or sailed to
+## from Emberton, and every wiki monster lives somewhere.
+func _test_world_regions() -> void:
+	var docks: Dictionary[Vector2i, Array] = {}
+	for id: String in Db.npcs():
+		var routes: Dictionary = Db.npc(id).get("ferry", {})
+		if not routes.is_empty():
+			docks[Db.cell(Db.npc(id).cell)] = routes.values().map(func(route: Dictionary) -> Vector2i: return Db.cell(route.cell))
+	var seen: Dictionary[Vector2i, bool] = {}
+	var reached: Dictionary[String, bool] = {}
+	var queue: Array[Vector2i] = [Grid.spawn_of("emberton")]
+	var steps: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+	while not queue.is_empty():
+		var cell: Vector2i = queue.pop_back()
+		if seen.has(cell) or not Grid.is_walkable(cell):
+			continue
+		seen[cell] = true
+		reached[Grid.map_id_at(cell)] = true
+		var warp := Grid.warp_at(cell)
+		if not warp.is_empty():
+			queue.append(warp.cell)
+		for step in steps:
+			queue.append(cell + step)
+			if docks.has(cell + step):
+				queue.append_array(docks[cell + step])
+	var cut_off: Array[String] = []
+	var living: Dictionary[String, bool] = {}
+	for map: Dictionary in Grid.maps():
+		var spawns: Array = map.get("npc_spawns", [])
+		if not spawns.is_empty() and not reached.has(str(map.id)):
+			cut_off.append(str(map.id))
+		for row: Dictionary in spawns:
+			living[str(row.mob)] = true
+	if not cut_off.is_empty():
+		print("  cut off: ", cut_off)
+	_check("world: every hunting ground is reachable from Emberton", cut_off.is_empty())
+	var homeless: Array = Db.mobs().keys().filter(func(id: String) -> bool: return not id.begins_with("_") and not living.has(id))
+	if not homeless.is_empty():
+		print("  no spawn: ", homeless)
+	_check("world: every wiki monster has a home", homeless.is_empty())
+	_check("world: 49 hunting grounds, as the wiki lists", Grid.maps().filter(func(map: Dictionary) -> bool: return not (map.get("npc_spawns", []) as Array).is_empty()).size() == 49)
+	_check("world: Hidden Grove's portal leads into the Creeping Caverns", str(Grid.warp_at(Vector2i(483, 350)).get("map", "")) == "creeping_caverns")
+	_check("wiki: the Blind Cyclops rows to Braconis for 5 Giant Toes", str(Db.npc("blind_cyclops").ferry.braconis.item) == "giant_toe" and int(Db.npc("blind_cyclops").ferry.braconis.cost) == 5)
+	for id: String in ["hedge", "parker", "shell"]:
+		_check("wiki: enchanter %s stands in the imported world" % id, Grid.is_walkable(Db.cell(Db.npc(id).cell)))
+
+
+## The shipped spawn tables (tools/place_spawns.py): every point stands on ground a monster may hold.
+func _test_spawn_tables() -> void:
+	Sim.start(4242)
+	var rows := 0
+	var bad_ground := 0
+	var unknown := 0
+	var thin: Array[String] = []
+	for map: Dictionary in Grid.maps():
+		var spawns: Array = map.get("npc_spawns", [])
+		rows += spawns.size()
+		for row: Dictionary in spawns:
+			var anchor := Db.cell(row.anchor)
+			if not Grid.is_walkable(anchor) or Grid.is_safe_cell(anchor) or Grid.map_id_at(anchor) != str(map.id) \
+					or not Grid.warp_at(anchor).is_empty():
+				bad_ground += 1
+			if Db.mob(str(row.mob)).is_empty():
+				unknown += 1
+		# The smallest wiki regions (Hidden Grove, Skittering Tunnel, King's End) hold about a dozen.
+		if not spawns.is_empty() and spawns.size() < 10:
+			thin.append(str(map.id))
+	_check("spawns: every point is walkable, unsafe ground of its own map", bad_ground == 0)
+	_check("spawns: every row names a wiki monster", unknown == 0)
+	_check("spawns: no hunting ground is nearly empty", thin.is_empty())
+	Occupancy.clear()
+	Sim.advance()
+	var alive := 0
+	for other: SimEntity in Sim.entities.values():
+		if other.is_mob():
+			alive += 1
+	_check("spawns: the whole world fills on the first tick", alive == rows and rows > 1000)
+	var started := Time.get_ticks_usec()
+	for i in 200:
+		Sim.advance()
+	var per_tick_ms := (Time.get_ticks_usec() - started) / 200000.0
+	_check("spawns: a full, playerless world costs under 5 ms a tick", per_tick_ms < 5.0)
+
+
+## Mirage: water (BLOCKED) cannot be walked but can be shot across; only walls stop a missile.
+func _test_shots_over_water() -> void:
+	var bank := Vector2i(-1, -1)
+	var area := Grid.map_by_id("carlislian_fields").bounds as Rect2i
+	for y in range(area.position.y, area.end.y):
+		for x in range(area.position.x, area.end.x - 2):
+			var cell := Vector2i(x, y)
+			if Grid.is_walkable(cell) and not Grid.is_safe_cell(cell) and Grid.zone_type(cell + Vector2i.RIGHT) == Grid.Zone.BLOCKED \
+					and Grid.is_walkable(cell + Vector2i(2, 0)) and not Grid.is_safe_cell(cell + Vector2i(2, 0)) \
+					and Grid.warp_at(cell).is_empty() and Grid.warp_at(cell + Vector2i(2, 0)).is_empty():
+				bank = cell
+				break
+		if bank.x >= 0:
+			break
+	if bank.x < 0:
+		_check("water: Carlislian Fields has a one-tile stream to shoot across", false)
+		return
+	var e := _fresh(RANGER, bank)
+	var rat := _spawn_mob("rat", bank + Vector2i(2, 0))
+	rat.brain = SimEntity.Brain.IDLE
+	rat.brain_until = Sim.tick + 1000
+	_check("water: the target stands across one tile of water", e.cell == bank and rat.cell == bank + Vector2i(2, 0))
+	Sim.combat.launch(e, rat.cell, 9999.0, "physical", "distance", Constants.RANGED_TILES)
+	var hit := false
+	for i in 6:
+		Sim.combat.update()
+		if not _named(&"hit").is_empty() or not _named(&"missed").is_empty():
+			hit = true
+	_check("water: an arrow flies over it and reaches the target", hit)
 
 
 func _test_spells() -> void:
@@ -1047,7 +1240,9 @@ func _test_ferry() -> void:
 	_choose(e, "ferry:gilead")
 	_check("wiki: Kel sails to Gilead", Grid.map_id_at(e.cell) == "gilead" and e.money == 100)
 	_talk_to(e, "lisa")
-	_check("wiki: Lisa only offers Emberton from Gilead", e.dialogue_actions.has("ferry:emberton") and e.dialogue_actions.size() == 2)
+	var lisa_routes := ["ferry:emberton", "ferry:lorule_fortress", "ferry:kings_end", "ferry:isle_of_conquest"]
+	_check("wiki: Lisa sails to Emberton, Lorule Fortress, King's End and Isle of Conquest",
+			lisa_routes.all(func(action: String) -> bool: return e.dialogue_actions.has(action)) and e.dialogue_actions.size() == 5)
 	e.level = 130
 	_talk_to(e, "karon")
 	_choose(e, "ferry:realm_of_loss")
@@ -1176,6 +1371,87 @@ func _test_save_round_trip() -> void:
 	Sim.start(4242)
 	var repaired := Sim.join_player(PLAYER, Members.hero(KNIGHT), TOWN)
 	_check("spec §13: an out-of-bounds save is repaired to the start cell", Grid.chebyshev(repaired.cell, TOWN) <= 2)
+
+
+## The Data Realm (sim/data_desk.gd): the three database lessons, played through their dialogue choices.
+func _test_data_realm() -> void:
+	var e := _fresh(KNIGHT, FIELD)
+	var data: DataDesk = Sim.data
+	var missing := 0
+	for obj: Dictionary in Db.data_realm().objects:
+		if data.entity(str(obj.key)) == null:
+			missing += 1
+	_check("data realm: every object of the room is in the world", missing == 0)
+	data.enter(e)
+	_check("data realm: entering lands on walkable ground inside it", data.in_realm(e) and Grid.is_walkable(e.cell))
+	var regions: Array[String] = ["emberton", "carlislian", "wolverton"]
+	# Fragmentation: each region's fragment on its own node reads with no latency.
+	for region in regions:
+		data.choose(e, data.entity("archive"), "take|" + region)
+		data.choose(e, data.entity("node_" + region), "store")
+	data.choose(e, data.entity("operator_a"), "run_queries")
+	var st := data.state(e)
+	var local := (st.failed as Array).is_empty()
+	for region in regions:
+		local = local and int((st.latency as Dictionary).get(region, -1)) == 0
+	_check("data realm: fragments on their own nodes are read locally (latency 0)", local)
+	data.choose(e, data.entity("operator_a"), "fail_node")
+	_check("data realm: without replication a dead node fails its queries", (st.failed as Array) == ["wolverton"])
+	data.choose(e, data.entity("node_wolverton"), "restore")
+	data.choose(e, data.entity("node_emberton"), "replicate")
+	data.choose(e, data.entity("operator_a"), "fail_node")
+	_check("data realm: with replication the query fails over to a live replica",
+			(st.failed as Array).is_empty() and int((st.latency as Dictionary).get("wolverton", 0)) > 0)
+	data.choose(e, data.entity("node_emberton"), "update")
+	_check("data realm: an update leaves the dead node a version behind",
+			int(st.nodes.emberton.version) == int(st.nodes.carlislian.version) and int(st.nodes.wolverton.version) < int(st.nodes.emberton.version))
+	data.choose(e, data.entity("node_wolverton"), "restore")
+	_check("data realm: the restored node catches up", int(st.nodes.wolverton.version) == int(st.nodes.emberton.version))
+	# Query optimisation: a sequential scan reads every shelf, the index three pages.
+	data.choose(e, data.entity("librarian"), "start_scan")
+	for shelf in range(1, 11):
+		data.choose(e, data.entity("scan_%d" % shelf), "scan")
+	_check("data realm: the full scan reads 300 rows", int(st.explain.scan) == 300)
+	data.choose(e, data.entity("librarian"), "start_index")
+	data.choose(e, data.entity("leaf_0_2"), "leaf")
+	_check("data realm: a leaf cannot be read before the root and its branch", int(st.rows) == 0 and not bool(st.found))
+	data.choose(e, data.entity("idx_root"), "index")
+	data.choose(e, data.entity("idx_1"), "index")
+	data.choose(e, data.entity("idx_0"), "index")
+	data.choose(e, data.entity("leaf_0_2"), "leaf")
+	_check("data realm: the index scan reads 3 rows", int(st.explain.index) == 3 and bool(st.found))
+	# Two-phase commit: all three operators vote YES, the gate opens, the chest pays once.
+	var money := e.money
+	data.choose(e, data.entity("reward"), "claim")
+	_check("data realm: the chest stays shut before a COMMIT", e.money == money)
+	data.choose(e, data.entity("coordinator"), "txn_start")
+	_check("data realm: starting a transaction sends PREPARE", str(data.txn().phase) == "prepare" and not data.gate_open())
+	var committed := false
+	for i in 300:
+		Sim.advance()
+		committed = committed or str(data.txn().phase) == "committed"
+	_check("data realm: three YES votes COMMIT and open the gate", committed and data.gate_open())
+	data.choose(e, data.entity("reward"), "claim")
+	data.choose(e, data.entity("reward"), "claim")
+	_check("data realm: the chest pays its reward once", e.money == money + int(Db.data_realm().reward_money))
+	# The result stays on the crystal a few seconds before a new transaction may start.
+	_advance(Constants.ticks(5.0))
+	data.choose(e, data.entity("coordinator"), "txn_start_fail")
+	var aborted := false
+	var wrongly_committed := false
+	for i in 300:
+		Sim.advance()
+		aborted = aborted or str(data.txn().phase) == "aborted"
+		wrongly_committed = wrongly_committed or str(data.txn().phase) == "committed"
+	_check("data realm: one NO vote rolls the transaction back", aborted and not wrongly_committed)
+	_advance(Constants.ticks(float(Db.data_realm().gate_open_s)))
+	_check("data realm: the gate closes again", not data.gate_open())
+	# Through the real player path: talk to the exit portal and take its first choice.
+	var portal := data.entity("portal_exit")
+	Sim.teleport(e, Grid.find_free_cell(portal.cell), Vector2i.DOWN)
+	Sim.action(PLAYER, &"talk", [portal.id])
+	Sim.action(PLAYER, &"choose", [0])
+	_check("data realm: the portal's dialogue choice leads back to Emberton", Grid.map_id_at(e.cell) == "emberton")
 
 
 func _check(label: String, ok: bool) -> void:

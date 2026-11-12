@@ -85,6 +85,11 @@ func talk(e: SimEntity, npc_entity_id: int) -> void:
 	var npc: SimEntity = _sim.entities.get(npc_entity_id)
 	if not _near(e, npc):
 		return
+	if npc.npc_type.begins_with("db_"):
+		e.talking_to = npc.id
+		_sim.refresh_emote(e)
+		_sim.data.talk(e, npc)
+		return
 	if npc.npc_type == "decorative":
 		_sim.system(e.id, "%s ignores you." % npc.display_name)
 		return
@@ -93,6 +98,11 @@ func talk(e: SimEntity, npc_entity_id: int) -> void:
 	npc.facing = MobBrain.dir_toward(npc.cell, e.cell)
 	_sim.emit_event(&"faced", [npc.id, npc.facing], Sim.Scope.VISIBLE, npc.id)
 	_send_node(e, npc, _pick_node(e, npc))
+
+
+## Dialog dari desk lain (Data Realm) lewat jalur yang sama.
+func show_node(e: SimEntity, npc: SimEntity, node: Dictionary) -> void:
+	_send_node(e, npc, node)
 
 
 ## Shows one dialogue node (pages and choices) and remembers what each choice does.
@@ -142,6 +152,13 @@ func choose(e: SimEntity, index: int) -> void:
 	var verb := action.get_slice(":", 0)
 	var arg := action.get_slice(":", 1) if action.contains(":") else ""
 	match verb:
+		"db":
+			var next: Dictionary = _sim.data.choose(e, npc, arg)
+			if not next.is_empty():
+				_send_node(e, npc, next)
+				return
+			if npc_talking_to(e) == null:
+				return
 		"accept":
 			_sim.quests.accept(e, arg, npc.npc_id)
 		"turnin":

@@ -66,8 +66,17 @@ var nourishment := 0.0
 var playtime_s := 0
 var joined_ms := 0
 var created := ""
-var inventory := Inventory.new(Constants.INV_SLOTS)
-var bank := Inventory.new(Constants.BANK_SLOTS)
+## Made on first use: only players carry anything, and the world holds far more monsters than players.
+var inventory: Inventory:
+	get:
+		if inventory == null:
+			inventory = Inventory.new(Constants.INV_SLOTS)
+		return inventory
+var bank: Inventory:
+	get:
+		if bank == null:
+			bank = Inventory.new(Constants.BANK_SLOTS)
+		return bank
 ## Equipment slot name -> item instance.
 var equipment: Dictionary = {}
 ## Successful hits taken, for durability wear (spec §7.5).
@@ -108,6 +117,10 @@ var brain := Brain.IDLE
 var brain_until := 0
 var goal := Vector2i.ZERO
 var stuck_since := -1
+## The route a monster is walking (Pathing.find), where it leads and when it may search again.
+var path: Array[Vector2i] = []
+var path_goal := Vector2i.ZERO
+var path_retry := 0
 var next_spell := 0
 ## A monster flees once per fight, then fights to the death (see MobBrain._flee).
 var fled := false

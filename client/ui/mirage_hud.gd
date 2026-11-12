@@ -61,6 +61,10 @@ var _fps := Label.new()
 var _hint := Label.new()
 var _minimap_camera := Camera2D.new()
 var _follow: Node2D
+var _db_monitor: PanelContainer
+var _db_monitor_text: Label
+var _db_state: Dictionary = {}
+var _db_txn: Dictionary = {}
 
 
 func _init() -> void:
@@ -83,6 +87,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	_build_minimap()
+	_build_db_monitor()
 	# Settings "Show vitals labels": the numbers on the health and mana bars.
 	var vitals_labels := func(key: String) -> void:
 		if key == "show_hp_and_mana_labels":
@@ -118,6 +123,89 @@ func set_identity(data: Dictionary) -> void:
 func set_connection(state: String, player_count: int) -> void:
 	_net.text = "%s   Players: %d" % [state, player_count]
 	_net.visible = state != "SOLO"
+
+
+func set_db_visible(shown: bool) -> void:
+	if is_instance_valid(_db_monitor):
+		_db_monitor.visible = shown
+
+
+func set_db_state(value: Dictionary) -> void:
+	_db_state = value.duplicate(true)
+	_refresh_db_monitor()
+
+
+func set_db_txn(value: Dictionary) -> void:
+	_db_txn = value.duplicate(true)
+	_refresh_db_monitor()
+
+
+func _build_db_monitor() -> void:
+	_db_monitor = PanelContainer.new()
+	_db_monitor.name = "QueryMonitor"
+	_db_monitor.position = Vector2(12.0, 132.0)
+	_db_monitor.custom_minimum_size = Vector2(260.0, 170.0)
+	_db_monitor.add_theme_stylebox_override("panel", _db_panel_style())
+	_db_monitor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 4)
+	_db_monitor.add_child(stack)
+	var title := Label.new()
+	title.text = "QUERY MONITOR"
+	title.add_theme_color_override("font_color", Color("83e6d1"))
+	title.add_theme_font_size_override("font_size", 17)
+	stack.add_child(title)
+	_db_monitor_text = Label.new()
+	_db_monitor_text.add_theme_color_override("font_color", Color("f2f1dc"))
+	_db_monitor_text.add_theme_font_size_override("font_size", 14)
+	_db_monitor_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_db_monitor_text.custom_minimum_size = Vector2(238, 126)
+	stack.add_child(_db_monitor_text)
+	add_child(_db_monitor)
+	_db_monitor.hide()
+	_refresh_db_monitor()
+
+
+func _db_panel_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.055, 0.08, 0.095, 0.94)
+	style.border_color = Color("3d9386")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(4)
+	style.set_content_margin_all(10)
+	return style
+
+
+func _refresh_db_monitor() -> void:
+	if not is_instance_valid(_db_monitor_text):
+		return
+	var mode := str(_db_state.get("mode", "")).to_upper()
+	if mode.is_empty():
+		mode = "PILIH AKTIVITAS"
+	var lines: Array[String] = ["Mode: %s" % mode, "Rows read: %d" % int(_db_state.get("rows", 0))]
+	var explain: Dictionary = _db_state.get("explain", {})
+	if int(explain.get("scan", -1)) >= 0 or int(explain.get("index", -1)) >= 0:
+		lines.append("Seq Scan: %s | Index: %s" % [
+			"-" if int(explain.get("scan", -1)) < 0 else str(explain.scan),
+			"-" if int(explain.get("index", -1)) < 0 else str(explain.index),
+		])
+	var placement: Dictionary = _db_state.get("placement", {})
+	if not placement.is_empty():
+		lines.append("Fragments: %d/3 | Replication: %s" % [placement.size(), "ON" if _db_state.get("replication", false) else "OFF"])
+		var nodes: Dictionary = _db_state.get("nodes", {})
+		for key in ["emberton", "carlislian", "wolverton"]:
+			if nodes.has(key):
+				var node: Dictionary = nodes[key]
+				lines.append("%s: %s v%d" % [key.capitalize(), "UP" if node.get("up", false) else "DOWN", int(node.get("version", 0))])
+	if not _db_txn.is_empty() and str(_db_txn.get("phase", "idle")) != "idle":
+		var votes: Array = _db_txn.get("votes", [])
+		var marks: Array[String] = []
+		for vote: Variant in votes:
+			marks.append("WAIT" if str(vote).is_empty() else str(vote).to_upper())
+		lines.append("2PC: %s%s" % [str(_db_txn.get("phase", "idle")).to_upper(), " (%.0fs)" % float(_db_txn.get("left_s", 0.0)) if _db_txn.get("phase") == "prepare" else ""])
+		if not marks.is_empty():
+			lines.append("Votes: " + " / ".join(marks))
+	_db_monitor_text.text = "\n".join(lines)
 
 
 func set_sheet(sheet: Dictionary) -> void:

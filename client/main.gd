@@ -4,6 +4,7 @@ extends Node2D
 ## HOST start the simulation locally; a CLIENT predicts its own steps and the server corrects them.
 
 const START_SCENE := "res://client/ui/start.tscn"
+const DATA_VIEW_SCRIPT := preload("res://client/data_realm_view.gd")
 const ERROR_COLOR := Color(1, 0.45, 0.4)
 const CHAT_COLOR := Color(1, 1, 1)
 ## Mirage client damage text: hits RED (crits one size bigger), heals GREEN.
@@ -43,6 +44,7 @@ var _next_attack_ms := 0
 var _handlers: Dictionary[StringName, Callable] = {}
 var _windows := WindowHost.new()
 var _ground := GroundItems.new()
+var _data_view: Node2D
 
 @onready var _world: World = $World
 @onready var _entities: Node2D = $Entities
@@ -72,6 +74,8 @@ func _ready() -> void:
 	$MenuLayer.add_child(_hud)
 	$MenuLayer.add_child(_windows)
 	$MenuLayer.add_child(_death)
+	_data_view = DATA_VIEW_SCRIPT.new()
+	_entities.add_child(_data_view)
 	_lighting = Lighting.new(_light)
 	add_child(_lighting)
 	# Mirage gives every player creature a warm 320 px light (about ten tiles across).
@@ -137,6 +141,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_proximity.tick(delta, _player.cell, _member_cells())
+	_data_view.set_player_cell(_player.cell)
 	if _attack_held and Time.get_ticks_msec() >= _next_attack_ms:
 		_attack()
 
@@ -254,6 +259,8 @@ func _check_map() -> void:
 	if old_limits != Rect2i(_camera.limit_left, _camera.limit_top, _camera.limit_right, _camera.limit_bottom):
 		_camera.reset_smoothing()
 	_lighting.set_underground(bool(map.get("dark", false)))
+	_hud.set_db_visible(str(map.id) == "data_realm")
+	_data_view.visible = str(map.id) == "data_realm"
 	if not first:
 		_hud.show_banner(str(map.get("name", "")))
 	_set_target(0)
@@ -472,6 +479,9 @@ func _register_handlers() -> void:
 			_hud.set_status("combat", combat)
 			_hud.set_status("hungry", hungry)
 			_hud.set_status("stacked", stacked),
+		&"db_state": _on_db_state,
+		&"db_txn": _on_db_txn,
+		&"db_packets": _on_db_packets,
 	}
 
 
@@ -749,6 +759,20 @@ func _apply_ui_scale() -> void:
 
 func _on_system(text: String) -> void:
 	_hud.post(text)
+
+
+func _on_db_state(value: Dictionary) -> void:
+	_hud.set_db_state(value)
+	_data_view.set_player_state(value)
+
+
+func _on_db_txn(value: Dictionary) -> void:
+	_hud.set_db_txn(value)
+	_data_view.set_transaction(value)
+
+
+func _on_db_packets(value: Array) -> void:
+	_data_view.show_packets(value)
 
 
 ## The server picked a target for us (auto-attack on a hostile that hit first, or an attack command).

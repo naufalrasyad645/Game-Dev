@@ -4,7 +4,10 @@ extends RefCounted
 ## defence, speed, element, resistances, spells); behaviour follows design spec §10 where the wiki is silent.
 ## IDLE (2–6 s) -> WANDER near home; a player within 5 tiles (wiki detection range) -> CHASE; in reach ->
 ## auto attack; below 25% HP -> FLEE once; beyond the leash or target lost -> RETURN (invulnerable, heals).
-## Pathing is greedy: straight at the goal, else the perpendicular axis, else wait a tick.
+## Pathing: straight at the goal while that works, else the shortest way round (Pathing.find), walked to
+## its end before the straight line is tried again.
+## Only monsters near a player think. Their homes are filed by AOI bucket, and a bucket stays awake while
+## a player is in it or next to it (and a little after), so the rest of the world costs nothing per tick.
 
 ## A monster stuck on its way home this long is put back at its spawn so it can never hang forever.
 const RETURN_GIVE_UP_S := 3.0
@@ -17,6 +20,14 @@ const SELF_HEAL_BELOW := 0.5
 const SELF_HEAL_PCT := 0.2
 ## A monster volley looses this many arrows, splitting the spell's damage between them.
 const VOLLEY_ARROWS := 3
+## A bucket keeps thinking this long after the last player left its neighbourhood: long enough for a
+## monster to walk home from the end of its leash.
+const AWAKE_LINGER_S := 30.0
+## Cells a route search may open, and how long a monster waits before searching again after a failure.
+const PATH_LIMIT := 240
+const PATH_RETRY_S := 0.5
+## A route is dropped once its goal has moved this far from where it led.
+const PATH_STALE_TILES := 2
 
 var _sim
 var _tables: Array[Dictionary] = []
@@ -24,6 +35,14 @@ var _next_id: int
 ## Players gathered once per tick: only they can be prey, and scanning every entity for every monster
 ## grows with the square of the monster count.
 var _players: Array[SimEntity] = []
+## Spawn-table rows with a slot waiting to be filled.
+var _waiting: Dictionary[int, bool] = {}
+## AOI bucket -> the monsters whose home lies in it.
+var _homes: Dictionary[Vector2i, Array] = {}
+## AOI bucket -> the tick it falls asleep.
+var _awake: Dictionary[Vector2i, int] = {}
+## Corpses in order of death; each frees its spawn slot when its time is up.
+var _corpses: Array[SimEntity] = []
 
 
 func _init(sim: Node) -> void:
@@ -34,6 +53,10 @@ func _init(sim: Node) -> void:
 ## One record per spawn-table row; every slot starts due, so the map fills on the first tick.
 func setup_spawns() -> void:
 	_tables.clear()
+	_waiting.clear()
+	_homes.clear()
+	_awake.clear()
+	_corpses.clear()
 	for map: Dictionary in Grid.maps():
 		for row: Dictionary in map.get("npc_spawns", []):
 			if Db.mob(str(row.mob)).is_empty():
@@ -46,28 +69,46 @@ func setup_spawns() -> void:
 				"mob": str(row.mob), "anchor": Db.cell(row.anchor), "radius": int(row.get("radius", Constants.SPAWN_SEARCH_TILES)),
 				"respawn": Constants.ticks(float(row.respawn_sec)), "due": due,
 			})
+			_waiting[_tables.size() - 1] = true
 
 
 func update() -> void:
-	for i in _tables.size():
-		_spawn_due(i)
-	_players.clear()
-	for e: SimEntity in _sim.entities.values():
-		if e.is_player():
-			_players.append(e)
-	for e: SimEntity in _sim.entities.values():
-		if not e.is_mob():
+	for index: int in _waiting.keys():
+		if index >= _tables.size() or _spawn_due(index):
+			_waiting.erase(index)
+	while not _corpses.is_empty() and _sim.tick >= _corpses[0].life_until:
+		_despawn(_corpses.pop_front())
+	_players.assign(_sim.players)
+	var until: int = _sim.tick + Constants.ticks(AWAKE_LINGER_S)
+	for player in _players:
+		var centre := bucket_of(player.cell)
+		for y in range(-1, 2):
+			for x in range(-1, 2):
+				_awake[centre + Vector2i(x, y)] = until
+	for bucket: Vector2i in _awake.keys():
+		if _sim.tick >= _awake[bucket]:
+			_awake.erase(bucket)
 			continue
-		if e.life == SimEntity.Life.DEAD:
-			if _sim.tick >= e.life_until:
-				_despawn(e)
-			continue
-		_think(e)
+		for e: SimEntity in _homes.get(bucket, []):
+			if e.life != SimEntity.Life.DEAD:
+				_think(e)
+
+
+## The AOI bucket of a cell. Monsters are filed by their home, which their leash keeps them near.
+static func bucket_of(cell: Vector2i) -> Vector2i:
+	return Vector2i(floori(cell.x / float(Constants.AOI_TILES)), floori(cell.y / float(Constants.AOI_TILES)))
+
+
+## Combat tells the brain a monster died: its corpse lies for CORPSE_S, then the spawn slot starts counting.
+func on_death(e: SimEntity) -> void:
+	if e.is_mob():
+		_corpses.append(e)
 
 
 # --- spawning (spec §3.3) ---
 
-func _spawn_due(index: int) -> void:
+## Fills every slot of a row whose time has come. True once the row has no slot left waiting.
+func _spawn_due(index: int) -> bool:
 	var table := _tables[index]
 	var due: Array[int] = table.due
 	for slot in range(due.size() - 1, -1, -1):
@@ -76,9 +117,10 @@ func _spawn_due(index: int) -> void:
 		var cell := _free_cell_near(table.anchor, table.radius)
 		if cell == Occupancy.NO_CELL:
 			# A spawn that cannot find a free tile retries next tick rather than stacking.
-			return
+			return false
 		due.remove_at(slot)
 		spawn(table.mob, cell, index)
+	return due.is_empty()
 
 
 func _free_cell_near(anchor: Vector2i, radius: int) -> Vector2i:
@@ -117,6 +159,10 @@ func spawn(mob_id: String, cell: Vector2i, table_index: int) -> SimEntity:
 	e.facing = Vector2i.DOWN
 	_idle(e)
 	_sim.add_entity(e)
+	var bucket := bucket_of(e.home)
+	if not _homes.has(bucket):
+		_homes[bucket] = []
+	_homes[bucket].append(e)
 	return e
 
 
@@ -133,6 +179,12 @@ func _despawn(e: SimEntity) -> void:
 	if e.spawn_index >= 0 and e.spawn_index < _tables.size():
 		var table := _tables[e.spawn_index]
 		(table.due as Array[int]).append(_sim.tick + int(table.respawn))
+		_waiting[e.spawn_index] = true
+	var bucket := bucket_of(e.home)
+	if _homes.has(bucket):
+		(_homes[bucket] as Array).erase(e)
+		if (_homes[bucket] as Array).is_empty():
+			_homes.erase(bucket)
 	_sim.remove_entity(e.id)
 
 
@@ -179,16 +231,15 @@ func _acquire(e: SimEntity) -> bool:
 	var best: SimEntity = null
 	var best_distance := Constants.AGGRO_TILES + 1
 	for other: SimEntity in _players:
-		if not _is_prey(e, other):
-			continue
 		var distance := Grid.chebyshev(e.cell, other.cell)
-		if distance < best_distance:
+		if distance < best_distance and _is_prey(e, other):
 			best = other
 			best_distance = distance
 	if best == null:
 		return false
 	e.target = best.id
 	e.brain = SimEntity.Brain.CHASE
+	e.path.clear()
 	return true
 
 
@@ -213,7 +264,8 @@ func _chase(e: SimEntity) -> void:
 		e.facing = dir_toward(e.cell, target.cell)
 		_sim.combat.try_attack(e)
 		return
-	_walk_toward(e, target.cell)
+	if _sim.tick >= e.next_step and _sim.tick >= e.lock_until:
+		_approach(e, target.cell, Constants.MELEE_RANGE)
 
 
 ## Wiki monster spells, named <element>_<shape> (Spells#Fixed Shape Spells). Whirlwinds, rings, big and cross
@@ -284,7 +336,7 @@ func cast(e: SimEntity, target: SimEntity, spell: String) -> bool:
 			e.facing = dir_toward(e.cell, target.cell)
 			for i in range(1, BEAM_TILES + 1):
 				var cell := e.cell + e.facing * i
-				if Grid.is_blocked(cell):
+				if Grid.blocks_sight(cell):
 					break
 				var other: SimEntity = _sim.entities.get(Occupancy.occupant(cell))
 				if other != null and _sim.combat.can_harm(e, other):
@@ -338,6 +390,8 @@ func _start_return(e: SimEntity) -> void:
 	e.brain = SimEntity.Brain.RETURN
 	e.target = 0
 	e.stuck_since = -1
+	e.path.clear()
+	e.path_retry = 0
 
 
 func _return_home(e: SimEntity) -> void:
@@ -346,7 +400,7 @@ func _return_home(e: SimEntity) -> void:
 		return
 	if _sim.tick < e.next_step:
 		return
-	if _greedy(e, e.home):
+	if _approach(e, e.home, 0):
 		e.stuck_since = -1
 	elif e.stuck_since < 0:
 		e.stuck_since = _sim.tick
@@ -369,6 +423,43 @@ func _walk_toward(e: SimEntity, goal: Vector2i) -> bool:
 	if _sim.tick < e.next_step or _sim.tick < e.lock_until:
 		return true
 	return _greedy(e, goal)
+
+
+## One step toward a cell within `reach` tiles of `goal`: along the route being walked, else straight at
+## it, else by a new route round whatever is in the way. False when no step was taken this tick.
+func _approach(e: SimEntity, goal: Vector2i, reach: int) -> bool:
+	if not e.path.is_empty():
+		if Grid.chebyshev(goal, e.path_goal) <= PATH_STALE_TILES and _follow(e):
+			return true
+		e.path.clear()
+	if _greedy(e, goal):
+		return true
+	if _sim.tick < e.path_retry:
+		return false
+	var home_map := Grid.map_id_at(e.home)
+	e.path = Pathing.find(e.cell, goal, reach, func(cell: Vector2i) -> bool: return _may_enter(e, cell, home_map), PATH_LIMIT)
+	e.path_goal = goal
+	if e.path.is_empty() or not _follow(e):
+		e.path.clear()
+		e.path_retry = _sim.tick + Constants.ticks(PATH_RETRY_S)
+		return false
+	return true
+
+
+func _follow(e: SimEntity) -> bool:
+	var dir := e.path[0] - e.cell
+	if not Grid.is_valid_dir(dir) or not _may_enter(e, e.path[0], Grid.map_id_at(e.home)) or not _sim.step_entity(e, dir, false):
+		return false
+	e.path.remove_at(0)
+	return true
+
+
+## Where a monster may walk: free ground of its own map inside its leash, never a warp or a safe cell.
+func _may_enter(e: SimEntity, cell: Vector2i, home_map: String) -> bool:
+	if not Occupancy.is_free(cell) or Grid.chebyshev(cell, e.home) > Constants.LEASH_TILES:
+		return false
+	return Grid.is_walkable(cell) and Grid.warp_at(cell).is_empty() and not Grid.is_safe_cell(cell) \
+			and Grid.map_id_at(cell) == home_map
 
 
 ## Greedy step: the longer axis first, then the perpendicular one; never onto a warp or a safe cell.

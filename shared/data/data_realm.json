@@ -1,0 +1,877 @@
+{
+  "_source": "Data Realm: materi Basis Data (Arsitektur Basis Data Terdistribusi, Optimasi Kinerja Query) sebagai ruangan yang dimainkan. Koordinat di 'floors' dan 'objects' relatif ke 'origin'; tools/build_data_realm.tscn menulis maps/data_realm.tscn, maps/index.json dan entri data_realm di maps.json dari file ini.",
+  "origin": [
+    5000,
+    200
+  ],
+  "size": [
+    62,
+    44
+  ],
+  "spawn": [
+    29,
+    38
+  ],
+  "exit": [
+    486,
+    297
+  ],
+  "floors": [
+    {
+      "rect": [
+        2,
+        2,
+        24,
+        20
+      ],
+      "tile": "teal"
+    },
+    {
+      "rect": [
+        13,
+        22,
+        1,
+        8
+      ],
+      "tile": "teal"
+    },
+    {
+      "rect": [
+        13,
+        30,
+        13,
+        1
+      ],
+      "tile": "teal"
+    },
+    {
+      "rect": [
+        26,
+        30,
+        8,
+        12
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        34,
+        2,
+        24,
+        3
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        34,
+        5,
+        1,
+        1
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        34,
+        6,
+        24,
+        3
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        37,
+        9,
+        1,
+        5
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        45,
+        9,
+        1,
+        5
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        53,
+        9,
+        1,
+        5
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        35,
+        14,
+        5,
+        2
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        43,
+        14,
+        5,
+        2
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        51,
+        14,
+        5,
+        2
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        35,
+        16,
+        1,
+        5
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        37,
+        16,
+        1,
+        5
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        39,
+        16,
+        1,
+        5
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        43,
+        16,
+        1,
+        5
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        45,
+        16,
+        1,
+        5
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        47,
+        16,
+        1,
+        5
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        51,
+        16,
+        1,
+        5
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        53,
+        16,
+        1,
+        5
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        55,
+        16,
+        1,
+        5
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        57,
+        9,
+        1,
+        21
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        34,
+        30,
+        24,
+        1
+      ],
+      "tile": "purple"
+    },
+    {
+      "rect": [
+        34,
+        36,
+        2,
+        1
+      ],
+      "tile": "teal"
+    },
+    {
+      "rect": [
+        36,
+        32,
+        22,
+        10
+      ],
+      "tile": "teal"
+    },
+    {
+      "rect": [
+        42,
+        33,
+        9,
+        8
+      ],
+      "tile": "carpet"
+    },
+    {
+      "rect": [
+        58,
+        36,
+        1,
+        1
+      ],
+      "tile": "teal"
+    },
+    {
+      "rect": [
+        59,
+        35,
+        2,
+        3
+      ],
+      "tile": "carpet"
+    }
+  ],
+  "torches": [
+    [
+      2,
+      2
+    ],
+    [
+      25,
+      2
+    ],
+    [
+      2,
+      21
+    ],
+    [
+      25,
+      21
+    ],
+    [
+      34,
+      2
+    ],
+    [
+      57,
+      2
+    ],
+    [
+      34,
+      8
+    ],
+    [
+      57,
+      8
+    ],
+    [
+      26,
+      30
+    ],
+    [
+      33,
+      30
+    ],
+    [
+      26,
+      41
+    ],
+    [
+      33,
+      41
+    ],
+    [
+      36,
+      32
+    ],
+    [
+      57,
+      32
+    ],
+    [
+      36,
+      41
+    ],
+    [
+      57,
+      41
+    ]
+  ],
+  "objects": [
+    {
+      "key": "portal_exit",
+      "type": "db_portal",
+      "name": "Portal ke Emberton",
+      "cell": [
+        29,
+        41
+      ]
+    },
+    {
+      "key": "sign_hub",
+      "type": "db_sign",
+      "name": "Data Realm",
+      "cell": [
+        27,
+        31
+      ],
+      "text": [
+        "Selamat datang di Data Realm, tempat materi Basis Data dimainkan.",
+        "Kiri: Ruang Node (Arsitektur Basis Data Terdistribusi). Kanan atas: Perpustakaan Indeks (Optimasi Kinerja Query). Kanan bawah: Altar Two-Phase Commit.",
+        "Perhatikan panel QUERY MONITOR di kanan layar: semua angka di sana dihitung server dari apa yang kamu lakukan."
+      ]
+    },
+    {
+      "key": "node_emberton",
+      "type": "db_node",
+      "name": "Node Emberton",
+      "cell": [
+        5,
+        5
+      ],
+      "region": "emberton"
+    },
+    {
+      "key": "node_carlislian",
+      "type": "db_node",
+      "name": "Node Carlislian",
+      "cell": [
+        22,
+        5
+      ],
+      "region": "carlislian"
+    },
+    {
+      "key": "node_wolverton",
+      "type": "db_node",
+      "name": "Node Wolverton",
+      "cell": [
+        13,
+        17
+      ],
+      "region": "wolverton"
+    },
+    {
+      "key": "archive",
+      "type": "db_archive",
+      "name": "Arsip Pusat",
+      "cell": [
+        13,
+        10
+      ]
+    },
+    {
+      "key": "operator_a",
+      "type": "db_operator",
+      "name": "Operator Jaringan",
+      "cell": [
+        17,
+        11
+      ],
+      "sprite": "res://assets/mirage/sprites/sprite-15.png",
+      "room": "arch"
+    },
+    {
+      "key": "sign_a",
+      "type": "db_sign",
+      "name": "Ruang Node",
+      "cell": [
+        3,
+        20
+      ],
+      "text": [
+        "Tabel monster punya 3 fragmen horizontal: baris Emberton, Carlislian, dan Wolverton.",
+        "1) Ambil fragmen dari Arsip Pusat, simpan di node mana pun. 2) Minta Operator Jaringan menjalankan query dari 3 kota. Latency = jarak node pemakai ke node penyimpan.",
+        "3) Aktifkan replikasi, lalu uji failover: matikan satu node dan lihat query dialihkan ke replika."
+      ]
+    },
+    {
+      "key": "librarian",
+      "type": "db_operator",
+      "name": "Pustakawan Indeks",
+      "cell": [
+        56,
+        6
+      ],
+      "sprite": "res://assets/mirage/sprites/sprite-69.png",
+      "room": "query"
+    },
+    {
+      "key": "sign_b",
+      "type": "db_sign",
+      "name": "Perpustakaan Indeks",
+      "cell": [
+        35,
+        8
+      ],
+      "text": [
+        "Target: SELECT * FROM items WHERE name = 'Health Vial';",
+        "Lorong atas = tabel tanpa indeks (Full Table Scan): 10 rak x 30 baris. Ruang bawah = indeks B-tree: papan petunjuk menunjuk cabang yang benar.",
+        "Mulai dari Pustakawan Indeks, lalu bandingkan jumlah baris yang dibaca di QUERY MONITOR."
+      ]
+    },
+    {
+      "key": "scan_1",
+      "type": "db_shelf",
+      "name": "Rak 1 (1-30)",
+      "cell": [
+        35,
+        2
+      ],
+      "scan": 1
+    },
+    {
+      "key": "scan_2",
+      "type": "db_shelf",
+      "name": "Rak 2 (31-60)",
+      "cell": [
+        37,
+        2
+      ],
+      "scan": 2
+    },
+    {
+      "key": "scan_3",
+      "type": "db_shelf",
+      "name": "Rak 3 (61-90)",
+      "cell": [
+        39,
+        2
+      ],
+      "scan": 3
+    },
+    {
+      "key": "scan_4",
+      "type": "db_shelf",
+      "name": "Rak 4 (91-120)",
+      "cell": [
+        41,
+        2
+      ],
+      "scan": 4
+    },
+    {
+      "key": "scan_5",
+      "type": "db_shelf",
+      "name": "Rak 5 (121-150)",
+      "cell": [
+        43,
+        2
+      ],
+      "scan": 5
+    },
+    {
+      "key": "scan_6",
+      "type": "db_shelf",
+      "name": "Rak 6 (151-180)",
+      "cell": [
+        45,
+        2
+      ],
+      "scan": 6
+    },
+    {
+      "key": "scan_7",
+      "type": "db_shelf",
+      "name": "Rak 7 (181-210)",
+      "cell": [
+        47,
+        2
+      ],
+      "scan": 7
+    },
+    {
+      "key": "scan_8",
+      "type": "db_shelf",
+      "name": "Rak 8 (211-240)",
+      "cell": [
+        49,
+        2
+      ],
+      "scan": 8
+    },
+    {
+      "key": "scan_9",
+      "type": "db_shelf",
+      "name": "Rak 9 (241-270)",
+      "cell": [
+        51,
+        2
+      ],
+      "scan": 9
+    },
+    {
+      "key": "scan_10",
+      "type": "db_shelf",
+      "name": "Rak 10 (271-300)",
+      "cell": [
+        53,
+        2
+      ],
+      "scan": 10
+    },
+    {
+      "key": "idx_root",
+      "type": "db_index",
+      "name": "Root: A-H | I-P | Q-Z",
+      "cell": [
+        45,
+        6
+      ],
+      "level": 0,
+      "branch": -1
+    },
+    {
+      "key": "idx_0",
+      "type": "db_index",
+      "name": "A-C | D-F | G-H",
+      "cell": [
+        35,
+        14
+      ],
+      "level": 1,
+      "branch": 0
+    },
+    {
+      "key": "idx_1",
+      "type": "db_index",
+      "name": "I-K | L-M | N-P",
+      "cell": [
+        43,
+        14
+      ],
+      "level": 1,
+      "branch": 1
+    },
+    {
+      "key": "idx_2",
+      "type": "db_index",
+      "name": "Q-S | T-V | W-Z",
+      "cell": [
+        51,
+        14
+      ],
+      "level": 1,
+      "branch": 2
+    },
+    {
+      "key": "leaf_0_0",
+      "type": "db_leaf",
+      "name": "A-C",
+      "cell": [
+        35,
+        20
+      ],
+      "branch": 0,
+      "leaf": 0,
+      "keys": [
+        "Arrow",
+        "Bandana",
+        "Cheese"
+      ]
+    },
+    {
+      "key": "leaf_0_1",
+      "type": "db_leaf",
+      "name": "D-F",
+      "cell": [
+        37,
+        20
+      ],
+      "branch": 0,
+      "leaf": 1,
+      "keys": [
+        "Dagger",
+        "Elixir",
+        "Fish"
+      ]
+    },
+    {
+      "key": "leaf_0_2",
+      "type": "db_leaf",
+      "name": "G-H",
+      "cell": [
+        39,
+        20
+      ],
+      "branch": 0,
+      "leaf": 2,
+      "keys": [
+        "Gold Ring",
+        "Health Vial",
+        "Helmet"
+      ]
+    },
+    {
+      "key": "leaf_1_0",
+      "type": "db_leaf",
+      "name": "I-K",
+      "cell": [
+        43,
+        20
+      ],
+      "branch": 1,
+      "leaf": 0,
+      "keys": [
+        "Iron Bar",
+        "Key",
+        "Knife"
+      ]
+    },
+    {
+      "key": "leaf_1_1",
+      "type": "db_leaf",
+      "name": "L-M",
+      "cell": [
+        45,
+        20
+      ],
+      "branch": 1,
+      "leaf": 1,
+      "keys": [
+        "Leather",
+        "Mana Vial",
+        "Meat"
+      ]
+    },
+    {
+      "key": "leaf_1_2",
+      "type": "db_leaf",
+      "name": "N-P",
+      "cell": [
+        47,
+        20
+      ],
+      "branch": 1,
+      "leaf": 2,
+      "keys": [
+        "Necklace",
+        "Orb",
+        "Pearl"
+      ]
+    },
+    {
+      "key": "leaf_2_0",
+      "type": "db_leaf",
+      "name": "Q-S",
+      "cell": [
+        51,
+        20
+      ],
+      "branch": 2,
+      "leaf": 0,
+      "keys": [
+        "Quiver",
+        "Ring",
+        "Rune"
+      ]
+    },
+    {
+      "key": "leaf_2_1",
+      "type": "db_leaf",
+      "name": "T-V",
+      "cell": [
+        53,
+        20
+      ],
+      "branch": 2,
+      "leaf": 1,
+      "keys": [
+        "Torch",
+        "Tunic",
+        "Vest"
+      ]
+    },
+    {
+      "key": "leaf_2_2",
+      "type": "db_leaf",
+      "name": "W-Z",
+      "cell": [
+        55,
+        20
+      ],
+      "branch": 2,
+      "leaf": 2,
+      "keys": [
+        "Wand",
+        "Water",
+        "Wood"
+      ]
+    },
+    {
+      "key": "coordinator",
+      "type": "db_coordinator",
+      "name": "Kristal Koordinator",
+      "cell": [
+        46,
+        34
+      ]
+    },
+    {
+      "key": "altar_0",
+      "type": "db_altar",
+      "name": "Altar Node 1",
+      "cell": [
+        40,
+        37
+      ],
+      "altar": 0
+    },
+    {
+      "key": "altar_1",
+      "type": "db_altar",
+      "name": "Altar Node 2",
+      "cell": [
+        46,
+        39
+      ],
+      "altar": 1
+    },
+    {
+      "key": "altar_2",
+      "type": "db_altar",
+      "name": "Altar Node 3",
+      "cell": [
+        52,
+        37
+      ],
+      "altar": 2
+    },
+    {
+      "key": "op_0",
+      "type": "db_operator",
+      "name": "Operator 1",
+      "cell": [
+        39,
+        38
+      ],
+      "sprite": "res://assets/mirage/sprites/sprite-14.png",
+      "room": "txn"
+    },
+    {
+      "key": "op_1",
+      "type": "db_operator",
+      "name": "Operator 2",
+      "cell": [
+        46,
+        40
+      ],
+      "sprite": "res://assets/mirage/sprites/sprite-27.png",
+      "room": "txn"
+    },
+    {
+      "key": "op_2",
+      "type": "db_operator",
+      "name": "Operator 3",
+      "cell": [
+        53,
+        38
+      ],
+      "sprite": "res://assets/mirage/sprites/sprite-69.png",
+      "room": "txn"
+    },
+    {
+      "key": "gate",
+      "type": "db_gate",
+      "name": "Gerbang Commit",
+      "cell": [
+        58,
+        36
+      ]
+    },
+    {
+      "key": "reward",
+      "type": "db_reward",
+      "name": "Peti Hadiah",
+      "cell": [
+        60,
+        36
+      ]
+    },
+    {
+      "key": "sign_c",
+      "type": "db_sign",
+      "name": "Altar Two-Phase Commit",
+      "cell": [
+        37,
+        33
+      ],
+      "text": [
+        "Two-Phase Commit: sebuah transaksi baru tersimpan kalau SEMUA node setuju.",
+        "Fase 1 (PREPARE): Kristal Koordinator bertanya ke 3 altar. Berdiri di samping altar lalu tekan G untuk menjawab YES atau NO. Altar tanpa pemain dijawab operatornya.",
+        "Fase 2: semua YES = COMMIT, gerbang ke Peti Hadiah terbuka. Satu NO atau waktu habis = ROLLBACK, semua kembali seperti semula."
+      ]
+    }
+  ],
+  "regions": {
+    "emberton": {
+      "label": "Emberton",
+      "color": "4aa8ff"
+    },
+    "carlislian": {
+      "label": "Carlislian",
+      "color": "57d36b"
+    },
+    "wolverton": {
+      "label": "Wolverton",
+      "color": "ff6a5a"
+    }
+  },
+  "scan_rows": 30,
+  "scan_target": 10,
+  "target_item": "Health Vial",
+  "target_branch": 0,
+  "target_leaf": 2,
+  "txn_timeout_s": 35.0,
+  "operator_vote_s": 10.0,
+  "gate_open_s": 30.0,
+  "reward_money": 300
+}

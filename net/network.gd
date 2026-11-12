@@ -466,16 +466,19 @@ func _on_peer_disconnected(peer: int) -> void:
 
 # --- routing Sim events (authority side) ---
 
+## The solo game is routed like a hosted one, so its scene only ever holds what is near the player
+## instead of every monster in the world.
 func _on_sim_event(name: StringName, args: Array, scope: int, subject: int, recipients: Array) -> void:
-	match mode:
-		Mode.OFFLINE:
-			if scope == Sim.Scope.LIST and not recipients.has(HOST_ID):
-				return
-			if scope == Sim.Scope.OWNER and subject != HOST_ID:
-				return
-			event_received.emit(name, args)
-		Mode.HOST:
-			_route(name, args, scope, subject, recipients)
+	if mode != Mode.CLIENT:
+		_route(name, args, scope, subject, recipients)
+
+
+## One event to one viewer: over the wire when hosting, straight to the scene for the solo player.
+func _send(viewer: int, name: StringName, args: Array) -> void:
+	if mode == Mode.OFFLINE:
+		event_received.emit(name, args)
+	else:
+		_ev.rpc_id(viewer, name, args)
 
 
 func _route(name: StringName, args: Array, scope: int, subject: int, recipients: Array) -> void:
@@ -488,30 +491,30 @@ func _route(name: StringName, args: Array, scope: int, subject: int, recipients:
 		&"despawned":
 			for viewer in _peers:
 				if _visible[viewer].erase(subject):
-					_ev.rpc_id(viewer, name, args)
+					_send(viewer, name, args)
 			_bucket_remove(subject, _entity_bucket.get(subject, Vector2i.ZERO))
 			return
 		&"moved", &"teleported":
 			for viewer in _peers:
 				if _visible[viewer].has(subject) and (viewer != subject or name == &"teleported"):
-					_ev.rpc_id(viewer, name, args)
+					_send(viewer, name, args)
 			_on_entity_moved(subject, args[2] if name == &"moved" else args[1])
 			return
 	match scope:
 		Sim.Scope.VISIBLE:
 			for viewer in _peers:
 				if _visible[viewer].has(subject):
-					_ev.rpc_id(viewer, name, args)
+					_send(viewer, name, args)
 		Sim.Scope.OWNER:
 			if _peers.has(subject):
-				_ev.rpc_id(subject, name, args)
+				_send(subject, name, args)
 		Sim.Scope.ALL:
 			for viewer in _peers:
-				_ev.rpc_id(viewer, name, args)
+				_send(viewer, name, args)
 		Sim.Scope.LIST:
 			for viewer: int in recipients:
 				if _peers.has(viewer):
-					_ev.rpc_id(viewer, name, args)
+					_send(viewer, name, args)
 
 
 # --- interest management (R-30): buckets of AOI_TILES, subscribers are the 3x3 buckets around ---
@@ -568,11 +571,11 @@ func _refresh_views_around(buckets: Array[Vector2i]) -> void:
 		for id: int in seen.keys():
 			if not wanted.has(id):
 				seen.erase(id)
-				_ev.rpc_id(viewer, &"despawned", [id])
+				_send(viewer, &"despawned", [id])
 		for id: int in wanted:
 			if not seen.has(id) and Sim.entities.has(id):
 				seen[id] = true
-				_ev.rpc_id(viewer, &"spawned", [id, Sim.info(Sim.entities[id])])
+				_send(viewer, &"spawned", [id, Sim.info(Sim.entities[id])])
 
 
 # --- helpers ---

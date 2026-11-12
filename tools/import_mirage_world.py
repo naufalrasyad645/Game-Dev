@@ -39,7 +39,11 @@ TILE = 16
 HEADER = 14
 COLUMNS = 64
 FLOOR_STRIDE = 1000
+ZONE_BLOCKED = 5
+ZONE_LOS_BLOCKED = 6
 ZONE_STAIRS = 9
+## Tiles are drawn only this close to land, walls or stairs: the widest view (zoom x1, wide screen) shows 43.
+KEEP_TILES = 48
 STAIRS = ["up-north", "up-east", "up-south", "up-west", "down-north", "down-east", "down-south", "down-west"]
 
 
@@ -120,6 +124,37 @@ class MapFloor:
         return tiles, zone, speed, light
 
 
+    def zone(self, x, y):
+        return self.data[HEADER + (y * self.width + x) * self.cell_size + self.layers * 2]
+
+    def near_content(self, x0, y0, w, h):
+        """Per cell of the area (rows bottom-up), whether anything a player can stand next to lies within
+        KEEP_TILES. A floor is one area per crop, so most of it is open sea or solid rock nobody can see:
+        those tiles are left out of the art. On a floor of sea or lava the content is the land; on a floor
+        of rock (walkable in the data, sealed off by walls) it is the walls, water and stairs of the caves."""
+        void = self.zone(0, 0) == ZONE_BLOCKED
+        rows = []
+        for y in range(y0, y0 + h):
+            if void:
+                seeds = [self.zone(x, y) != ZONE_BLOCKED for x in range(x0, x0 + w)]
+            else:
+                seeds = [self.zone(x, y) in (ZONE_BLOCKED, ZONE_LOS_BLOCKED, ZONE_STAIRS) for x in range(x0, x0 + w)]
+            rows.append(_spread(seeds))
+        return [_spread(column) for column in zip(*rows)]
+
+
+def _spread(seeds):
+    """Marks every position within KEEP_TILES of a set one."""
+    out = [False] * len(seeds)
+    for sweep in (range(len(seeds)), range(len(seeds) - 1, -1, -1)):
+        left = 0
+        for i in sweep:
+            left = KEEP_TILES + 1 if seeds[i] else left - 1
+            if left > 0:
+                out[i] = True
+    return out
+
+
 def game_cell(slot, x, y):
     return x + FLOOR_STRIDE * slot, FLOOR_STRIDE - 1 - y
 
@@ -152,17 +187,22 @@ def main(argv):
         zones = bytearray()
         unknown_stairs = 0
         stairs_count = 0
+        # near[col][y - y0]: the two spreads leave the area column by column.
+        near = m.near_content(x0, y0, w, h)
         for row in range(h):
             y = y0 + h - 1 - row
             for col in range(w):
                 x = x0 + col
                 tiles, zone, speed, light = m.cell(x, y)
                 stairs = 0
+                drawn = near[col][y - y0]
                 for layer, gid in enumerate(tiles):
                     if gid == 0:
                         continue
                     local = gid - 1
                     stairs = stairs or stair_tiles.get(local, 0)
+                    if not drawn:
+                        continue
                     ax, ay = coords.get(local, (0, 0))
                     layers[layer] += struct.pack("<hhHHHH", gx0 + col, gy0 + row, 0, ax, ay, 0)
                 if zone == ZONE_STAIRS:

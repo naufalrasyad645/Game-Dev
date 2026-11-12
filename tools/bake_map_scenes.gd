@@ -33,7 +33,7 @@ func _ready() -> void:
 			cells[id][n].append([cell, source.get_cell_source_id(cell), source.get_cell_atlas_coords(cell), source.get_cell_alternative_tile(cell)])
 			bounds_of[id] = bounds_of[id].merge(Rect2i(cell, Vector2i.ONE))
 		source.free()
-	var index := {}
+	var index := _hand_built_rooms()
 	for id in cells:
 		var root := Node2D.new()
 		root.name = id.to_pascal_case()
@@ -70,6 +70,17 @@ func _owner_of(cell: Vector2i, crops: Dictionary) -> String:
 	if not id.is_empty():
 		return id
 	return REST_PREFIX + str(crops.get(Grid.area_rect(cell), "outside"))
+
+
+## Ruangan buatan tangan di luar dunia hasil import (Data Realm) tetap punya barisnya di index.
+func _hand_built_rooms() -> Dictionary:
+	var kept := {}
+	var old: Variant = JSON.parse_string(FileAccess.get_file_as_string(World.INDEX_PATH))
+	if old is Dictionary:
+		for id: String in old:
+			if not Grid.area_rect(Db.rect(old[id].bounds).position).has_area():
+				kept[id] = old[id]
+	return kept
 
 
 func _crop_ids() -> Dictionary:
