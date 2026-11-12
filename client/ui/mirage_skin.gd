@@ -49,6 +49,8 @@ const WINDOWS: Dictionary[String, Dictionary] = {
 	"appearance": {"frame": Color8(176, 90, 140), "title": Color8(255, 170, 220), "icon": "appearance"},
 	"settings": {"frame": Color8(110, 110, 110), "title": LIGHT_GRAY, "icon": "check-on"},
 	"target": {"frame": Color8(150, 45, 45), "title": YELLOW, "icon": "combat"},
+	"party": {"frame": Color8(70, 130, 180), "title": SKY, "icon": "emote-12", "trim": true},
+	"trade": {"frame": Color8(184, 150, 50), "title": GOLD, "icon": "emote-2", "trim": true},
 }
 
 ## Atlas splits as [left, right, top, bottom] and padding where the atlas gives one.
@@ -62,6 +64,7 @@ const SPLITS: Dictionary[String, Array] = {
 
 static var _theme: Theme
 static var _font: Font
+static var _trimmed: Dictionary[String, Texture2D] = {}
 
 
 static func font() -> Font:
@@ -72,6 +75,16 @@ static func font() -> Font:
 
 static func texture(name: String) -> Texture2D:
 	return load(UI_PATH % name)
+
+
+## A skin image cut down to its drawn pixels: the emotes sit in a corner of their 16 px cell.
+static func trimmed(name: String) -> Texture2D:
+	if not _trimmed.has(name):
+		var cut := AtlasTexture.new()
+		cut.atlas = texture(name)
+		cut.region = Rect2(cut.atlas.get_image().get_used_rect())
+		_trimmed[name] = cut
+	return _trimmed[name]
 
 
 ## A 9-patch from the skin; `pad` is the content margin on every side (the splits when -1).

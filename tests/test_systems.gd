@@ -882,6 +882,28 @@ func _test_equipment() -> void:
 	Sim.items.repair_all(e)
 	_check("spec §7.5: repairs restore it", int(e.equipment.body.dur) == int(Db.item("iron_armour").durability))
 	_check("Mirage client: worn gear never changes the character's look", Sim.info(e).look == e.look)
+	# A quiver that only partly fits in the bags stays where it is, whole.
+	e.equipment.main_hand = Items.make("spiked_club")
+	e.equipment.off_hand = Items.make("wooden_arrow", 800)
+	for i in e.inventory.size():
+		e.inventory.slots[i] = Items.make("spiked_club")
+	e.inventory.slots[0] = Items.make("wooden_arrow", 600)
+	Sim.items.unequip(e, "off_hand")
+	_check("arrows that do not all fit are not unequipped (and not duplicated)",
+			int(e.equipment.off_hand.count) == 800 and e.inventory.count("wooden_arrow") == 600)
+	e.inventory.slots[1] = Items.make("steel_axe")
+	Sim.items.equip(e, 1)
+	_check("a two-handed weapon is refused while the off hand cannot go into the bags",
+			e.equipment.main_hand.id == "spiked_club" and int(e.equipment.off_hand.count) == 800)
+	# Thorns: a monster that dies on the reflected damage is still the wearer's kill.
+	e.equipment.clear()
+	e.rebuild_gear()
+	e.gear.thorns = 1.0
+	var mob := _spawn_mob("troll", Grid.find_free_cell(e.cell + Vector2i.RIGHT))
+	mob.hp = 1
+	var xp_before := e.xp
+	Sim.combat._modifiers(mob, e, 5)
+	_check("wiki Thorns: a kill by reflected damage gives its experience", mob.life == SimEntity.Life.DEAD and e.xp > xp_before)
 
 
 func _test_loot() -> void:
@@ -1172,16 +1194,61 @@ func _test_chat_and_party() -> void:
 	_events.clear()
 	Sim.social.chat(a, "/g hi all")
 	_check("spec §12.1: /g is global", _named(&"chat")[0][1][1] == "global")
+	var c: SimEntity = Sim.entities[3]
+	Sim.action(a.id, &"party_start", [])
+	_check("Mirage party: Start a party makes a party of one, led by its founder", a.party != 0 and Sim.social.is_party_leader(a))
+	_events.clear()
+	Sim.action(a.id, &"party_invite", [b.display_name])
+	var invites := _named(&"party_invites")
+	_check("Mirage party: an invitation shows in the invited player's Invites list",
+			b.party == 0 and invites.size() == 1 and invites[0][1][0].size() == 1 and int(invites[0][1][0][0].party) == a.party)
+	_check("Mirage party: the pane lists invited heroes", (_named(&"party")[-1][1][0].invited as Array).size() == 1)
+	Sim.action(c.id, &"party_join", [a.party])
+	_check("Mirage party: nobody joins without an invitation", c.party == 0)
+	Sim.action(a.id, &"party_revoke", [b.id])
+	Sim.action(b.id, &"party_join", [a.party])
+	_check("Mirage party: a revoked invitation no longer admits", b.party == 0)
 	Sim.social.chat(a, "/invite %s" % b.display_name)
 	Sim.social.accept(b)
-	_check("spec §12.2: invite and accept form a party", a.party != 0 and a.party == b.party)
-	a.level = 1
-	b.level = 3
-	Sim.social.share_xp(a, 40)
-	_check("spec §12.2: experience shared by level", a.xp == 10 and b.xp == 30)
+	_check("Mirage party: invite and join form a party", a.party != 0 and a.party == b.party)
+	Sim.action(b.id, &"party_invite", [c.id])
+	_check("Mirage party: only the leader invites", Sim.social.party_invites_of(c).is_empty())
+	_events.clear()
+	Sim.action(a.id, &"party_promote", [b.id])
+	_check("Mirage party: the leader can hand the party over", Sim.social.is_party_leader(b) and not Sim.social.is_party_leader(a))
+	_check("Mirage party: everyone is told who leads now", _named(&"system").any(func(e: Array) -> bool:
+		return str(e[1][0]).ends_with("now the party leader.")))
+	Sim.action(a.id, &"party_kick", [b.id])
+	_check("Mirage party: a member cannot kick", b.party == a.party)
+	Sim.action(b.id, &"party_promote", [a.id])
+	_check("Mirage party: experience bonus is 5% per extra member, at most 25%",
+			is_equal_approx(SocialDesk.party_bonus(1), 0.05) and is_equal_approx(SocialDesk.party_bonus(9), 0.25))
+	var mob := _spawn_mob("troll", Grid.find_free_cell(FIELD + Vector2i(0, 2)))
+	mob.experience = 40
+	Sim.combat.apply_damage(mob, 1, false, b)
+	a.xp = 0
+	b.xp = 0
+	_kill_for(a, mob)
+	_check("Mirage party: experience is split equally, +5% when the other member also hit", a.xp == 21 and b.xp == 21)
+	mob = _spawn_mob("troll", Grid.find_free_cell(FIELD + Vector2i(0, 2)))
+	mob.experience = 40
+	a.xp = 0
+	b.xp = 0
+	_kill_for(a, mob)
+	_check("Mirage party: no bonus for a member who was not involved", a.xp == 20 and b.xp == 20)
+	Occupancy.place(a.id, JERICHO)
+	a.cell = JERICHO
+	Occupancy.place(b.id, JERICHO + Vector2i.RIGHT)
+	b.cell = JERICHO + Vector2i.RIGHT
+	_check("party members cannot hurt each other, even in a PvP zone", not Sim.combat.can_harm(a, b))
+	Sim.action(a.id, &"party_kick", [b.id])
+	_check("Mirage party: the leader kicks a member", b.party == 0 and a.party != 0)
+	_check("out of the party, PvP rules apply again", Sim.combat.can_harm(a, b))
+	Sim.action(a.id, &"party_invite", [b.id])
+	Sim.leave_player(b.id)
+	_check("an invitation ends when the invited player leaves the realm", (Sim.social._parties[a.party].invited as Array).is_empty())
 	Sim.social.leave_party(a)
-	Sim.social.leave_party(b)
-	_check("spec §12.2: the party disbands when the last member leaves", b.party == 0)
+	_check("Mirage party: the party disbands when the last member leaves", a.party == 0 and Sim.social._parties.is_empty())
 
 
 func _test_trade() -> void:
@@ -1196,6 +1263,26 @@ func _test_trade() -> void:
 	Sim.social.confirm_trade(a)
 	Sim.social.confirm_trade(b)
 	_check("spec §8: both confirm: an atomic swap", a.inventory.count("apple") == 0 and b.inventory.count("apple") == 3)
+	# The offered slot must still be what the other side saw when the trade goes through.
+	a.inventory.add(Items.make("apple", 2))
+	Sim.social.request_trade(a, b)
+	Sim.social.accept(b)
+	var offered := _slot_of(a, "apple")
+	Sim.social.offer_item(a, offered)
+	Sim.social.confirm_trade(b)
+	a.inventory.add(Items.make("apple", 4))
+	Sim.social.confirm_trade(a)
+	_check("a stack that grew after it was offered cancels the trade (no duplicated items)",
+			a.inventory.count("apple") == 6 and b.inventory.count("apple") == 3)
+	a.inventory.add(Items.make("health_vial", 1))
+	Sim.social.request_trade(a, b)
+	Sim.social.accept(b)
+	Sim.social.offer_item(a, _slot_of(a, "health_vial"))
+	Sim.social.confirm_trade(b)
+	Sim.items.move(a, _slot_of(a, "apple"), _slot_of(a, "health_vial"))
+	Sim.social.confirm_trade(a)
+	_check("swapping another item into an offered slot cancels the trade",
+			a.inventory.count("health_vial") == 1 and b.inventory.count("health_vial") == 0 and b.inventory.count("apple") == 3)
 
 
 func _test_guild() -> void:

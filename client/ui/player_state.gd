@@ -15,7 +15,10 @@ var hotbar: Array = []
 var cooldowns: Dictionary = {}
 var statuses: Array = []
 var quests: Array = []
+## SocialDesk.send_party: {id, leader, members, invited, bonus}; empty outside a party.
 var party: Dictionary = {}
+## SocialDesk.send_party_invites: parties that asked this player in, {party, leader, name, class, size}.
+var party_invites: Array = []
 var trade: Dictionary = {}
 var guild: Dictionary = {}
 ## Which NPC service window is open: "", "shop", "bank".
@@ -62,6 +65,8 @@ func set_part(part: StringName, value: Variant) -> void:
 			quests = value
 		&"party":
 			party = value
+		&"party_invites":
+			party_invites = value
 		&"trade":
 			trade = value
 		&"guild":
@@ -89,6 +94,39 @@ func cooldown_fraction(skill_id: String) -> float:
 		cooldowns.erase(skill_id)
 		return 0.0
 	return left / maxf(float(cd.total) * Constants.TICK, Constants.TICK)
+
+
+func in_party() -> bool:
+	return not party.is_empty()
+
+
+func is_party_leader() -> bool:
+	return in_party() and int(party.leader) == Net.my_id()
+
+
+## Player ids in the party's `list` (&"members" or &"invited").
+func party_ids(list: StringName) -> Array[int]:
+	var ids: Array[int] = []
+	for row: Dictionary in party.get(list, []):
+		ids.append(int(row.id))
+	return ids
+
+
+## The party a player invited this one to (they lead it), or 0.
+func invite_from(leader_id: int) -> int:
+	for invite: Dictionary in party_invites:
+		if int(invite.leader) == leader_id:
+			return int(invite.party)
+	return 0
+
+
+## The Mirage emote another player shows only to this one: invited by us, or inviting us.
+func party_relation(player_id: int) -> String:
+	if is_party_leader() and party_ids(&"invited").has(player_id):
+		return "party_invitee"
+	if not in_party() and invite_from(player_id) != 0:
+		return "party_inviter"
+	return ""
 
 
 ## Client-side copy of QuestDesk.state for markers and the journal: same rules, local data.

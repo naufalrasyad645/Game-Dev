@@ -55,6 +55,9 @@ func can_harm(attacker: SimEntity, target: SimEntity) -> bool:
 	if Grid.is_safe_cell(target.cell) and attacker.is_mob():
 		return false
 	if attacker.is_player() and target.is_player():
+		# Party members never hurt each other (assumed: the rule is server-side in Mirage).
+		if attacker.party != 0 and attacker.party == target.party:
+			return false
 		return Grid.is_pvp_cell(target.cell) and Grid.is_pvp_cell(attacker.cell) \
 				and not Grid.is_safe_cell(target.cell) and not Grid.is_safe_cell(attacker.cell)
 	return attacker.is_player() != target.is_player()
@@ -172,6 +175,9 @@ func _modifiers(attacker: SimEntity, target: SimEntity, amount: int) -> void:
 	var thorns := float(target.gear.get("thorns", 0.0))
 	if thorns > 0.0 and attacker.is_alive():
 		apply_damage(attacker, maxi(1, roundi(amount * thorns)), false, null)
+		# Thorns have no source (no aggro, no skull), but a monster they finish is still the wearer's kill.
+		if attacker.is_mob() and not attacker.is_alive() and target.is_player():
+			_reward(attacker, target)
 
 
 ## Apply and the death check. `source` is null for the environment (damage tiles) and reflected damage.
@@ -192,6 +198,8 @@ func apply_damage(target: SimEntity, amount: int, crit: bool, source: SimEntity,
 	if source != null:
 		provoke(target, source)
 		_sim.pvp.on_hit(source, target)
+		if target.is_mob() and source.is_player():
+			target.hitters[source.id] = true
 	if target.hp <= 0:
 		_kill(target, source)
 
@@ -221,13 +229,16 @@ func _kill(target: SimEntity, killer: SimEntity) -> void:
 		_reward(target, killer)
 
 
-## The wiki's experience for the monster, shared through the party; each member rolls their own loot bag.
+## The wiki's experience for the monster, split through the party in range (SocialDesk.xp_share); every
+## member there counts the kill for quests and rolls their own loot bag.
 func _reward(mob: SimEntity, killer: SimEntity) -> void:
-	_sim.system(killer.id, "%s defeated (+%d EXP)." % [mob.display_name, mob.experience])
-	_sim.items.drop_loot(mob, _sim.social.loot_rollers(killer))
-	for member: SimEntity in _sim.social.party_members_near(killer, Constants.PARTY_XP_TILES):
+	var members: Array[SimEntity] = _sim.social.party_members_near(killer, Constants.PARTY_XP_TILES)
+	var share: int = _sim.social.xp_share(killer, members, mob.experience, mob.hitters)
+	_sim.items.drop_loot(mob, members)
+	for member in members:
+		_sim.system(member.id, "%s defeated (+%d EXP)." % [mob.display_name, share])
 		_sim.quests.on_kill(member, mob.mob_id)
-	_sim.social.share_xp(killer, mob.experience)
+		_sim.grant_xp(member, share)
 
 
 # --- projectiles (spec §5.6): arrows travel one tile per tick and strike the first actor in the way ---

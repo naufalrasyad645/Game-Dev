@@ -85,8 +85,8 @@ func on_death(victim: SimEntity, killer: SimEntity) -> void:
 	if victim.skull == Skull.WHITE:
 		_set_skull(victim, Skull.NONE)
 	_clear_yellow(victim)
-	for other: SimEntity in _sim.entities.values():
-		if other.is_player() and other.pvp_yellow.has(victim.id):
+	for other: SimEntity in _sim.players:
+		if other.pvp_yellow.has(victim.id):
 			other.pvp_yellow.erase(victim.id)
 			_sim.emit_event(&"skull", [other.id, ""], Sim.Scope.LIST, other.id, [other.id, victim.id])
 	victim.pvp_aggressors.clear()
@@ -110,9 +110,7 @@ func skull_name(e: SimEntity) -> String:
 func update() -> void:
 	if _sim.tick % UPDATE_EVERY_TICKS != 0:
 		return
-	for e: SimEntity in _sim.entities.values():
-		if not e.is_player():
-			continue
+	for e: SimEntity in _sim.players:
 		# Catch-all for emote changes no single event announces (party joins, NPC panes closing).
 		_sim.refresh_emote(e)
 		for id: int in e.pvp_aggressors.keys():

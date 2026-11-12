@@ -125,7 +125,8 @@ func _title_bar(style: Dictionary, title: String, key: String) -> Control:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.add_child(row)
 	if style.has("icon"):
-		row.add_child(MirageSkin.icon(MirageSkin.texture(style.icon), 16))
+		var picture := MirageSkin.trimmed(style.icon) if style.get("trim", false) else MirageSkin.texture(style.icon)
+		row.add_child(MirageSkin.icon(picture, 16))
 	_title.text = title
 	_title.add_theme_color_override("font_color", style.title)
 	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE

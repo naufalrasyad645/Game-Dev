@@ -397,6 +397,15 @@ func equip(e: SimEntity, index: int) -> void:
 		_sim.system(e.id, "Your axe needs both hands.")
 		return
 	var previous: Variant = e.equipment.get(slot)
+	var frees_off_hand: bool = slot == "main_hand" and Items.template(instance.id).get("two_handed", false) \
+			and e.equipment.has("off_hand")
+	if frees_off_hand:
+		# The off hand has to fit in the bags once the weapons have swapped, or nothing changes.
+		var trial := e.inventory.copy()
+		trial.slots[index] = previous
+		if not trial.can_fit(e.equipment.off_hand):
+			_sim.system(e.id, "No room in your bags.")
+			return
 	if previous is Dictionary and Items.category(instance.id) == "ammunition" and previous.id == instance.id:
 		# Same arrows: top up the quiver instead of swapping stacks.
 		var moved := mini(Items.max_stack(instance.id) - int(previous.count), int(instance.count))
@@ -405,7 +414,7 @@ func equip(e: SimEntity, index: int) -> void:
 	else:
 		e.inventory.slots[index] = previous
 		e.equipment[slot] = instance
-	if slot == "main_hand" and Items.template(instance.id).get("two_handed", false) and e.equipment.has("off_hand"):
+	if frees_off_hand:
 		unequip(e, "off_hand")
 	_gear_changed(e)
 
@@ -413,10 +422,11 @@ func equip(e: SimEntity, index: int) -> void:
 func unequip(e: SimEntity, slot: String) -> void:
 	if not e.equipment.has(slot):
 		return
-	var left := e.inventory.add(e.equipment[slot])
-	if left > 0:
+	# Checked before adding: a stack that only partly fits would otherwise end up in both places.
+	if not e.inventory.can_fit(e.equipment[slot]):
 		_sim.system(e.id, "No room in your bags.")
 		return
+	e.inventory.add(e.equipment[slot])
 	e.equipment.erase(slot)
 	_gear_changed(e)
 

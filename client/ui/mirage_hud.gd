@@ -278,10 +278,12 @@ func is_chat_open() -> bool:
 	return _input.visible
 
 
-func open_chat() -> void:
-	_input.text = ""
+## `text` is typed in already ("/w Name ", "/invite "), the caret after it.
+func open_chat(text: String = "") -> void:
+	_input.text = text
 	_input.show()
 	_input.grab_focus()
+	_input.caret_column = text.length()
 
 
 func close_chat() -> void:
@@ -405,7 +407,7 @@ func _build_corner_labels() -> void:
 	_fps.add_theme_color_override("font_color", MirageSkin.WHITE)
 	_fps.add_theme_color_override("font_shadow_color", Color.BLACK)
 	add_child(_fps)
-	_hint.text = "WASD move  Ctrl+WASD turn  Space attack  Tab target  G talk, loot  1-8 items  QERF spells  ICZKJL windows  Esc settings  Enter chat"
+	_hint.text = "WASD move  Ctrl+WASD turn  Space attack  Tab target  G talk, loot  1-8 items  QERF spells  ICZKJLP windows  Esc settings  Enter chat"
 	_hint.position = Vector2(4.0 + PORTRAIT + 8.0, 62)
 	_hint.add_theme_color_override("font_color", MirageSkin.LIGHT_GRAY)
 	_hint.add_theme_color_override("font_shadow_color", Color.BLACK)

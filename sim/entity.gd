@@ -124,6 +124,8 @@ var path_retry := 0
 var next_spell := 0
 ## A monster flees once per fight, then fights to the death (see MobBrain._flee).
 var fled := false
+## Players who have hurt this monster since it last healed at home (id -> true), for the party bonus.
+var hitters: Dictionary[int, bool] = {}
 
 # NPCs.
 var npc_id := ""

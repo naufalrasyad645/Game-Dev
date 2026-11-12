@@ -1,16 +1,20 @@
 class_name WindowHost
 extends Control
-## The Mirage v0.9 windows (Equipment / C, Stats / Z, Inventory / I, Spellbook / K, Quests / J) plus the
-## shop, bank, loot and NPC dialogue they open, the docked hotkeys and the client's PlayerState. The game
-## scene hands it every simulation event. Esc closes the dialogue first, then the topmost window.
+## The Mirage v0.9 windows (Equipment / C, Stats / Z, Inventory / I, Spellbook / K, Quests / J, Party / P)
+## plus the shop, bank, loot, trade and NPC dialogue they open, the docked hotkeys and the client's
+## PlayerState. The game scene hands it every simulation event. Esc closes the dialogue first, then the
+## topmost window.
 
 ## The inventory opened or closed (Mirage shows an "inventory" emote over the player while it is open).
 signal inventory_toggled(open: bool)
 ## Logout from the Settings window (Main returns to the start screen).
 signal logout_requested
+## A window wants the chat line opened with this text typed in (Whisper, Invite...).
+signal chat_wanted(text: String)
 
 const TOGGLE_KEYS: Dictionary[Key, String] = {
 	KEY_I: "inventory", KEY_C: "character", KEY_Z: "stats", KEY_K: "skills", KEY_J: "journal", KEY_L: "appearance",
+	KEY_P: "party",
 }
 ## Mirage v0.9 hotkeys, in hotbar slot order: items on 1-8, spells on Q E R F (Ctrl adds four more).
 const ITEM_KEYS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8]
@@ -27,6 +31,8 @@ var _dialogue := DialogueWindow.new()
 var _shop: ShopWindow
 var _bank: BankWindow
 var _loot := LootWindow.new()
+var _trade: TradeWindow
+var _request := RequestWindow.new()
 ## Set while the server, not the player, closes an NPC pane, so no close_npc goes back.
 var _quiet := false
 var _handlers: Dictionary[StringName, Callable] = {}
@@ -45,6 +51,7 @@ func _init() -> void:
 	add_child(hotbar)
 	_shop = ShopWindow.new(state)
 	_bank = BankWindow.new(state)
+	_trade = TradeWindow.new(state)
 	_windows = {
 		"inventory": InventoryWindow.new(state),
 		"character": CharacterWindow.new(state),
@@ -53,13 +60,18 @@ func _init() -> void:
 		"journal": JournalWindow.new(state),
 		"appearance": AppearanceWindow.new(state),
 		"settings": SettingsWindow.new(),
-		"target": TargetWindow.new(),
+		"target": TargetWindow.new(state),
+		"party": PartyWindow.new(state),
 		"shop": _shop,
 		"bank": _bank,
 		"loot": _loot,
+		"trade": _trade,
+		"request": _request,
 	}
 	for window: MenuPage in _windows.values():
 		add_child(window)
+	for asking: String in ["target", "party"]:
+		_windows[asking].connect(&"chat_wanted", func(text: String) -> void: chat_wanted.emit(text))
 	_windows.settings.logout.connect(func() -> void: logout_requested.emit())
 	_windows.inventory.visibility_changed.connect(func() -> void: inventory_toggled.emit(_windows.inventory.visible))
 	# Mirage keeps its windows in a row along the right: Inventory at the edge, Equipment, then Stats.
@@ -80,7 +92,9 @@ func _init() -> void:
 		&"skills": state.set_skills,
 		&"quests": func(list: Array) -> void: state.set_part(&"quests", list),
 		&"party": func(party: Dictionary) -> void: state.set_part(&"party", party),
-		&"trade": func(trade: Dictionary) -> void: state.set_part(&"trade", trade),
+		&"party_invites": func(invites: Array) -> void: state.set_part(&"party_invites", invites),
+		&"trade": _on_trade,
+		&"invite": _request.show_request,
 		&"guild": func(guild: Dictionary) -> void: state.set_part(&"guild", guild),
 		&"dialogue": _on_dialogue,
 		&"dialogue_close": func() -> void: _close_quiet(_dialogue),
@@ -196,6 +210,15 @@ func _on_shop(npc: int, npc_name: String, stock: Array, repairs: bool, repair_co
 	if not _shop.visible:
 		_shop.open()
 	_beside_inventory(_shop)
+
+
+## Offers are made from the backpack, so it opens beside the Trade window; a request still on screen goes.
+func _on_trade(trade: Dictionary) -> void:
+	var starting := state.trade.is_empty() and not trade.is_empty()
+	state.set_part(&"trade", trade)
+	if starting:
+		_request.close()
+		_beside_inventory(_trade)
 
 
 func _on_bank_open(npc: int) -> void:

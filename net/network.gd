@@ -29,6 +29,7 @@ const CLIENT_ACTIONS: Array[StringName] = [
 	&"turn", &"set_appearance", &"respawn", &"emote_state", &"attack", &"stop_attack", &"target", &"sit", &"chat", &"cast", &"pickup", &"use_item", &"equip", &"unequip", &"drop",
 	&"split", &"move_item", &"hotbar_set", &"hotbar_use", &"talk", &"choose", &"buy", &"sell", &"deposit", &"withdraw",
 	&"close_npc", &"party_invite", &"trade_request", &"guild_invite", &"accept", &"party_leave", &"trade_offer",
+	&"party_start", &"party_join", &"party_decline", &"party_revoke", &"party_promote", &"party_kick",
 	&"trade_money", &"trade_confirm", &"trade_cancel", &"open_bag", &"take_loot",
 ]
 
@@ -262,7 +263,7 @@ func _intents(batch: Array) -> void:
 		return
 	var peer := multiplayer.get_remote_sender_id()
 	for intent: Variant in batch:
-		if intent is Array and intent.size() == 3 and intent[1] is Vector2i:
+		if intent is Array and intent.size() == 3 and intent[0] is int and intent[1] is Vector2i:
 			_queue_intent(peer, int(intent[0]), intent[1], bool(intent[2]))
 
 
@@ -349,6 +350,10 @@ func _track(name: StringName, args: Array) -> void:
 func _server_join(peer: int, hero: Dictionary) -> void:
 	if _peers.has(peer) or hero.is_empty():
 		return
+	# Two connections may both have passed "enter" for one hero before either came in: the first one wins.
+	for other in _peers:
+		if _peers[other].hero_id == str(hero.id):
+			return
 	var member := int(hero.get("member", -1))
 	# R-12: a team hero takes the member's tile; the static member leaves the world.
 	if member >= 0:

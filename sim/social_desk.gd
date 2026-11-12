@@ -2,8 +2,10 @@ class_name SocialDesk
 extends RefCounted
 ## Chat channels, parties, trades and guilds (design spec §12, §8 trade).
 ## Chat: local (20 tiles, with a bubble), /g global, /p party, /w name whisper, /gc guild, system.
-## Party: max 6 (Mirage Realms), leader invites, XP shared within 20 tiles weighted by level, loot round-robin.
-## Trade: two-party window, both confirm, atomic swap, cancelled after 10 s without a change.
+## Party (Mirage client Party pane): max 6, the leader invites, revokes, kicks and promotes; the invited
+## join from their Invites list. Experience is split equally within 20 tiles, +5% for every other member who
+## hit the monster (max 25%), and every member rolls loot. Party members cannot hurt each other.
+## Trade: two-party window (max 10 items a side), both confirm, atomic swap, cancelled after 10 s idle.
 ## Guild: name, 4-character tag, ranks member / officer / leader, guild chat; saved by the server.
 
 const GUILD_PATH := "user://guilds.json"
@@ -15,12 +17,12 @@ const LEADER := 2
 const GUILD_NAME_LEN := Vector2i(3, 16)
 
 var _sim
-## party id -> {leader, members: Array[int]}
+## party id -> {leader, members: Array[int], invited: Array[int]}
 var _parties: Dictionary[int, Dictionary] = {}
 var _next_party := 1
-## invitee player id -> {kind: party | guild | trade, from, until}
+## invitee player id -> {kind: guild | trade, from, until}
 var _invites: Dictionary[int, Dictionary] = {}
-## trade id -> {a, b, offers: {id: {items: {index: count}, money}}, ok: {id: bool}, touched}
+## trade id -> {a, b, offers: {id: {items: {index: the slot as offered}, money}}, ok: {id: bool}, touched}
 var _trades: Dictionary[int, Dictionary] = {}
 var _trade_of: Dictionary[int, int] = {}
 var _next_trade := 1
@@ -63,6 +65,9 @@ func on_leave(e: SimEntity) -> void:
 		_close_trade(_trade_of[e.id], "Trade cancelled: %s left." % e.display_name)
 	if e.party != 0:
 		leave_party(e)
+	for party_id in party_invites_of(e):
+		_parties[party_id].invited.erase(e.id)
+		send_party(party_id)
 
 
 func is_party_leader(e: SimEntity) -> bool:
@@ -103,10 +108,14 @@ func chat(e: SimEntity, text: String) -> void:
 				_send_chat(e, "guild", rest, _online_guild_ids(e.guild))
 		"/w":
 			_whisper(e, rest)
+		"/party":
+			start_party(e)
 		"/invite":
-			_with_player(e, rest, invite_party)
+			invite_party_named(e, rest)
 		"/kick":
 			_with_player(e, rest, kick)
+		"/promote":
+			_with_player(e, rest, func(me: SimEntity, other: SimEntity) -> void: promote(me, other.id))
 		"/leave":
 			leave_party(e)
 		"/trade":
@@ -116,16 +125,17 @@ func chat(e: SimEntity, text: String) -> void:
 		"/decline":
 			if _invites.erase(e.id):
 				_sim.system(e.id, "Invitation declined.")
+			elif not party_invites_of(e).is_empty():
+				decline_party(e, party_invites_of(e)[-1])
 		"/guild":
 			_guild_command(e, rest)
 		"/who":
 			var names: Array = []
-			for other: SimEntity in _sim.entities.values():
-				if other.is_player():
-					names.append("%s (Lv %d)" % [other.display_name, other.level])
+			for other: SimEntity in _sim.players:
+				names.append("%s (Lv %d)" % [other.display_name, other.level])
 			_sim.system(e.id, "Online: %s" % ", ".join(names))
 		"/help":
-			_sim.system(e.id, "/g /p /w name /gc  /invite name /accept /leave /kick name  /trade name  /guild create Name TAG|invite|leave|promote|demote|info")
+			_sim.system(e.id, "/g /p /w name /gc  /party /invite name /accept /decline /leave /kick name /promote name  /trade name  /guild create Name TAG|invite|leave|promote|demote|info")
 		_:
 			_sim.system(e.id, "Unknown command %s. Try /help." % command)
 
@@ -151,9 +161,7 @@ func _find_player(text: String) -> Array:
 	var lower := text.to_lower()
 	var best: SimEntity = null
 	var best_length := 0
-	for other: SimEntity in _sim.entities.values():
-		if not other.is_player():
-			continue
+	for other: SimEntity in _sim.players:
 		for candidate: String in [other.display_name.to_lower(), other.display_name.to_lower().get_slice(" ", 0)]:
 			if lower.begins_with(candidate) and candidate.length() > best_length \
 					and (lower.length() == candidate.length() or lower[candidate.length()] == " "):
@@ -179,53 +187,118 @@ func _invite(e: SimEntity, target: SimEntity, kind: String, what: String) -> voi
 	_sim.system(e.id, "Invitation sent to %s." % target.display_name)
 
 
+## /accept: the pending trade or guild invitation, else the newest party invitation.
 func accept(e: SimEntity) -> void:
 	var invite: Dictionary = _invites.get(e.id, {})
 	_invites.erase(e.id)
+	if invite.is_empty() and not party_invites_of(e).is_empty():
+		join_party(e, party_invites_of(e)[-1])
+		return
 	var from: SimEntity = _sim.entities.get(int(invite.get("from", 0)))
 	if invite.is_empty() or from == null:
 		_sim.system(e.id, "You have no pending invitation.")
 		return
 	match str(invite.kind):
-		"party":
-			_join_party(e, from)
 		"guild":
 			_join_guild(e, from)
 		"trade":
 			_open_trade(from, e)
 
 
-# --- party ---
+# --- party (Mirage client: Party pane and the Character Details menu; texts are the client's) ---
 
-func invite_party(e: SimEntity, target: SimEntity) -> void:
-	if target.party != 0:
-		_sim.system(e.id, "%s is already in a party." % target.display_name)
-	elif e.party != 0 and _parties[e.party].leader != e.id:
-		_sim.system(e.id, "Only the party leader can invite.")
-	elif e.party != 0 and (_parties[e.party].members as Array).size() >= Constants.PARTY_MAX:
-		_sim.system(e.id, "The party is full (max %d)." % Constants.PARTY_MAX)
-	else:
-		_invite(e, target, "party", "a party")
-
-
-func _join_party(e: SimEntity, leader: SimEntity) -> void:
+## "Start a party!": a party of one, ready to invite.
+func start_party(e: SimEntity) -> void:
 	if e.party != 0:
-		leave_party(e)
-	if leader.party == 0:
-		_parties[_next_party] = {"leader": leader.id, "members": [leader.id]}
-		leader.party = _next_party
-		_next_party += 1
-	var party: Dictionary = _parties[leader.party]
-	if (party.members as Array).size() >= Constants.PARTY_MAX:
-		_sim.system(e.id, "The party is full.")
+		_sim.system(e.id, "You are already in a party :(")
 		return
-	party.members.append(e.id)
-	e.party = leader.party
-	_party_notice(e.party, "%s joined the party." % e.display_name)
+	_parties[_next_party] = {"leader": e.id, "members": [e.id], "invited": []}
+	e.party = _next_party
+	_next_party += 1
+	_sim.refresh_emote(e)
 	send_party(e.party)
 
 
-## §12.2: the party disbands when its last member leaves; a leaving leader hands over to the next member.
+## "Invite...": by name, as typed into the Party pane or after /invite.
+func invite_party_named(e: SimEntity, player_name: String) -> void:
+	var target: SimEntity = _find_player(player_name)[0]
+	if target == null:
+		_sim.system(e.id, "That player is not online :(")
+	elif target == e:
+		_sim.system(e.id, "That's you.")
+	else:
+		invite_party(e, target)
+
+
+## Inviting without a party starts one. Invitations stay open until joined, declined or revoked.
+func invite_party(e: SimEntity, target: SimEntity) -> void:
+	if target.party != 0:
+		_sim.system(e.id, "They are already in a party :(")
+		return
+	if e.party != 0 and not is_party_leader(e):
+		_sim.system(e.id, "Only the party leader can invite.")
+		return
+	if e.party == 0:
+		start_party(e)
+	var party: Dictionary = _parties[e.party]
+	var invited: Array = party.invited
+	if invited.has(target.id):
+		_sim.system(e.id, "They are already invited :P")
+	elif (party.members as Array).size() >= Constants.PARTY_MAX:
+		_sim.system(e.id, "Party is full :(")
+	elif invited.size() >= Constants.PARTY_MAX_INVITES:
+		_sim.system(e.id, "Too many open invites :(")
+	else:
+		invited.append(target.id)
+		_sim.system(target.id, "%s wants to party. Open Party (P) or type /accept." % e.display_name)
+		_sim.system(e.id, "Invitation sent to %s." % target.display_name)
+		send_party(e.party)
+		send_party_invites(target)
+
+
+## Leader only: takes back an open invitation.
+func revoke_invite(e: SimEntity, target_id: int) -> void:
+	if not is_party_leader(e) or not (_parties[e.party].invited as Array).has(target_id):
+		return
+	_parties[e.party].invited.erase(target_id)
+	send_party(e.party)
+	var target: SimEntity = _sim.entities.get(target_id)
+	if target != null:
+		send_party_invites(target)
+
+
+func join_party(e: SimEntity, party_id: int) -> void:
+	var party: Dictionary = _parties.get(party_id, {})
+	if e.party != 0:
+		_sim.system(e.id, "You are already in a party :(")
+	elif party.is_empty():
+		_sim.system(e.id, "That party doesn't exist :(")
+	elif not (party.invited as Array).has(e.id):
+		_sim.system(e.id, "You aren't invited to that party :(")
+	elif (party.members as Array).size() >= Constants.PARTY_MAX:
+		_sim.system(e.id, "Party is full :(")
+	else:
+		_party_notice(party_id, "%s joined the party." % e.display_name)
+		party.invited.erase(e.id)
+		party.members.append(e.id)
+		e.party = party_id
+		_sim.system(e.id, "You joined the party.")
+		_sim.refresh_emote(e)
+		send_party(party_id)
+		send_party_invites(e)
+
+
+func decline_party(e: SimEntity, party_id: int) -> void:
+	var party: Dictionary = _parties.get(party_id, {})
+	if party.is_empty() or not (party.invited as Array).has(e.id):
+		return
+	party.invited.erase(e.id)
+	_sim.system(int(party.leader), "%s declined your invitation." % e.display_name)
+	send_party(party_id)
+	send_party_invites(e)
+
+
+## The party disbands when its last member leaves; a leaving leader hands over to the next member.
 func leave_party(e: SimEntity) -> void:
 	if e.party == 0:
 		return
@@ -234,43 +307,99 @@ func leave_party(e: SimEntity) -> void:
 	party.members.erase(e.id)
 	e.party = 0
 	_sim.emit_event(&"party", [{}], Sim.Scope.OWNER, e.id)
+	_sim.refresh_emote(e)
 	if (party.members as Array).is_empty():
 		_parties.erase(party_id)
+		for id: int in party.invited:
+			var invitee: SimEntity = _sim.entities.get(id)
+			if invitee != null:
+				send_party_invites(invitee)
 		return
-	if party.leader == e.id:
-		party.leader = party.members[0]
 	_party_notice(party_id, "%s left the party." % e.display_name)
+	if int(party.leader) == e.id:
+		_set_leader(party_id, int(party.members[0]))
 	send_party(party_id)
 
 
 func kick(e: SimEntity, target: SimEntity) -> void:
-	if e.party == 0 or _parties[e.party].leader != e.id or target.party != e.party:
+	if not is_party_leader(e) or target == e or target.party != e.party:
 		_sim.system(e.id, "You can't do that.")
 		return
+	_sim.system(target.id, "You were removed from the party.")
 	leave_party(target)
+
+
+## Leader only: hands the party to another member.
+func promote(e: SimEntity, target_id: int) -> void:
+	if not is_party_leader(e) or target_id == e.id or not (_parties[e.party].members as Array).has(target_id):
+		_sim.system(e.id, "You can't do that.")
+		return
+	_set_leader(e.party, target_id)
+	send_party(e.party)
+
+
+func _set_leader(party_id: int, leader_id: int) -> void:
+	var party: Dictionary = _parties[party_id]
+	var before: SimEntity = _sim.entities.get(int(party.leader))
+	var leader: SimEntity = _sim.entities.get(leader_id)
+	party.leader = leader_id
+	for id: int in party.members:
+		_sim.system(id, ("You are" if id == leader_id else "%s is" % leader.display_name) + " now the party leader.")
+	for changed: SimEntity in [before, leader]:
+		if changed != null:
+			_sim.refresh_emote(changed)
 
 
 func _party_notice(party_id: int, text: String) -> void:
 	_sim.emit_event(&"system", [text], Sim.Scope.LIST, 0, _parties[party_id].members.duplicate())
 
 
+## The share of extra experience the Party pane shows: 5% per member after the first, up to 25%.
+static func party_bonus(others: int) -> float:
+	return minf(others * Constants.PARTY_XP_BONUS, Constants.PARTY_XP_BONUS_MAX)
+
+
+## The Party pane of every member: who is in, who leads, who has been invited.
 func send_party(party_id: int) -> void:
 	var party: Dictionary = _parties.get(party_id, {})
 	if party.is_empty():
 		return
-	var members: Array = []
-	for id: int in party.members:
-		var m: SimEntity = _sim.entities.get(id)
-		if m != null:
-			members.append({"id": id, "name": m.display_name, "level": m.level, "class": m.class_id,
-					"hp": m.hp, "max_hp": m.max_hp(), "mp": m.mp, "max_mp": m.max_mp()})
-	var state := {"leader": party.leader, "members": members}
+	var state := {
+		"id": party_id, "leader": party.leader, "members": _party_rows(party.members), "invited": _party_rows(party.invited),
+		"bonus": roundi(party_bonus((party.members as Array).size() - 1) * 100.0),
+	}
 	_sim.emit_event(&"party", [state], Sim.Scope.LIST, 0, party.members.duplicate())
 
 
-func on_vitals(e: SimEntity) -> void:
-	if e.is_player() and e.party != 0:
-		send_party(e.party)
+func _party_rows(ids: Array) -> Array:
+	var rows: Array = []
+	for id: int in ids:
+		var m: SimEntity = _sim.entities.get(id)
+		if m != null:
+			rows.append({"id": id, "name": m.display_name, "class": m.class_id})
+	return rows
+
+
+## Ids of the parties this player holds an open invitation to, oldest first.
+func party_invites_of(e: SimEntity) -> Array[int]:
+	var ids: Array[int] = []
+	for party_id: int in _parties:
+		if (_parties[party_id].invited as Array).has(e.id):
+			ids.append(party_id)
+	ids.sort()
+	return ids
+
+
+## The player's Invites list: one row per party that asked them.
+func send_party_invites(e: SimEntity) -> void:
+	var rows: Array = []
+	for party_id in party_invites_of(e):
+		var party: Dictionary = _parties[party_id]
+		var leader: SimEntity = _sim.entities.get(int(party.leader))
+		if leader != null:
+			rows.append({"party": party_id, "leader": leader.id, "name": leader.display_name, "class": leader.class_id,
+					"size": (party.members as Array).size()})
+	_sim.emit_event(&"party_invites", [rows], Sim.Scope.OWNER, e.id)
 
 
 ## Living party members on the caster's map within `radius`, always including the caster.
@@ -286,22 +415,14 @@ func party_members_near(e: SimEntity, radius: int) -> Array[SimEntity]:
 	return members
 
 
-## §10/§12.2: XP shared among party members within 20 tiles, weighted by level.
-func share_xp(killer: SimEntity, xp: int) -> void:
-	var members := party_members_near(killer, Constants.PARTY_XP_TILES)
-	var total_levels := 0
+## What each of `members` earns from a kill worth `xp`: an equal split, raised by the bonus for every
+## member besides the killer who also hit the monster (`hitters`: player id -> true).
+func xp_share(killer: SimEntity, members: Array[SimEntity], xp: int, hitters: Dictionary) -> int:
+	var involved := 0
 	for m in members:
-		total_levels += m.level
-	for m in members:
-		_sim.grant_xp(m, roundi(float(xp) * m.level / total_levels))
-
-
-## Who rolls loot for a kill (Mirage: "everyone gets a loot roll" in a party): the killer alone, or
-## every party member near enough to share the experience.
-func loot_rollers(killer: SimEntity) -> Array[SimEntity]:
-	if killer.party == 0:
-		return [killer]
-	return party_members_near(killer, Constants.PARTY_XP_TILES)
+		if m != killer and hitters.has(m.id):
+			involved += 1
+	return roundi(xp * (1.0 + party_bonus(involved)) / members.size())
 
 
 # --- trade (§8) ---
@@ -353,8 +474,11 @@ func offer_item(e: SimEntity, index: int) -> void:
 	var items: Dictionary = _trades[trade_id].offers[e.id].items
 	if items.has(index):
 		items.erase(index)
+	elif items.size() >= Constants.TRADE_MAX_ITEMS:
+		_sim.system(e.id, "You can offer %d items at most." % Constants.TRADE_MAX_ITEMS)
+		return
 	else:
-		items[index] = int(e.inventory.at(index).count)
+		items[index] = (e.inventory.at(index) as Dictionary).duplicate(true)
 	_touch(trade_id)
 
 
@@ -409,14 +533,16 @@ func _execute_trade(trade_id: int) -> void:
 		_sim.items.inventory_changed(side)
 		# §13: trade completion writes both inventories.
 		_sim.save_player(side)
-	_close_trade(trade_id, "Trade complete.")
+	_close_trade(trade_id, "Trade successful!")
 
 
+## The slots a side put up, or null when one is no longer exactly what the other side was shown (moved,
+## used, stacked onto or swapped after it was offered).
 func _offered(e: SimEntity, offer: Dictionary) -> Variant:
 	var list: Array = []
 	for index: int in offer.items:
 		var slot: Variant = e.inventory.at(index)
-		if not slot is Dictionary or int(slot.count) < int(offer.items[index]) or slot.get("soulbound", false):
+		if not slot is Dictionary or slot != offer.items[index] or slot.get("soulbound", false):
 			return null
 		list.append(slot)
 	return list
@@ -426,7 +552,7 @@ func _after_swap(e: SimEntity, offer: Dictionary, incoming: Array) -> Variant:
 	var copy := Inventory.new(e.inventory.size())
 	copy.slots = e.inventory.to_array()
 	for index: int in offer.items:
-		copy.take_at(index, int(offer.items[index]))
+		copy.take_at(index)
 	for instance: Dictionary in incoming:
 		if copy.add(instance.duplicate(true)) > 0:
 			return null
@@ -453,18 +579,16 @@ func _send_trade(trade_id: int) -> void:
 			continue
 		_sim.emit_event(&"trade", [{
 			"partner": them.display_name,
-			"mine": _offer_view(me, t.offers[me.id]), "theirs": _offer_view(them, t.offers[them.id]),
+			"mine": _offer_view(t.offers[me.id]), "theirs": _offer_view(t.offers[them.id]),
 			"my_money": t.offers[me.id].money, "their_money": t.offers[them.id].money,
 			"my_ok": t.ok[me.id], "their_ok": t.ok[them.id],
 		}], Sim.Scope.OWNER, me.id)
 
 
-func _offer_view(e: SimEntity, offer: Dictionary) -> Array:
+func _offer_view(offer: Dictionary) -> Array:
 	var view: Array = []
 	for index: int in offer.items:
-		var slot: Variant = e.inventory.at(index)
-		if slot is Dictionary:
-			view.append({"index": index, "item": slot})
+		view.append({"index": index, "item": offer.items[index]})
 	return view
 
 
@@ -581,8 +705,8 @@ func _guild_info(e: SimEntity) -> void:
 
 func _online_guild_ids(guild_name: String) -> Array:
 	var ids: Array = []
-	for other: SimEntity in _sim.entities.values():
-		if other.is_player() and other.guild == guild_name:
+	for other: SimEntity in _sim.players:
+		if other.guild == guild_name:
 			ids.append(other.id)
 	return ids
 

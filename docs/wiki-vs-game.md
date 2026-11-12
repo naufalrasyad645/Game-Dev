@@ -27,6 +27,9 @@ Acuan: wiki resmi Mirage Realms (`https://www.miragerealms.co.uk/wiki`, MediaWik
 | Teks di atas kepala | Mantra spell (coral) dan bunyi makan (*Chomp*, *OmNom*, ..., orange) 3 detik; pesan lokal dengan nama berwarna kelas | Perintah *Verbalise* klien | `client/ui/overlay.gd` |
 | Settings (Esc) | Semua opsi desktop klien: Video, Nameplates, Chat, HUD Text, User Interface, dengan nilai bawaan klien; Logout | Preferences `m_data` klien | `client/settings.gd`, `client/ui/windows/settings_window.gd` |
 | Enchanting | Keenam enchanter wiki: Hog (Ice), Hedge (Fire, Mossy Shelf), Parker (Nature, Cuddle Corner), Shell (Energy, Pit of Suffering), Harvey (Physical), Squidge (Mana); gear level 30–100, material per slot dari wiki, biaya = syarat/2 seperti klien | Kategori *Enchanters*, kode klien | `sim/npc_desk.gd`, `shared/items.gd` |
+| Party | Pane Party klien (P): *Start a party!*, daftar Invites (Join/Decline), *My Party* dengan Experience Bonus, anggota (leader di atas; Promote/Kick), Leave dengan konfirmasi, *Invite...*, Invited Heroes (Revoke); maksimal 6; XP dibagi rata + 5% per anggota lain yang ikut memukul (maks. 25%); semua anggota dapat loot roll; teks pesan dari bundle i18n klien | Kode klien (pane Party), i18n `# Party` | `sim/social_desk.gd`, `client/ui/windows/party_window.gd` |
+| Character Details | Klik pemain yang sedang ditarget: Trade, Whisper, lalu Invite to Party / Revoke Invite / Join Party / Kick from Party sesuai keadaan; emote *party inviter/invitee* hanya terlihat oleh yang bersangkutan | Kode klien (menu Character Details) | `client/ui/windows/target_window.gd`, `PlayerState.party_relation` |
+| Trade | Jendela Trade: *Trading with*, *Your offer* / *Their offer* (maks. 10 item per sisi), koin, Accept Trade / Waiting...; permintaan trade muncul sebagai jendela Accept/Decline | i18n `# Trade` | `client/ui/windows/trade_window.gd`, `request_window.gd`, `sim/social_desk.gd` |
 
 ## Peta dunia
 
@@ -64,7 +67,9 @@ Acuan: wiki resmi Mirage Realms (`https://www.miragerealms.co.uk/wiki`, MediaWik
 | Paperdoll peralatan | Dihapus: klien Mirage tidak pernah menggambar peralatan di karakter, hanya penampilan |
 | Proyektil | Panah 20 petak/s (klien 25), supaya tetap satu petak per tick server |
 | Cahaya sihir | Klien memberi cahaya pada proyektil/hit sihir; di sini hanya obor, lilin, tangga dan lava |
-| Party | Maksimal 6 anggota, sesuai catatan rilis resmi; pembagian XP dan loot perlu dicocokkan per versi |
+| Party | Asumsi (aturannya di server Mirage): jarak berbagi XP 20 petak di map yang sama; maksimal 5 undangan terbuka per party; anggota party tidak bisa saling melukai; pemain yang keluar game langsung keluar dari party (Mirage menahan anggota offline dengan indikator koneksi). Posisi anggota di World Map belum ada |
+| Trade | Mirage: pilih item → Confirm Trade → Accept Trade, dengan cek kapasitas kedua pihak di awal. Di sini satu tahap: klik item di backpack untuk menawarkan, lalu kedua pihak Accept; ruang tas dan isi slot dicek saat tukar (slot yang berubah setelah ditawarkan membatalkan trade). Koin ditawarkan lewat tombol karena uang di sini angka, bukan item |
+| Belum ada dari klien resmi | Friends dan Ignore; High Scores; channel chat *Looking For Party* dan tab chat; Stack Selector (memilih jumlah saat jual/drop/deposit; di sini *split* membagi dua); World Map dengan Floor Up/Down (`MapWindow` lama tidak dipakai sejak impor seluruh dunia); Criminal Record dan label OUTLAW/EXILE di Character Details; hapus hero, pemulihan akun, verifikasi email, riwayat perangkat; karakter tetap online bila logout saat combat; alat moderator (slap, punish); pilihan bahasa. Sengaja tidak dibuat: Realm Store dan Supporter Benefits (fitur berbayar) |
 | Bank, quest, crier, piglet | Tambahan kami (wiki tidak punya bank atau quest) |
 | Tim | Kartu anggota tim (wajah, nama, NIM, peran) adalah tuntutan tugas, bukan fitur Mirage |
 
@@ -79,4 +84,4 @@ python -I tools/build_outfits.py "<vault>/mirage-realms/sdcard/mirage-jar/source
 python -I tools/sync_assets.py "<vault>/mirage-realms/download/mirage-assets/jar-deob/graphics/_split/graphics" "<vault>/mirage-realms/download/Mirage.jar"
 ```
 
-Lalu jalankan `--import` Godot dua kali dan kedua tes (`res://tests/test_rules.tscn`, `res://tests/test_systems.tscn`).
+Lalu jalankan `--import` Godot dua kali dan ketiga tes (`res://tests/test_rules.tscn`, `res://tests/test_systems.tscn`, `res://tests/test_soak.tscn`).

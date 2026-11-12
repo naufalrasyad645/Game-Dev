@@ -192,6 +192,7 @@ func send_full_state(e: SimEntity) -> void:
 	quests.send_journal(e)
 	items.send_ground_list(e)
 	items.send_bag_list(e)
+	social.send_party_invites(e)
 	# Mirage sends the realm time with the entered-realm packet; the client snaps to it.
 	emit_event(&"realm_time", [realm_ms(), true], Scope.OWNER, e.id)
 	data.send_on_enter(e)
@@ -332,7 +333,6 @@ func sheet(e: SimEntity) -> Dictionary:
 
 func send_vitals(e: SimEntity) -> void:
 	emit_event(&"vitals", [e.id, e.hp, e.max_hp(), e.mp, e.max_mp()], Scope.VISIBLE, e.id)
-	social.on_vitals(e)
 
 
 ## Saved per character (spec §13): position and map, level and experience, skills, health and mana,
@@ -738,8 +738,30 @@ func action(id: int, kind: StringName, args: Array) -> void:
 		&"close_npc":
 			e.talking_to = 0
 			refresh_emote(e)
-		&"party_invite", &"trade_request", &"guild_invite":
+		&"party_start":
+			social.start_party(e)
+		&"party_join":
 			if _ints(args, 1):
+				social.join_party(e, args[0])
+		&"party_decline":
+			if _ints(args, 1):
+				social.decline_party(e, args[0])
+		&"party_revoke":
+			if _ints(args, 1):
+				social.revoke_invite(e, args[0])
+		&"party_promote":
+			if _ints(args, 1):
+				social.promote(e, args[0])
+		&"party_kick":
+			if _ints(args, 1):
+				var member: SimEntity = entities.get(args[0])
+				if member != null and member.is_player():
+					social.kick(e, member)
+		&"party_invite", &"trade_request", &"guild_invite":
+			if kind == &"party_invite" and _strings(args, 1):
+				# The Party pane's "Invite..." names the player instead of pointing at them.
+				social.invite_party_named(e, str(args[0]).left(Constants.CHAT_MAX_CHARS))
+			elif _ints(args, 1):
 				var other: SimEntity = entities.get(args[0])
 				if other != null and other.is_player() and other != e:
 					match kind:

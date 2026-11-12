@@ -14,6 +14,8 @@ var _sim
 ## npc_id -> {stock: [[item_id, count, max]], restock_ticks, restock_at, repair}
 var _shops: Dictionary[String, Dictionary] = {}
 var _next_id: int
+## The NPCs that stroll ("wander" in npcs.json), so the tick does not walk every entity to find them.
+var _wanderers: Array[SimEntity] = []
 
 
 func _init(sim: Node) -> void:
@@ -39,6 +41,8 @@ func spawn_all() -> void:
 		e.hp = e.max_hp()
 		e.brain_until = _sim.tick
 		_sim.add_entity(e)
+		if def.get("wander", false):
+			_wanderers.append(e)
 		if def.has("shop"):
 			var stock: Array = []
 			for row: Array in def.shop.get("stock", []):
@@ -50,8 +54,8 @@ func spawn_all() -> void:
 
 
 func update() -> void:
-	for e: SimEntity in _sim.entities.values():
-		if e.is_npc() and Db.npc(e.npc_id).get("wander", false) and _sim.tick >= e.brain_until:
+	for e in _wanderers:
+		if _sim.tick >= e.brain_until:
 			_wander(e)
 	for npc_id: String in _shops:
 		var shop := _shops[npc_id]

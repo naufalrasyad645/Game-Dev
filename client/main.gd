@@ -84,11 +84,15 @@ func _ready() -> void:
 	move_child(_marker, _entities.get_index())
 	_overlay.local = _player
 	_windows.logout_requested.connect(_leave)
+	_windows.chat_wanted.connect(_open_chat)
 	Settings.changed.connect(_on_setting)
 	_apply_ui_scale()
 	_windows.state.changed.connect(func(part: StringName) -> void:
 		if part in [&"quests", &"sheet"]:
-			_refresh_quest_markers())
+			_refresh_quest_markers()
+		elif part in [&"party", &"party_invites"]:
+			for id: int in _actors:
+				_show_emote(id))
 	_spawn_members()
 	var me := Session.hero
 	_player.setup(me.name, null)
@@ -154,11 +158,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed(&"chat") and not _hud.is_chat_open() and _player.visible:
-		# R-24: while typing, movement keys type instead of moving.
-		_player.input_enabled = false
-		_attack_held = false
-		_hud.open_chat()
-		Net.send_action(&"emote_state", ["chatting"])
+		_open_chat()
 	elif event.is_action_pressed(&"interact"):
 		_interact()
 	elif event.is_action_pressed(&"attack"):
@@ -183,6 +183,16 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _exit_tree() -> void:
 	Net.leave()
+
+
+## R-24: while typing, movement keys type instead of moving. `text` is already typed in for the player.
+func _open_chat(text: String = "") -> void:
+	if not _player.visible:
+		return
+	_player.input_enabled = false
+	_attack_held = false
+	_hud.open_chat(text)
+	Net.send_action(&"emote_state", ["chatting"])
 
 
 # --- setup ---
@@ -331,7 +341,7 @@ func _cycle_target() -> void:
 func _on_click(event: InputEventMouseButton) -> void:
 	var picked := _actor_at(get_global_mouse_position())
 	if event.button_index == MOUSE_BUTTON_LEFT:
-		if picked != null and picked.entity_id == _target and picked.is_attackable():
+		if picked != null and picked.entity_id == _target and (picked.is_attackable() or picked.kind == "player"):
 			_windows.show_target(picked)
 		_set_target(picked.entity_id if picked != null else 0)
 	elif event.button_index != MOUSE_BUTTON_RIGHT:
@@ -532,6 +542,9 @@ func _show_emote(id: int) -> void:
 	var emote: String = _public_emotes.get(id, "")
 	if _yellow_skulls.get(id, false) and (emote.is_empty() or emote == "white_skull"):
 		emote = "yellow_skull"
+	# Mirage shows who you invited, and who invited you, where nothing more telling is shown.
+	if emote.is_empty() and actor.kind == "player":
+		emote = _windows.state.party_relation(id)
 	_overlay.set_emote(actor, emote)
 
 

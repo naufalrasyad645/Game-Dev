@@ -412,6 +412,7 @@ func _return_home(e: SimEntity) -> void:
 ## Monsters heal to full on arrival, which kills endless kiting without anti-kite machinery.
 func _arrive_home(e: SimEntity) -> void:
 	e.fled = false
+	e.hitters.clear()
 	if e.hp < e.max_hp():
 		e.hp = e.max_hp()
 		_sim.send_vitals(e)

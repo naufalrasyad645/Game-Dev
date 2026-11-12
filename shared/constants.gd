@@ -186,7 +186,14 @@ const SILVER_PER_GOLD := 100
 const LOCAL_CHAT_TILES := 20
 const PARTY_MAX := 6
 const PARTY_XP_TILES := 20
+## Mirage Party pane: 5% bonus experience per other member involved in the kill, up to 25%.
+const PARTY_XP_BONUS := 0.05
+const PARTY_XP_BONUS_MAX := 0.25
+## Open invitations a party may hold (the client only says "Too many open invites"; the number is assumed).
+const PARTY_MAX_INVITES := 5
 const TRADE_TIMEOUT_S := 10.0
+## Mirage Trade window: "You will offer n/10 items".
+const TRADE_MAX_ITEMS := 10
 const GUILD_TAG_LEN := 4
 const SELL_RATE := 0.30
 const HEALER_FREE_BELOW := 5
