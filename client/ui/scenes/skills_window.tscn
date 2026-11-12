@@ -1,0 +1,3554 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://client/ui/scenes/mirage_theme.tres" id="1_bwejc"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/blank-rune.png" id="2_mlxwf"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/close.png" id="3_agd0o"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-explosion-rank-1.png" id="4_l8tnd"]
+[ext_resource type="FontFile" path="res://assets/mirage/ui/defaultfont.fnt" id="5_k5s6y"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-elemental-strike-rank-2.png" id="6_qx8p6"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-elemental-strike-rank-3.png" id="7_3hqxw"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-explosion-rank-2.png" id="8_nje7s"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-healing-hands.png" id="9_1ibaa"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-conjure-heavy-death-missile.png" id="10_70fla"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/square-button.png" id="11_e5olh"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/square-button-selection.png" id="12_ekmbq"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-elemental-strike.png" id="13_kf4ar"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-conjure-light-mana-missile.png" id="14_dbkpt"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-mind-games.png" id="15_gvbuk"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-conjure-light-ice-missile.png" id="16_jcoau"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-conjure-light-fire-missile.png" id="17_swr7a"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-elemental-strike-rank-1.png" id="18_g1p4b"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-explosion.png" id="19_udxe5"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-conjure-light-energy-missile.png" id="20_54kdu"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-conjure-light-death-missile.png" id="21_q8vk7"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-conjure-ice-missile.png" id="22_2xkar"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-conjure-fire-missile.png" id="23_rrqbs"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-conjure-energy-missile.png" id="24_w1hqy"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-conjure-mana-missile.png" id="25_n60pl"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spell-conjure-death-missile.png" id="26_wom4v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f0nwv"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.47843137, 0.3764706, 0.627451, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dmxs4"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.16862746, 0.16470589, 0.16470589, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bkhcp"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.20392157, 0.19607843, 0.19607843, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_koh2w"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3137255, 0.23529412, 0.23529412, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4tssk"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.2, 0.14, 0.01, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2sujq"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.34509805, 0.34509805, 0.34509805, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kblgx"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.55, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0.8, 0, 1)
+shadow_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_avcp0"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gm7p1"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.34509805, 0.34509805, 0.34509805, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ewkcw"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.55, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0.8, 0, 1)
+shadow_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_akjod"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_niiqp"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.34509805, 0.34509805, 0.34509805, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ebbax"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.55, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0.8, 0, 1)
+shadow_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_vh4k8"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mdawh"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.34509805, 0.34509805, 0.34509805, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rsjh6"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.55, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0.8, 0, 1)
+shadow_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_hlh4a"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pokuj"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.34509805, 0.34509805, 0.34509805, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hww6"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.55, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0.8, 0, 1)
+shadow_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_pgoik"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2vpk"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.34509805, 0.34509805, 0.34509805, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_07wjt"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.55, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0.8, 0, 1)
+shadow_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_t4do1"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d5hmg"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.34509805, 0.34509805, 0.34509805, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q6lqy"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.55, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0.8, 0, 1)
+shadow_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_bperm"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8vvss"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.34509805, 0.34509805, 0.34509805, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kmh7v"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.55, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0.8, 0, 1)
+shadow_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_lnsf3"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sc6o4"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.05882353, 0.28627452, 0.28627452, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s514a"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0l8tv"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_6pl46"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t8hkq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f308s"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_hhlq6"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3h7vd"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_204tg"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_k6cek"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7i31m"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ajdt0"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_r1urn"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k8eop"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2rebx"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_4mp0e"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4ru6r"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ue25d"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_t2lnv"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fyn1y"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2jvw0"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_87ktx"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o7mtt"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3c0w1"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ksm7c"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5o8o2"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tk45b"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_xs7hf"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qhfhq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_522ld"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_h6u1y"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_msv72"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fmy3t"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_4j0xq"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6viu1"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vexi8"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_axugw"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fkbts"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ji6j"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_su6gh"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_clik0"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_omjke"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_8r8w2"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3opgp"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yxb4l"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_jjjg2"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rnpg6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_br784"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_i14t7"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fiuh7"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_as1kk"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_kv88j"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i7bro"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eyq1p"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_rxuum"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xo1tk"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5myfc"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_lmjfs"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ku44x"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("11_e5olh")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fkooc"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("12_ekmbq")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_1w2l5"]
+font = ExtResource("5_k5s6y")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[node name="SkillsWindow" type="PanelContainer" unique_id=1486712177]
+offset_right = 494.0
+offset_bottom = 542.0
+theme = ExtResource("1_bwejc")
+theme_override_styles/panel = SubResource("StyleBoxFlat_f0nwv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1441962808]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1649057972]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dmxs4")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=1464346397]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=660516468]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_mlxwf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1206789144]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74509805, 0.627451, 1, 1)
+text = "Spellbook"
+
+[node name="Label2" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1687042787]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "/ K"
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=120014395]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1106170564]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_bkhcp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_koh2w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_koh2w")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bkhcp")
+theme_override_styles/focus = SubResource("StyleBoxFlat_bkhcp")
+icon = ExtResource("3_agd0o")
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=441005932]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=539354748]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1622425741]
+layout_mode = 2
+
+[node name="Hotbar" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer" unique_id=824783576]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar" unique_id=1507890780]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4tssk")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer" unique_id=1003855120]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer" unique_id=34538131]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+tooltip_text = "Explosion R1
+\"Eversio Plas\"
+Level 40   100 mana   30.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sujq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2sujq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kblgx")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2sujq")
+theme_override_styles/focus = SubResource("StyleBoxFlat_kblgx")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button" unique_id=306312423]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_filter = 2
+texture = ExtResource("4_l8tnd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button" unique_id=1029866195]
+layout_mode = 0
+offset_right = 52.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button" unique_id=1176314957]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_avcp0")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button" unique_id=2103574932]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+text = "Q"
+label_settings = SubResource("LabelSettings_avcp0")
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer" unique_id=1556844682]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+tooltip_text = "Elemental Strike R2
+\"Incutio Amplius\"
+Level 30   20 mana   4.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_gm7p1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gm7p1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ewkcw")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_gm7p1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ewkcw")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button2" unique_id=1081758910]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_filter = 2
+texture = ExtResource("6_qx8p6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button2" unique_id=207701126]
+layout_mode = 0
+offset_right = 52.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button2" unique_id=409427042]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_akjod")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button2" unique_id=378935080]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+text = "E"
+label_settings = SubResource("LabelSettings_akjod")
+
+[node name="Button3" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer" unique_id=270555476]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+tooltip_text = "Elemental Strike R3
+\"Incutio Magis\"
+Level 45   25 mana   4.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_niiqp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_niiqp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ebbax")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_niiqp")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ebbax")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button3" unique_id=158346742]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_filter = 2
+texture = ExtResource("7_3hqxw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button3" unique_id=708793646]
+layout_mode = 0
+offset_right = 52.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button3" unique_id=1983468102]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_vh4k8")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button3" unique_id=867997002]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+text = "R"
+label_settings = SubResource("LabelSettings_vh4k8")
+
+[node name="Button4" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer" unique_id=2069952440]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+tooltip_text = "Explosion R2
+\"Eversio Praeter\"
+Level 50   125 mana   30.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_mdawh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mdawh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rsjh6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_mdawh")
+theme_override_styles/focus = SubResource("StyleBoxFlat_rsjh6")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button4" unique_id=142731926]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_filter = 2
+texture = ExtResource("8_nje7s")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button4" unique_id=508018198]
+layout_mode = 0
+offset_right = 52.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button4" unique_id=2071140289]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_hlh4a")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button4" unique_id=1612174222]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+text = "F"
+label_settings = SubResource("LabelSettings_hlh4a")
+
+[node name="Button5" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer" unique_id=2137630982]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+tooltip_text = "Heal
+\"Sano\"
+Level 10   75 mana   10.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pokuj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pokuj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2hww6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pokuj")
+theme_override_styles/focus = SubResource("StyleBoxFlat_2hww6")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button5" unique_id=1513696491]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_filter = 2
+texture = ExtResource("9_1ibaa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button5" unique_id=665208349]
+layout_mode = 0
+offset_right = 52.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button5" unique_id=3557328]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_pgoik")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button5" unique_id=1550273209]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+text = "^Q"
+label_settings = SubResource("LabelSettings_pgoik")
+
+[node name="Button6" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer" unique_id=1275128077]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+tooltip_text = "Conjure Heavy Death Missile
+\"Partum Nex Gravis\"
+Level 100   1500 mana   600.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_c2vpk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c2vpk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_07wjt")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_c2vpk")
+theme_override_styles/focus = SubResource("StyleBoxFlat_07wjt")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button6" unique_id=1370864780]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_filter = 2
+texture = ExtResource("10_70fla")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button6" unique_id=1091040724]
+layout_mode = 0
+offset_right = 52.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button6" unique_id=494796089]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_t4do1")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button6" unique_id=508877536]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+text = "^E"
+label_settings = SubResource("LabelSettings_t4do1")
+
+[node name="Button7" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer" unique_id=1515817785]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_d5hmg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_d5hmg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q6lqy")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_d5hmg")
+theme_override_styles/focus = SubResource("StyleBoxFlat_q6lqy")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button7" unique_id=2055275750]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button7" unique_id=1712310321]
+layout_mode = 0
+offset_right = 52.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button7" unique_id=268439797]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_bperm")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button7" unique_id=364744025]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+text = "^R"
+label_settings = SubResource("LabelSettings_bperm")
+
+[node name="Button8" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer" unique_id=1598471252]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_8vvss")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8vvss")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kmh7v")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_8vvss")
+theme_override_styles/focus = SubResource("StyleBoxFlat_kmh7v")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button8" unique_id=592136923]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button8" unique_id=1278023331]
+layout_mode = 0
+offset_right = 52.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button8" unique_id=1731963341]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_lnsf3")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/Hotbar/PanelContainer/HBoxContainer/Button8" unique_id=404642391]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+text = "^F"
+label_settings = SubResource("LabelSettings_lnsf3")
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer" unique_id=698180944]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sc6o4")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer2" unique_id=1881254947]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer2/HBoxContainer" unique_id=504984802]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+text = "Spells"
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer" unique_id=1900643025]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2" unique_id=1943628439]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer" unique_id=1361652808]
+custom_minimum_size = Vector2(460, 380)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer" unique_id=356521315]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=979898185]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer" unique_id=1476574751]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=719287405]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Elemental Strike
+\"Incutio\"
+Level 5   10 mana   4.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_s514a")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_s514a")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0l8tv")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_s514a")
+theme_override_styles/focus = SubResource("StyleBoxTexture_0l8tv")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/HBoxContainer/Button" unique_id=908445585]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("13_kf4ar")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/HBoxContainer/Button" unique_id=964250562]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/HBoxContainer/Button" unique_id=390258376]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_6pl46")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/HBoxContainer/Button" unique_id=2018503434]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_6pl46")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=2061112671]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1723613806]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1920370756]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Elemental Strike"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1367787082]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 5"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1051781325]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1610923540]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "10 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=744748463]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "4.0 seconds"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=124366422]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Hit your target for 25% damage.  \"Incutio\""
+autowrap_mode = 3
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=817874924]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2" unique_id=2007437006]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer" unique_id=1833878850]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Conjure Light Mana Missile
+\"Partum Em Minima\"
+Level 10   100 mana   60.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_t8hkq")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_t8hkq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_f308s")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_t8hkq")
+theme_override_styles/focus = SubResource("StyleBoxTexture_f308s")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer/Button" unique_id=1862776575]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("14_dbkpt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer/Button" unique_id=300771137]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer/Button" unique_id=1092118168]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_hhlq6")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer/Button" unique_id=1166312213]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_hhlq6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer" unique_id=535460338]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer/VBoxContainer" unique_id=1941376283]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=226259595]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Conjure Light Mana Missile"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=445964222]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 10"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer/VBoxContainer" unique_id=1789966773]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1157395303]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "100 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=35573137]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "60.0 seconds"
+
+[node name="Label3" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=16171045]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647, 0, 1)
+text = "+5 Magic Exp"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2/HBoxContainer/VBoxContainer" unique_id=1723712267]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Conjure 3 Light Mana Missile. Consumes 1 blank rune.  \"Partum Em Minima\""
+autowrap_mode = 3
+
+[node name="PanelContainer3" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1405562617]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3" unique_id=990654699]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/HBoxContainer" unique_id=788211697]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Mind Games
+\"Confundo\"
+Level 10   50 mana   15.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_3h7vd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3h7vd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_204tg")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3h7vd")
+theme_override_styles/focus = SubResource("StyleBoxTexture_204tg")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/HBoxContainer/Button" unique_id=951841493]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("15_gvbuk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/HBoxContainer/Button" unique_id=561295681]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/HBoxContainer/Button" unique_id=193571377]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_k6cek")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/HBoxContainer/Button" unique_id=119502440]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_k6cek")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/HBoxContainer" unique_id=1538370801]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer" unique_id=1750908745]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1826651405]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Mind Games"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1071323301]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 10"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer" unique_id=86416858]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1801219066]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "50 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1168383660]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "15.0 seconds"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer" unique_id=1832892819]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Distract your target so it loses interest in you.  \"Confundo\""
+autowrap_mode = 3
+
+[node name="PanelContainer4" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=767995941]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4" unique_id=1588212650]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/HBoxContainer" unique_id=1430981271]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Heal
+\"Sano\"
+Level 10   75 mana   10.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_7i31m")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7i31m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ajdt0")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_7i31m")
+theme_override_styles/focus = SubResource("StyleBoxTexture_ajdt0")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/HBoxContainer/Button" unique_id=1494665408]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("9_1ibaa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/HBoxContainer/Button" unique_id=1216124248]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/HBoxContainer/Button" unique_id=1710890870]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_r1urn")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/HBoxContainer/Button" unique_id=1746445576]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_r1urn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/HBoxContainer" unique_id=2092047026]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer" unique_id=1460619396]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=449234702]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Heal"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1522008634]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 10"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer" unique_id=1811035240]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=75124875]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "75 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1731337991]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "10.0 seconds"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer" unique_id=1753018017]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Heal your target.  \"Sano\""
+autowrap_mode = 3
+
+[node name="PanelContainer5" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1135967647]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5" unique_id=512588819]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer" unique_id=537713684]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Conjure Light Ice Missile
+\"Partum Glacio Minima\"
+Level 15   100 mana   60.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_k8eop")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_k8eop")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2rebx")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_k8eop")
+theme_override_styles/focus = SubResource("StyleBoxTexture_2rebx")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer/Button" unique_id=109279949]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("16_jcoau")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer/Button" unique_id=1633145674]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer/Button" unique_id=1953371046]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_4mp0e")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer/Button" unique_id=304625579]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_4mp0e")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer" unique_id=1811463211]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer/VBoxContainer" unique_id=1230064471]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1644916575]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Conjure Light Ice Missile"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=794595462]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 15"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer/VBoxContainer" unique_id=1549787147]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=405417908]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "100 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=489888305]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "60.0 seconds"
+
+[node name="Label3" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1225385734]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647, 0, 1)
+text = "+5 Magic Exp"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5/HBoxContainer/VBoxContainer" unique_id=799709932]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Conjure 3 Light Ice Missile. Consumes 1 blank rune.  \"Partum Glacio Minima\""
+autowrap_mode = 3
+
+[node name="PanelContainer6" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=700534141]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6" unique_id=69084777]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer" unique_id=1235087119]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Conjure Light Fire Missile
+\"Partum Ignis Minima\"
+Level 20   100 mana   60.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_4ru6r")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4ru6r")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ue25d")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4ru6r")
+theme_override_styles/focus = SubResource("StyleBoxTexture_ue25d")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer/Button" unique_id=1240944673]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("17_swr7a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer/Button" unique_id=2037233609]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer/Button" unique_id=438872528]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_t2lnv")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer/Button" unique_id=861015617]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_t2lnv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer" unique_id=862845598]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer/VBoxContainer" unique_id=667915763]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1391403139]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Conjure Light Fire Missile"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1595314865]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 20"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer/VBoxContainer" unique_id=1052014272]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=2010152830]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "100 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1141404796]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "60.0 seconds"
+
+[node name="Label3" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1131179982]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647, 0, 1)
+text = "+5 Magic Exp"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer6/HBoxContainer/VBoxContainer" unique_id=1342778764]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Conjure 3 Light Fire Missile. Consumes 1 blank rune.  \"Partum Ignis Minima\""
+autowrap_mode = 3
+
+[node name="PanelContainer7" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2138289367]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7" unique_id=1760114662]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7/HBoxContainer" unique_id=1447118742]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Elemental Strike R1
+\"Incutio Potius\"
+Level 20   15 mana   4.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_fyn1y")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fyn1y")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2jvw0")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fyn1y")
+theme_override_styles/focus = SubResource("StyleBoxTexture_2jvw0")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7/HBoxContainer/Button" unique_id=1932881082]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("18_g1p4b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7/HBoxContainer/Button" unique_id=1254535229]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7/HBoxContainer/Button" unique_id=1680423969]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_87ktx")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7/HBoxContainer/Button" unique_id=1054204089]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_87ktx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7/HBoxContainer" unique_id=1466702250]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7/HBoxContainer/VBoxContainer" unique_id=890558497]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=767120672]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Elemental Strike R1"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1349670615]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 20"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7/HBoxContainer/VBoxContainer" unique_id=1395984393]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1338169704]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "15 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1601962709]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "4.0 seconds"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer7/HBoxContainer/VBoxContainer" unique_id=1825005410]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Hit your target for 50% damage.  \"Incutio Potius\""
+autowrap_mode = 3
+
+[node name="PanelContainer8" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1973475945]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8" unique_id=993680683]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8/HBoxContainer" unique_id=1834294069]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Explosion
+\"Eversio\"
+Level 25   75 mana   30.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_o7mtt")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_o7mtt")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3c0w1")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_o7mtt")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3c0w1")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8/HBoxContainer/Button" unique_id=1837493222]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("19_udxe5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8/HBoxContainer/Button" unique_id=946639027]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8/HBoxContainer/Button" unique_id=280191621]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_ksm7c")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8/HBoxContainer/Button" unique_id=1124781877]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_ksm7c")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8/HBoxContainer" unique_id=433722492]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8/HBoxContainer/VBoxContainer" unique_id=601721133]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1411407982]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Explosion"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1249975498]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 25"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8/HBoxContainer/VBoxContainer" unique_id=1508745841]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1862209299]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "75 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1803388758]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "30.0 seconds"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer8/HBoxContainer/VBoxContainer" unique_id=11896157]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Unleash a targeted explosion dealing 100% weapon damage.  \"Eversio\""
+autowrap_mode = 3
+
+[node name="PanelContainer9" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2034515118]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9" unique_id=1177002046]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer" unique_id=1440498235]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Conjure Light Energy Missile
+\"Partum Vis Minima\"
+Level 25   100 mana   60.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_5o8o2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5o8o2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tk45b")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_5o8o2")
+theme_override_styles/focus = SubResource("StyleBoxTexture_tk45b")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer/Button" unique_id=1417441310]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("20_54kdu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer/Button" unique_id=1532905174]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer/Button" unique_id=1810939998]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_xs7hf")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer/Button" unique_id=377271621]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_xs7hf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer" unique_id=254915436]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer/VBoxContainer" unique_id=892596597]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=154243519]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Conjure Light Energy Missile"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1935531321]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 25"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer/VBoxContainer" unique_id=1840276269]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=495123801]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "100 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=429970550]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "60.0 seconds"
+
+[node name="Label3" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=17286258]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647, 0, 1)
+text = "+5 Magic Exp"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer9/HBoxContainer/VBoxContainer" unique_id=459089753]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Conjure 3 Light Energy Missile. Consumes 1 blank rune.  \"Partum Vis Minima\""
+autowrap_mode = 3
+
+[node name="PanelContainer10" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1553884514]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10" unique_id=1188726988]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer" unique_id=1800486901]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Conjure Light Death Missile
+\"Partum Nex Minima\"
+Level 30   400 mana   600.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_qhfhq")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qhfhq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_522ld")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_qhfhq")
+theme_override_styles/focus = SubResource("StyleBoxTexture_522ld")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer/Button" unique_id=107960705]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("21_q8vk7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer/Button" unique_id=2111248708]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer/Button" unique_id=926800785]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_h6u1y")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer/Button" unique_id=56878796]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_h6u1y")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer" unique_id=2019872697]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer/VBoxContainer" unique_id=735810285]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=957995186]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Conjure Light Death Missile"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1725279136]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 30"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer/VBoxContainer" unique_id=1010876541]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=2089263584]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "400 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1063683821]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "600.0 seconds"
+
+[node name="Label3" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=205746195]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647, 0, 1)
+text = "+20 Magic Exp"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer10/HBoxContainer/VBoxContainer" unique_id=1301365354]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Conjure 3 Light Death Missile. Consumes 1 blank rune.  \"Partum Nex Minima\""
+autowrap_mode = 3
+
+[node name="PanelContainer11" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2140858154]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11" unique_id=726286268]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11/HBoxContainer" unique_id=1063802556]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Elemental Strike R2
+\"Incutio Amplius\"
+Level 30   20 mana   4.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_msv72")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_msv72")
+theme_override_styles/hover = SubResource("StyleBoxTexture_fmy3t")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_msv72")
+theme_override_styles/focus = SubResource("StyleBoxTexture_fmy3t")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11/HBoxContainer/Button" unique_id=1979735316]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("6_qx8p6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11/HBoxContainer/Button" unique_id=977597942]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11/HBoxContainer/Button" unique_id=236488916]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_4j0xq")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11/HBoxContainer/Button" unique_id=733832180]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_4j0xq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11/HBoxContainer" unique_id=1592548464]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11/HBoxContainer/VBoxContainer" unique_id=1596362058]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1255628815]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Elemental Strike R2"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1890629147]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 30"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11/HBoxContainer/VBoxContainer" unique_id=485758929]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1513026938]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "20 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1488741153]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "4.0 seconds"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer11/HBoxContainer/VBoxContainer" unique_id=285965487]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Hit your target for 75% damage.  \"Incutio Amplius\""
+autowrap_mode = 3
+
+[node name="PanelContainer12" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1115129559]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12" unique_id=1859809136]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer" unique_id=169134528]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Conjure Ice Missile
+\"Partum Glacio\"
+Level 35   200 mana   60.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_6viu1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6viu1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vexi8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_6viu1")
+theme_override_styles/focus = SubResource("StyleBoxTexture_vexi8")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer/Button" unique_id=2092915636]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("22_2xkar")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer/Button" unique_id=1625300139]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer/Button" unique_id=48169690]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_axugw")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer/Button" unique_id=1940076463]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_axugw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer" unique_id=619114058]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer/VBoxContainer" unique_id=1197069480]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=317637982]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Conjure Ice Missile"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1040989800]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 35"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer/VBoxContainer" unique_id=1343018753]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=506265604]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "200 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1467038585]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "60.0 seconds"
+
+[node name="Label3" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=40664521]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647, 0, 1)
+text = "+10 Magic Exp"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer12/HBoxContainer/VBoxContainer" unique_id=469841964]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Conjure 2 Ice Missile. Consumes 1 blank rune.  \"Partum Glacio\""
+autowrap_mode = 3
+
+[node name="PanelContainer13" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=840650900]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13" unique_id=1482766054]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer" unique_id=200923447]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Conjure Fire Missile
+\"Partum Ignis\"
+Level 40   200 mana   60.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_fkbts")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fkbts")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3ji6j")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fkbts")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3ji6j")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer/Button" unique_id=1746020095]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("23_rrqbs")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer/Button" unique_id=1577811604]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer/Button" unique_id=539025923]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_su6gh")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer/Button" unique_id=436739412]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_su6gh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer" unique_id=281518270]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer/VBoxContainer" unique_id=909513545]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=421254079]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Conjure Fire Missile"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1878189081]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 40"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer/VBoxContainer" unique_id=1771283696]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1283086468]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "200 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=188612412]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "60.0 seconds"
+
+[node name="Label3" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1166538152]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647, 0, 1)
+text = "+10 Magic Exp"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer13/HBoxContainer/VBoxContainer" unique_id=1122212799]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Conjure 2 Fire Missile. Consumes 1 blank rune.  \"Partum Ignis\""
+autowrap_mode = 3
+
+[node name="PanelContainer14" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1262455690]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14" unique_id=1183645722]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14/HBoxContainer" unique_id=711576218]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Explosion R1
+\"Eversio Plas\"
+Level 40   100 mana   30.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_clik0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_clik0")
+theme_override_styles/hover = SubResource("StyleBoxTexture_omjke")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_clik0")
+theme_override_styles/focus = SubResource("StyleBoxTexture_omjke")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14/HBoxContainer/Button" unique_id=1997734118]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("4_l8tnd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14/HBoxContainer/Button" unique_id=1278909363]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14/HBoxContainer/Button" unique_id=2072038053]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_8r8w2")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14/HBoxContainer/Button" unique_id=1737183357]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_8r8w2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14/HBoxContainer" unique_id=1061120267]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14/HBoxContainer/VBoxContainer" unique_id=1769536792]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1585157726]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Explosion R1"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1229549989]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 40"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14/HBoxContainer/VBoxContainer" unique_id=1722024349]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=132347148]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "100 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=842689161]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "30.0 seconds"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer14/HBoxContainer/VBoxContainer" unique_id=437767285]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Unleash a targeted explosion dealing 200% weapon damage.  \"Eversio Plas\""
+autowrap_mode = 3
+
+[node name="PanelContainer15" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=477398228]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15" unique_id=1962518364]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer" unique_id=1975968384]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Conjure Energy Missile
+\"Partum Vis\"
+Level 45   200 mana   60.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_3opgp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3opgp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yxb4l")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3opgp")
+theme_override_styles/focus = SubResource("StyleBoxTexture_yxb4l")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer/Button" unique_id=36356421]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("24_w1hqy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer/Button" unique_id=870294887]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer/Button" unique_id=1455356319]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_jjjg2")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer/Button" unique_id=625078748]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_jjjg2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer" unique_id=1777826826]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer/VBoxContainer" unique_id=788225867]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1518619430]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Conjure Energy Missile"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1074210597]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 45"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer/VBoxContainer" unique_id=976545340]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=438366717]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "200 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=172004664]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "60.0 seconds"
+
+[node name="Label3" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1767862288]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647, 0, 1)
+text = "+10 Magic Exp"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer15/HBoxContainer/VBoxContainer" unique_id=1310540831]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Conjure 2 Energy Missile. Consumes 1 blank rune.  \"Partum Vis\""
+autowrap_mode = 3
+
+[node name="PanelContainer16" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=318388099]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16" unique_id=948530973]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16/HBoxContainer" unique_id=2131072544]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Elemental Strike R3
+\"Incutio Magis\"
+Level 45   25 mana   4.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_rnpg6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rnpg6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_br784")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_rnpg6")
+theme_override_styles/focus = SubResource("StyleBoxTexture_br784")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16/HBoxContainer/Button" unique_id=396420967]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("7_3hqxw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16/HBoxContainer/Button" unique_id=991720680]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16/HBoxContainer/Button" unique_id=2089848738]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_i14t7")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16/HBoxContainer/Button" unique_id=1116481104]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_i14t7")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16/HBoxContainer" unique_id=1562145097]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16/HBoxContainer/VBoxContainer" unique_id=1982343563]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2111385828]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Elemental Strike R3"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=422974385]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 45"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16/HBoxContainer/VBoxContainer" unique_id=745263336]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=855707169]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "25 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1602674964]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "4.0 seconds"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer16/HBoxContainer/VBoxContainer" unique_id=407467077]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Hit your target for 100% damage.  \"Incutio Magis\""
+autowrap_mode = 3
+
+[node name="PanelContainer17" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1620978240]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17" unique_id=1562613643]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer" unique_id=1487774698]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Conjure Mana Missile
+\"Partum Em\"
+Level 50   200 mana   60.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_fiuh7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fiuh7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_as1kk")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fiuh7")
+theme_override_styles/focus = SubResource("StyleBoxTexture_as1kk")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer/Button" unique_id=201436024]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("25_n60pl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer/Button" unique_id=816680100]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer/Button" unique_id=450677144]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_kv88j")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer/Button" unique_id=1019677876]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_kv88j")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer" unique_id=538009873]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer/VBoxContainer" unique_id=921732944]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=623308428]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Conjure Mana Missile"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=903795347]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 50"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer/VBoxContainer" unique_id=280718842]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1538983787]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "200 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1715688357]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "60.0 seconds"
+
+[node name="Label3" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1335135460]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647, 0, 1)
+text = "+10 Magic Exp"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer17/HBoxContainer/VBoxContainer" unique_id=1273055795]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Conjure 2 Mana Missile. Consumes 1 blank rune.  \"Partum Em\""
+autowrap_mode = 3
+
+[node name="PanelContainer18" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1799406611]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18" unique_id=1069147557]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18/HBoxContainer" unique_id=1729426874]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Explosion R2
+\"Eversio Praeter\"
+Level 50   125 mana   30.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_i7bro")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_i7bro")
+theme_override_styles/hover = SubResource("StyleBoxTexture_eyq1p")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_i7bro")
+theme_override_styles/focus = SubResource("StyleBoxTexture_eyq1p")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18/HBoxContainer/Button" unique_id=963698663]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("8_nje7s")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18/HBoxContainer/Button" unique_id=1391921516]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18/HBoxContainer/Button" unique_id=2061572921]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_rxuum")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18/HBoxContainer/Button" unique_id=1799776369]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_rxuum")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18/HBoxContainer" unique_id=1951523551]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18/HBoxContainer/VBoxContainer" unique_id=848778873]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=77555177]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Explosion R2"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=450847274]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 50"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18/HBoxContainer/VBoxContainer" unique_id=1675518810]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=2140228894]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "125 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=974308891]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "30.0 seconds"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer18/HBoxContainer/VBoxContainer" unique_id=659736353]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Unleash a targeted explosion dealing 300% weapon damage.  \"Eversio Praeter\""
+autowrap_mode = 3
+
+[node name="PanelContainer19" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=954377004]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19" unique_id=1588490515]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer" unique_id=1598374176]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Conjure Death Missile
+\"Partum Nex\"
+Level 55   800 mana   600.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_xo1tk")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xo1tk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5myfc")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xo1tk")
+theme_override_styles/focus = SubResource("StyleBoxTexture_5myfc")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer/Button" unique_id=921375023]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("26_wom4v")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer/Button" unique_id=1248583184]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer/Button" unique_id=297952968]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_lmjfs")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer/Button" unique_id=374353501]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_lmjfs")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer" unique_id=809047597]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer/VBoxContainer" unique_id=1093208767]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=202501694]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Conjure Death Missile"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=993125457]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 55"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer/VBoxContainer" unique_id=1910643618]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1238912429]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "800 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=724634539]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "600.0 seconds"
+
+[node name="Label3" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=2093364162]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647, 0, 1)
+text = "+20 Magic Exp"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer19/HBoxContainer/VBoxContainer" unique_id=1405473698]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Conjure 2 Death Missile. Consumes 1 blank rune.  \"Partum Nex\""
+autowrap_mode = 3
+
+[node name="PanelContainer20" type="PanelContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1360257707]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20" unique_id=1967889299]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer" unique_id=438345334]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Conjure Heavy Death Missile
+\"Partum Nex Gravis\"
+Level 100   1500 mana   600.0 seconds"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ku44x")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ku44x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_fkooc")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ku44x")
+theme_override_styles/focus = SubResource("StyleBoxTexture_fkooc")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer/Button" unique_id=1069830737]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("10_70fla")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer/Button" unique_id=71815934]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer/Button" unique_id=1499825558]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_1w2l5")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer/Button" unique_id=1438156174]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_1w2l5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer" unique_id=943146404]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer/VBoxContainer" unique_id=2012017749]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1991459230]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Conjure Heavy Death Missile"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=316499800]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "lvl 100"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer/VBoxContainer" unique_id=1523808196]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=132417778]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "1500 mana"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1078112209]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "600.0 seconds"
+
+[node name="Label3" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=2139398691]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647, 0, 1)
+text = "+20 Magic Exp"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer2/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer20/HBoxContainer/VBoxContainer" unique_id=2143636967]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Conjure 1 Heavy Death Missile. Consumes 1 blank rune.  \"Partum Nex Gravis\""
+autowrap_mode = 3

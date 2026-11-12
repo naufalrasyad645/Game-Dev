@@ -1,0 +1,683 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://client/ui/scenes/mirage_theme.tres" id="1_rwklw"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/login_screen.tscn" id="2_7n45v"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/sign_up_screen.tscn" id="3_f41p1"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/hero_selection_screen.tscn" id="4_lmseq"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/vocation_selection_screen.tscn" id="5_rb86g"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/hero_creation_screen.tscn" id="6_yifks"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/hud.tscn" id="7_wlb01"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/hotbar.tscn" id="8_gyn2u"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/inventory_window.tscn" id="9_puaj1"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/character_window.tscn" id="10_vwsdv"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/stats_window.tscn" id="11_f7m8t"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/skills_window.tscn" id="12_3e471"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/journal_window.tscn" id="13_vka7t"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/appearance_window.tscn" id="14_2rm7e"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/party_window.tscn" id="15_ie4vd"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/settings_window.tscn" id="16_iaday"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/game_screen.tscn" id="17_6q0yo"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/target_window.tscn" id="18_chp3e"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/loot_window.tscn" id="19_1wwvh"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/bank_window.tscn" id="20_563sj"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/dialogue.tscn" id="21_aqqt1"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/tooltip-pane.png" id="22_gg6im"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/shop_window.tscn" id="23_6ikq8"]
+[ext_resource type="PackedScene" path="res://client/ui/scenes/death_panel.tscn" id="24_ynie5"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/translucent-pane.png" id="25_tgby0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42is2"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3882353, 0.5294118, 0.5764706, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a4i5d"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.14509805, 0.6313726, 0.1254902, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x78o7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.28627452, 0.28235295, 0.2784314, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.627451, 0.38039216, 0.34509805, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f0nwv"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.47843137, 0.3764706, 0.627451, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nd0ls"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.6666667, 0.54901963, 0.3137255, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rfrag"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.6901961, 0.3529412, 0.54901963, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_65rgl"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.27450982, 0.50980395, 0.7058824, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xv4j2"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.43137255, 0.43137255, 0.43137255, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ywggk"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5882353, 0.1764706, 0.1764706, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0qho"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5882353, 0.43137255, 0.23529412, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bld0m"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3882353, 0.5294118, 0.5764706, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ttnu8"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("22_gg6im")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rehie"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.72156864, 0.5882353, 0.19607843, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3h5pk"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("25_tgby0")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[node name="UiGallery" type="Control" unique_id=2133004218]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 6400.0
+offset_bottom = 3683.0
+theme = ExtResource("1_rwklw")
+
+[node name="LoginScreenCaption" type="Label" parent="." unique_id=1415766572]
+layout_mode = 0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Login Screen"
+
+[node name="LoginScreen" type="Control" parent="." unique_id=496396507 instance=ExtResource("2_7n45v")]
+clip_contents = true
+anchors_preset = 0
+offset_top = 48.0
+offset_right = 1365.0
+offset_bottom = 816.0
+theme = ExtResource("1_rwklw")
+
+[node name="SignUpScreenCaption" type="Label" parent="." unique_id=570968376]
+layout_mode = 0
+offset_left = 1413.0
+offset_right = 1413.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Sign Up Screen"
+
+[node name="SignUpScreen" type="Control" parent="." unique_id=95710390 instance=ExtResource("3_f41p1")]
+clip_contents = true
+anchors_preset = 0
+offset_left = 1413.0
+offset_top = 48.0
+offset_right = 2778.0
+offset_bottom = 816.0
+theme = ExtResource("1_rwklw")
+
+[node name="HeroSelectionScreenCaption" type="Label" parent="." unique_id=785312740]
+layout_mode = 0
+offset_left = 2826.0
+offset_right = 2826.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Hero Selection Screen"
+
+[node name="HeroSelectionScreen" type="Control" parent="." unique_id=146180881 instance=ExtResource("4_lmseq")]
+clip_contents = true
+anchors_preset = 0
+offset_left = 2826.0
+offset_top = 48.0
+offset_right = 4191.0
+offset_bottom = 816.0
+theme = ExtResource("1_rwklw")
+
+[node name="VocationSelectionScreenCaption" type="Label" parent="." unique_id=1980883894]
+layout_mode = 0
+offset_left = 4239.0
+offset_right = 4239.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Vocation Selection Screen"
+
+[node name="VocationSelectionScreen" type="Control" parent="." unique_id=1540102030 instance=ExtResource("5_rb86g")]
+clip_contents = true
+anchors_preset = 0
+offset_left = 4239.0
+offset_top = 48.0
+offset_right = 5604.0
+offset_bottom = 816.0
+theme = ExtResource("1_rwklw")
+
+[node name="HeroCreationScreenCaption" type="Label" parent="." unique_id=784061025]
+layout_mode = 0
+offset_top = 912.0
+offset_bottom = 912.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Hero Creation Screen"
+
+[node name="HeroCreationScreen" type="Control" parent="." unique_id=2021943374 instance=ExtResource("6_yifks")]
+clip_contents = true
+anchors_preset = 0
+offset_top = 960.0
+offset_right = 1365.0
+offset_bottom = 1728.0
+theme = ExtResource("1_rwklw")
+
+[node name="HudCaption" type="Label" parent="." unique_id=874811002]
+layout_mode = 0
+offset_left = 1413.0
+offset_top = 912.0
+offset_right = 1413.0
+offset_bottom = 912.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Hud"
+
+[node name="MirageHud" type="Control" parent="." unique_id=608931569 instance=ExtResource("7_wlb01")]
+anchors_preset = 0
+offset_left = 1413.0
+offset_top = 960.0
+offset_right = 2778.0
+offset_bottom = 1728.0
+mouse_filter = 2
+theme = ExtResource("1_rwklw")
+
+[node name="HotbarCaption" type="Label" parent="." unique_id=2024263138]
+layout_mode = 0
+offset_left = 2826.0
+offset_top = 912.0
+offset_right = 2826.0
+offset_bottom = 912.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Hotbar"
+
+[node name="Hotbar" type="HBoxContainer" parent="." unique_id=196579427 instance=ExtResource("8_gyn2u")]
+layout_mode = 0
+offset_left = 2826.0
+offset_top = 960.0
+offset_right = 3708.0
+offset_bottom = 1024.0
+mouse_filter = 2
+theme = ExtResource("1_rwklw")
+theme_override_constants/separation = 0
+
+[node name="InventoryWindowCaption" type="Label" parent="." unique_id=10268841]
+layout_mode = 0
+offset_left = 3756.0
+offset_top = 912.0
+offset_right = 3756.0
+offset_bottom = 912.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Inventory Window"
+
+[node name="InventoryWindow" type="PanelContainer" parent="." unique_id=284882553 instance=ExtResource("9_puaj1")]
+layout_mode = 0
+offset_left = 3756.0
+offset_top = 960.0
+offset_right = 4178.0
+offset_bottom = 1268.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxFlat_42is2")
+
+[node name="CharacterWindowCaption" type="Label" parent="." unique_id=763446881]
+layout_mode = 0
+offset_left = 4226.0
+offset_top = 912.0
+offset_right = 4226.0
+offset_bottom = 912.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Character Window"
+
+[node name="CharacterWindow" type="PanelContainer" parent="." unique_id=691428655 instance=ExtResource("10_vwsdv")]
+layout_mode = 0
+offset_left = 4226.0
+offset_top = 960.0
+offset_right = 4414.0
+offset_bottom = 1246.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxFlat_a4i5d")
+
+[node name="StatsWindowCaption" type="Label" parent="." unique_id=2016265838]
+layout_mode = 0
+offset_left = 4544.0
+offset_top = 912.0
+offset_right = 4544.0
+offset_bottom = 912.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Stats Window"
+
+[node name="StatsWindow" type="PanelContainer" parent="." unique_id=134409130 instance=ExtResource("11_f7m8t")]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 0
+offset_left = 4544.0
+offset_top = 960.0
+offset_right = 4844.0
+offset_bottom = 1316.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxFlat_x78o7")
+
+[node name="SkillsWindowCaption" type="Label" parent="." unique_id=978742425]
+layout_mode = 0
+offset_left = 4892.0
+offset_top = 912.0
+offset_right = 4892.0
+offset_bottom = 912.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Skills Window"
+
+[node name="SkillsWindow" type="PanelContainer" parent="." unique_id=1486712177 instance=ExtResource("12_3e471")]
+layout_mode = 0
+offset_left = 4892.0
+offset_top = 960.0
+offset_right = 5386.0
+offset_bottom = 1502.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxFlat_f0nwv")
+
+[node name="JournalWindowCaption" type="Label" parent="." unique_id=929003644]
+layout_mode = 0
+offset_left = 5434.0
+offset_top = 912.0
+offset_right = 5434.0
+offset_bottom = 912.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Journal Window"
+
+[node name="JournalWindow" type="PanelContainer" parent="." unique_id=1939618782 instance=ExtResource("13_vka7t")]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 0
+offset_left = 5434.0
+offset_top = 960.0
+offset_right = 5794.0
+offset_bottom = 2771.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxFlat_nd0ls")
+
+[node name="AppearanceWindowCaption" type="Label" parent="." unique_id=39400125]
+layout_mode = 0
+offset_left = 5842.0
+offset_top = 912.0
+offset_right = 5842.0
+offset_bottom = 912.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Appearance Window"
+
+[node name="AppearanceWindow" type="PanelContainer" parent="." unique_id=636442924 instance=ExtResource("14_2rm7e")]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 0
+offset_left = 5842.0
+offset_top = 960.0
+offset_right = 6182.0
+offset_bottom = 1764.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxFlat_rfrag")
+
+[node name="PartyWindowCaption" type="Label" parent="." unique_id=309814204]
+layout_mode = 0
+offset_top = 2867.0
+offset_bottom = 2867.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Party Window"
+
+[node name="PartyWindow" type="PanelContainer" parent="." unique_id=802778712 instance=ExtResource("15_ie4vd")]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 0
+offset_top = 2915.0
+offset_right = 380.0
+offset_bottom = 3247.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxFlat_65rgl")
+
+[node name="SettingsWindowCaption" type="Label" parent="." unique_id=917439433]
+layout_mode = 0
+offset_left = 428.0
+offset_top = 2867.0
+offset_right = 428.0
+offset_bottom = 2867.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Settings Window"
+
+[node name="SettingsWindow" type="PanelContainer" parent="." unique_id=1156300690 instance=ExtResource("16_iaday")]
+custom_minimum_size = Vector2(404, 0)
+layout_mode = 0
+offset_left = 428.0
+offset_top = 2915.0
+offset_right = 848.0
+offset_bottom = 3439.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxFlat_xv4j2")
+
+[node name="GameScreenCaption" type="Label" parent="." unique_id=1997938176]
+layout_mode = 0
+offset_left = 896.0
+offset_top = 2867.0
+offset_right = 896.0
+offset_bottom = 2867.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Game Screen"
+
+[node name="GameScreen" type="Control" parent="." unique_id=2068542277 instance=ExtResource("17_6q0yo")]
+clip_contents = true
+anchors_preset = 0
+offset_left = 896.0
+offset_top = 2915.0
+offset_right = 2261.0
+offset_bottom = 3683.0
+theme = ExtResource("1_rwklw")
+
+[node name="TargetWindowCaption" type="Label" parent="." unique_id=1291001850]
+layout_mode = 0
+offset_left = 2309.0
+offset_top = 2867.0
+offset_right = 2309.0
+offset_bottom = 2867.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Target Window"
+
+[node name="TargetWindow" type="PanelContainer" parent="." unique_id=1235031539 instance=ExtResource("18_chp3e")]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 0
+offset_left = 2309.0
+offset_top = 2915.0
+offset_right = 2529.0
+offset_bottom = 3225.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ywggk")
+
+[node name="LootWindowCaption" type="Label" parent="." unique_id=789986014]
+layout_mode = 0
+offset_left = 2577.0
+offset_top = 2867.0
+offset_right = 2577.0
+offset_bottom = 2867.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Loot Window"
+
+[node name="LootWindow" type="PanelContainer" parent="." unique_id=1334919963 instance=ExtResource("19_1wwvh")]
+layout_mode = 0
+offset_left = 2577.0
+offset_top = 2915.0
+offset_right = 2821.0
+offset_bottom = 3101.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxFlat_n0qho")
+
+[node name="BankWindowCaption" type="Label" parent="." unique_id=1026238575]
+layout_mode = 0
+offset_left = 2869.0
+offset_top = 2867.0
+offset_right = 2869.0
+offset_bottom = 2867.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Bank Window"
+
+[node name="BankWindow" type="PanelContainer" parent="." unique_id=840505842 instance=ExtResource("20_563sj")]
+layout_mode = 0
+offset_left = 2869.0
+offset_top = 2915.0
+offset_right = 3405.0
+offset_bottom = 3357.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxFlat_bld0m")
+
+[node name="DialogueCaption" type="Label" parent="." unique_id=1973005014]
+layout_mode = 0
+offset_left = 3453.0
+offset_top = 2867.0
+offset_right = 3453.0
+offset_bottom = 2867.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Dialogue"
+
+[node name="Dialogue" type="PanelContainer" parent="." unique_id=1203774171 instance=ExtResource("21_aqqt1")]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 0
+offset_left = 3453.0
+offset_top = 2915.0
+offset_right = 3973.0
+offset_bottom = 3041.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxTexture_ttnu8")
+
+[node name="ShopWindowCaption" type="Label" parent="." unique_id=1434125556]
+layout_mode = 0
+offset_left = 4021.0
+offset_top = 2867.0
+offset_right = 4021.0
+offset_bottom = 2867.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Shop Window"
+
+[node name="ShopWindow" type="PanelContainer" parent="." unique_id=1942842080 instance=ExtResource("23_6ikq8")]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 0
+offset_left = 4021.0
+offset_top = 2915.0
+offset_right = 4405.0
+offset_bottom = 3357.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxFlat_rehie")
+
+[node name="DeathPanelCaption" type="Label" parent="." unique_id=1288561644]
+layout_mode = 0
+offset_left = 4453.0
+offset_top = 2867.0
+offset_right = 4453.0
+offset_bottom = 2867.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "Death Panel"
+
+[node name="DeathPanel" type="PanelContainer" parent="." unique_id=376462744 instance=ExtResource("24_ynie5")]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 0
+offset_left = 4453.0
+offset_top = 2915.0
+offset_right = 4693.0
+offset_bottom = 2999.0
+theme = ExtResource("1_rwklw")
+theme_override_styles/panel = SubResource("StyleBoxTexture_3h5pk")

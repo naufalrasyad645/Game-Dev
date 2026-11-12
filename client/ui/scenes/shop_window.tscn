@@ -1,0 +1,2412 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://client/ui/scenes/mirage_theme.tres" id="1_eb3jx"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/shop.png" id="2_7l3vx"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/close.png" id="3_lghh0"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/square-button.png" id="4_d7qhx"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/square-button-selection.png" id="5_yfs1y"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-12.png" id="6_twtd0"]
+[ext_resource type="FontFile" path="res://assets/mirage/ui/defaultfont.fnt" id="7_bihao"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-2.png" id="8_8sv4v"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-13.png" id="9_ds1vj"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-5.png" id="10_3vg73"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-0.png" id="11_k1e0k"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-4.png" id="12_77m21"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-29.png" id="13_472b1"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-18.png" id="14_xitbv"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-30.png" id="15_256as"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-21.png" id="16_awk0w"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-15.png" id="17_1iww0"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-20.png" id="18_12o7w"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-47.png" id="19_nh20x"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-37.png" id="20_0skf4"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-48.png" id="21_w0drk"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-40.png" id="22_imokc"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-35.png" id="23_0u04j"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-39.png" id="24_u05f4"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/blank-rune.png" id="25_kl507"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rehie"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.72156864, 0.5882353, 0.19607843, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_osn61"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.16862746, 0.16470589, 0.16470589, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjres"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.20392157, 0.19607843, 0.19607843, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srcp3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3137255, 0.23529412, 0.23529412, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uj4gk"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o874s"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_euv34"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c704n"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fefib"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_4qi5i"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a6y1j"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gebtt"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_84if0"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cmunp"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mlgt4"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_47xa2"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6tie8"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rji2k"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_uumqc"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kkxwt"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_syds6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_iyjuw"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cj2e1"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_45uac"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_yid12"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yu6hk"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y2lao"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_lw7i0"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8irlj"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xiyvq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ddlg8"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_brkcd"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g7hgc"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_7ouep"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pw866"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4uhi5"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_r1ukm"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4hst1"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gk5rs"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_8in24"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0u5xi"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gdn6g"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_nm0e7"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a0f6c"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_03pmh"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_xvvx8"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m2btw"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vqrxa"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_wo146"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uyytl"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5rpwc"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_svenf"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dleqf"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_icy2w"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_y6lkq"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4mbon"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_luqw6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_jpwv2"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j7owb"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_d7qhx")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1soba"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_yfs1y")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_tcuke"]
+font = ExtResource("7_bihao")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[node name="ShopWindow" type="PanelContainer" unique_id=1942842080]
+custom_minimum_size = Vector2(380, 0)
+offset_right = 384.0
+offset_bottom = 442.0
+theme = ExtResource("1_eb3jx")
+theme_override_styles/panel = SubResource("StyleBoxFlat_rehie")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=132015142]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1389444434]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_osn61")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=381921757]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=558516978]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_7l3vx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=567974543]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Char"
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1714895141]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=571032315]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_rjres")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_srcp3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_srcp3")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_rjres")
+theme_override_styles/focus = SubResource("StyleBoxFlat_rjres")
+icon = ExtResource("3_lghh0")
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=928259030]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=146874257]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1813845809]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "2515g 1s 26c"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=604598979]
+custom_minimum_size = Vector2(360, 360)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=367276208]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=781914172]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=1416522267]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer" unique_id=1299714747]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=633085597]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Health Vial
+Consumable
+Restores 200 HP
+Weight 1.0  Worth 1s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_uj4gk")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uj4gk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_o874s")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_uj4gk")
+theme_override_styles/focus = SubResource("StyleBoxTexture_o874s")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer/HBoxContainer/Button" unique_id=948329876]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("6_twtd0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer/HBoxContainer/Button" unique_id=365005265]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer/HBoxContainer/Button" unique_id=284174987]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_euv34")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer/HBoxContainer/Button" unique_id=125101109]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_euv34")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=971057917]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1878798238]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Health Vial"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=333078443]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=390524588]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "1s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2054102210]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "50 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=347962727]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=1864738437]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer2" unique_id=1592971799]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer2/HBoxContainer" unique_id=2126526395]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Health Flask
+Consumable
+Restores 350 HP
+Weight 1.5  Worth 2s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_c704n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_c704n")
+theme_override_styles/hover = SubResource("StyleBoxTexture_fefib")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_c704n")
+theme_override_styles/focus = SubResource("StyleBoxTexture_fefib")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer2/HBoxContainer/Button" unique_id=1973681757]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("8_8sv4v")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer2/HBoxContainer/Button" unique_id=84050607]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer2/HBoxContainer/Button" unique_id=1261533874]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_4qi5i")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer2/HBoxContainer/Button" unique_id=1003278833]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_4qi5i")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer2/HBoxContainer" unique_id=2075364316]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer2/HBoxContainer/VBoxContainer" unique_id=1931899158]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Health Flask"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer2/HBoxContainer/VBoxContainer" unique_id=316543907]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer2/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=88598710]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "2s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer2/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1040298694]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "30 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer2/HBoxContainer" unique_id=1252384916]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer3" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=1024342059]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer3" unique_id=1063464072]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer3/HBoxContainer" unique_id=634725098]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Health Bottle
+Consumable
+Restores 500 HP
+Weight 2.0  Worth 4s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_a6y1j")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_a6y1j")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gebtt")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_a6y1j")
+theme_override_styles/focus = SubResource("StyleBoxTexture_gebtt")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer3/HBoxContainer/Button" unique_id=421135253]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("9_ds1vj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer3/HBoxContainer/Button" unique_id=393635365]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer3/HBoxContainer/Button" unique_id=2100414038]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_84if0")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer3/HBoxContainer/Button" unique_id=1835296345]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_84if0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer3/HBoxContainer" unique_id=2082553106]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer" unique_id=1648039584]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Health Bottle"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer" unique_id=321226350]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=838879929]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "4s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer3/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1475179998]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "20 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer3/HBoxContainer" unique_id=1200170340]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer4" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=1202875033]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer4" unique_id=925528606]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer4/HBoxContainer" unique_id=650118127]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Health Flagon
+Consumable
+Restores 750 HP
+Weight 2.5  Worth 8s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_cmunp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cmunp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mlgt4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_cmunp")
+theme_override_styles/focus = SubResource("StyleBoxTexture_mlgt4")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer4/HBoxContainer/Button" unique_id=485404066]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("10_3vg73")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer4/HBoxContainer/Button" unique_id=1011256418]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer4/HBoxContainer/Button" unique_id=1532534023]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_47xa2")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer4/HBoxContainer/Button" unique_id=1735687453]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_47xa2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer4/HBoxContainer" unique_id=1208838828]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer" unique_id=1824437998]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Health Flagon"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer" unique_id=1948260972]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=498140007]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "8s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer4/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1705258565]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "10 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer4/HBoxContainer" unique_id=1894772255]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer5" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=1678120580]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer5" unique_id=766892750]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer5/HBoxContainer" unique_id=241026552]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Health Ewer
+Consumable
+Restores 1000 HP
+Weight 3.0  Worth 12s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_6tie8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6tie8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rji2k")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_6tie8")
+theme_override_styles/focus = SubResource("StyleBoxTexture_rji2k")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer5/HBoxContainer/Button" unique_id=1022942221]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("11_k1e0k")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer5/HBoxContainer/Button" unique_id=238826753]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer5/HBoxContainer/Button" unique_id=357661107]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_uumqc")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer5/HBoxContainer/Button" unique_id=662022693]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_uumqc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer5/HBoxContainer" unique_id=1278521231]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer5/HBoxContainer/VBoxContainer" unique_id=1629902728]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Health Ewer"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer5/HBoxContainer/VBoxContainer" unique_id=1805399552]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer5/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=39569456]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "12s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer5/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=307193444]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "6 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer5/HBoxContainer" unique_id=1766378727]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer6" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=1057204117]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer6" unique_id=1918098946]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer6/HBoxContainer" unique_id=133078280]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Health Amphora
+Consumable
+Restores 1500 HP
+Weight 3.5  Worth 32s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_kkxwt")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_kkxwt")
+theme_override_styles/hover = SubResource("StyleBoxTexture_syds6")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_kkxwt")
+theme_override_styles/focus = SubResource("StyleBoxTexture_syds6")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer6/HBoxContainer/Button" unique_id=1109071406]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("12_77m21")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer6/HBoxContainer/Button" unique_id=300989992]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer6/HBoxContainer/Button" unique_id=427948283]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_iyjuw")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer6/HBoxContainer/Button" unique_id=405677964]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_iyjuw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer6/HBoxContainer" unique_id=655950310]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer6/HBoxContainer/VBoxContainer" unique_id=1400180266]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Health Amphora"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer6/HBoxContainer/VBoxContainer" unique_id=604836288]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer6/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1160223541]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "32s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer6/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2037791051]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "3 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer6/HBoxContainer" unique_id=334108453]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer7" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=578574246]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer7" unique_id=546767946]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer7/HBoxContainer" unique_id=1975869635]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Mana Vial
+Consumable
+Restores 200 mana
+Weight 1.0  Worth 1s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_cj2e1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cj2e1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_45uac")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_cj2e1")
+theme_override_styles/focus = SubResource("StyleBoxTexture_45uac")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer7/HBoxContainer/Button" unique_id=1391881993]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("13_472b1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer7/HBoxContainer/Button" unique_id=1184042597]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer7/HBoxContainer/Button" unique_id=347878016]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_yid12")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer7/HBoxContainer/Button" unique_id=1876802789]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_yid12")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer7/HBoxContainer" unique_id=887484045]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer7/HBoxContainer/VBoxContainer" unique_id=670235912]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Mana Vial"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer7/HBoxContainer/VBoxContainer" unique_id=862182185]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer7/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=162670958]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "1s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer7/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=931452909]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "50 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer7/HBoxContainer" unique_id=97676103]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer8" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=1733727976]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer8" unique_id=124431871]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer8/HBoxContainer" unique_id=849722053]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Mana Flask
+Consumable
+Restores 350 mana
+Weight 1.5  Worth 2s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_yu6hk")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_yu6hk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_y2lao")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yu6hk")
+theme_override_styles/focus = SubResource("StyleBoxTexture_y2lao")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer8/HBoxContainer/Button" unique_id=928965576]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("14_xitbv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer8/HBoxContainer/Button" unique_id=463762298]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer8/HBoxContainer/Button" unique_id=1079744769]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_lw7i0")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer8/HBoxContainer/Button" unique_id=1311024457]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_lw7i0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer8/HBoxContainer" unique_id=1842895954]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer8/HBoxContainer/VBoxContainer" unique_id=182003111]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Mana Flask"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer8/HBoxContainer/VBoxContainer" unique_id=679908425]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer8/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1972752935]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "2s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer8/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=748541705]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "30 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer8/HBoxContainer" unique_id=1644055222]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer9" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=755145856]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer9" unique_id=336452813]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer9/HBoxContainer" unique_id=1492399481]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Mana Bottle
+Consumable
+Restores 500 mana
+Weight 2.0  Worth 4s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_8irlj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8irlj")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xiyvq")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_8irlj")
+theme_override_styles/focus = SubResource("StyleBoxTexture_xiyvq")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer9/HBoxContainer/Button" unique_id=1726571040]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("15_256as")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer9/HBoxContainer/Button" unique_id=1557684426]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer9/HBoxContainer/Button" unique_id=979109640]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_ddlg8")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer9/HBoxContainer/Button" unique_id=1286553773]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_ddlg8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer9/HBoxContainer" unique_id=1093701280]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer9/HBoxContainer/VBoxContainer" unique_id=1731392786]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Mana Bottle"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer9/HBoxContainer/VBoxContainer" unique_id=800099496]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer9/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=513195009]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "4s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer9/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2078160784]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "20 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer9/HBoxContainer" unique_id=1139425326]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer10" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=1993165042]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer10" unique_id=1938235207]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer10/HBoxContainer" unique_id=241758863]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Mana Flagon
+Consumable
+Restores 750 mana
+Weight 2.5  Worth 8s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_brkcd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_brkcd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g7hgc")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_brkcd")
+theme_override_styles/focus = SubResource("StyleBoxTexture_g7hgc")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer10/HBoxContainer/Button" unique_id=2074104140]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("16_awk0w")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer10/HBoxContainer/Button" unique_id=989285294]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer10/HBoxContainer/Button" unique_id=399038479]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_7ouep")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer10/HBoxContainer/Button" unique_id=1543508625]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_7ouep")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer10/HBoxContainer" unique_id=1496784939]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer10/HBoxContainer/VBoxContainer" unique_id=282616058]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Mana Flagon"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer10/HBoxContainer/VBoxContainer" unique_id=110441970]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer10/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1190893954]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "8s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer10/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1596581148]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "10 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer10/HBoxContainer" unique_id=1964335446]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer11" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=95392394]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer11" unique_id=187040528]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer11/HBoxContainer" unique_id=1624239861]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Mana Ewer
+Consumable
+Restores 1000 mana
+Weight 3.0  Worth 12s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_pw866")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pw866")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4uhi5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_pw866")
+theme_override_styles/focus = SubResource("StyleBoxTexture_4uhi5")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer11/HBoxContainer/Button" unique_id=1806063009]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("17_1iww0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer11/HBoxContainer/Button" unique_id=132076608]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer11/HBoxContainer/Button" unique_id=227397221]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_r1ukm")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer11/HBoxContainer/Button" unique_id=2129724994]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_r1ukm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer11/HBoxContainer" unique_id=923121954]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer11/HBoxContainer/VBoxContainer" unique_id=24619268]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Mana Ewer"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer11/HBoxContainer/VBoxContainer" unique_id=1254804995]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer11/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=845515412]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "12s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer11/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=788327850]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "6 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer11/HBoxContainer" unique_id=660244769]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer12" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=326609398]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer12" unique_id=1520561449]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer12/HBoxContainer" unique_id=354349330]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Mana Amphora
+Consumable
+Restores 1500 mana
+Weight 3.5  Worth 32s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_4hst1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4hst1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gk5rs")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4hst1")
+theme_override_styles/focus = SubResource("StyleBoxTexture_gk5rs")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer12/HBoxContainer/Button" unique_id=1585931071]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("18_12o7w")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer12/HBoxContainer/Button" unique_id=517539]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer12/HBoxContainer/Button" unique_id=1939032440]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_8in24")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer12/HBoxContainer/Button" unique_id=639384327]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_8in24")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer12/HBoxContainer" unique_id=442559783]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer12/HBoxContainer/VBoxContainer" unique_id=758197022]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Mana Amphora"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer12/HBoxContainer/VBoxContainer" unique_id=1436887015]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer12/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1196364615]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "32s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer12/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1055511418]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "3 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer12/HBoxContainer" unique_id=1705630836]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer13" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=1322539073]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer13" unique_id=1929599005]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer13/HBoxContainer" unique_id=918338633]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Soul Vial
+Consumable
+Restores 200 HP
+Restores 200 mana
+Weight 1.0  Worth 2s 50c"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_0u5xi")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_0u5xi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gdn6g")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_0u5xi")
+theme_override_styles/focus = SubResource("StyleBoxTexture_gdn6g")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer13/HBoxContainer/Button" unique_id=2020333846]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("19_nh20x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer13/HBoxContainer/Button" unique_id=376938030]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer13/HBoxContainer/Button" unique_id=406420546]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_nm0e7")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer13/HBoxContainer/Button" unique_id=722898702]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_nm0e7")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer13/HBoxContainer" unique_id=230555307]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer13/HBoxContainer/VBoxContainer" unique_id=1460443873]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Soul Vial"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer13/HBoxContainer/VBoxContainer" unique_id=605725788]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer13/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=237790552]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "2s 50c"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer13/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=57842975]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "20 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer13/HBoxContainer" unique_id=1847666876]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer14" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=1663524462]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer14" unique_id=132308097]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer14/HBoxContainer" unique_id=954261915]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Soul Flask
+Consumable
+Restores 350 HP
+Restores 350 mana
+Weight 1.5  Worth 5s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_a0f6c")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_a0f6c")
+theme_override_styles/hover = SubResource("StyleBoxTexture_03pmh")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_a0f6c")
+theme_override_styles/focus = SubResource("StyleBoxTexture_03pmh")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer14/HBoxContainer/Button" unique_id=1305337124]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("20_0skf4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer14/HBoxContainer/Button" unique_id=338374123]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer14/HBoxContainer/Button" unique_id=1063309612]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_xvvx8")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer14/HBoxContainer/Button" unique_id=1840750157]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_xvvx8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer14/HBoxContainer" unique_id=2036629674]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer14/HBoxContainer/VBoxContainer" unique_id=1009445395]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Soul Flask"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer14/HBoxContainer/VBoxContainer" unique_id=1121165780]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer14/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1974683168]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "5s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer14/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1300941348]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "10 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer14/HBoxContainer" unique_id=565203986]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer15" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=557827227]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer15" unique_id=837902038]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer15/HBoxContainer" unique_id=1256467598]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Soul Bottle
+Consumable
+Restores 500 HP
+Restores 500 mana
+Weight 2.0  Worth 10s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_m2btw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_m2btw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vqrxa")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_m2btw")
+theme_override_styles/focus = SubResource("StyleBoxTexture_vqrxa")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer15/HBoxContainer/Button" unique_id=970127332]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("21_w0drk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer15/HBoxContainer/Button" unique_id=19189226]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer15/HBoxContainer/Button" unique_id=210213301]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_wo146")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer15/HBoxContainer/Button" unique_id=1580029983]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_wo146")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer15/HBoxContainer" unique_id=523088891]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer15/HBoxContainer/VBoxContainer" unique_id=685814298]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Soul Bottle"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer15/HBoxContainer/VBoxContainer" unique_id=637026682]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer15/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1129722259]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "10s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer15/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2141661844]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "6 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer15/HBoxContainer" unique_id=1083885360]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer16" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=1244993045]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer16" unique_id=1279079620]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer16/HBoxContainer" unique_id=2022414464]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Soul Flagon
+Consumable
+Restores 750 HP
+Restores 750 mana
+Weight 2.5  Worth 20s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_uyytl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uyytl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5rpwc")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_uyytl")
+theme_override_styles/focus = SubResource("StyleBoxTexture_5rpwc")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer16/HBoxContainer/Button" unique_id=298249445]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("22_imokc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer16/HBoxContainer/Button" unique_id=1691430807]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer16/HBoxContainer/Button" unique_id=1193100255]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_svenf")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer16/HBoxContainer/Button" unique_id=733399782]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_svenf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer16/HBoxContainer" unique_id=60723871]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer16/HBoxContainer/VBoxContainer" unique_id=282894633]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Soul Flagon"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer16/HBoxContainer/VBoxContainer" unique_id=1205688753]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer16/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1496500387]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "20s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer16/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=493496235]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "4 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer16/HBoxContainer" unique_id=150041332]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer17" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=671794979]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer17" unique_id=33404532]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer17/HBoxContainer" unique_id=728112695]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Soul Ewer
+Consumable
+Restores 1000 HP
+Restores 1000 mana
+Weight 3.0  Worth 40s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_dleqf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dleqf")
+theme_override_styles/hover = SubResource("StyleBoxTexture_icy2w")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_dleqf")
+theme_override_styles/focus = SubResource("StyleBoxTexture_icy2w")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer17/HBoxContainer/Button" unique_id=1931578848]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("23_0u04j")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer17/HBoxContainer/Button" unique_id=1419363137]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer17/HBoxContainer/Button" unique_id=1959134679]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_y6lkq")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer17/HBoxContainer/Button" unique_id=560016776]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_y6lkq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer17/HBoxContainer" unique_id=1817775926]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer17/HBoxContainer/VBoxContainer" unique_id=280101518]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Soul Ewer"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer17/HBoxContainer/VBoxContainer" unique_id=1462199692]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer17/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1611147267]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "40s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer17/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=244768399]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "2 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer17/HBoxContainer" unique_id=1409458404]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer18" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=714471464]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer18" unique_id=1349333936]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer18/HBoxContainer" unique_id=2007444415]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Soul Amphora
+Consumable
+Restores 1500 HP
+Restores 1500 mana
+Weight 3.5  Worth 80s"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_4mbon")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4mbon")
+theme_override_styles/hover = SubResource("StyleBoxTexture_luqw6")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4mbon")
+theme_override_styles/focus = SubResource("StyleBoxTexture_luqw6")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer18/HBoxContainer/Button" unique_id=2091683621]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("24_u05f4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer18/HBoxContainer/Button" unique_id=1107775534]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer18/HBoxContainer/Button" unique_id=1770023008]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_jpwv2")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer18/HBoxContainer/Button" unique_id=140342901]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_jpwv2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer18/HBoxContainer" unique_id=1369709500]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer18/HBoxContainer/VBoxContainer" unique_id=1256995676]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Soul Amphora"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer18/HBoxContainer/VBoxContainer" unique_id=708111606]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer18/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1130047606]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "80s"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer18/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=191047850]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "1 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer18/HBoxContainer" unique_id=1125844472]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="PanelContainer19" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=100881328]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer19" unique_id=89287075]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer19/HBoxContainer" unique_id=1860441552]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Blank Rune
+Material
+Weight 0.2  Worth 10c"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_j7owb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_j7owb")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1soba")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_j7owb")
+theme_override_styles/focus = SubResource("StyleBoxTexture_1soba")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer19/HBoxContainer/Button" unique_id=1299823735]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("25_kl507")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer19/HBoxContainer/Button" unique_id=2039087068]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer19/HBoxContainer/Button" unique_id=923818240]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_tcuke")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer19/HBoxContainer/Button" unique_id=1735682327]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_tcuke")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer19/HBoxContainer" unique_id=1811471621]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer19/HBoxContainer/VBoxContainer" unique_id=952617389]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Blank Rune"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer19/HBoxContainer/VBoxContainer" unique_id=2079964705]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer19/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1638609609]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "10c"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer19/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2140368012]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "50 in stock"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/PanelContainer19/HBoxContainer" unique_id=2129272623]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+text = "Buy"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=908960215]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "Repairs: 80s (choose Repair when talking)"

@@ -1,0 +1,547 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://client/ui/scenes/mirage_theme.tres" id="1_dn631"]
+[ext_resource type="Texture2D" path="res://assets/mirage/menu/layer-2-4.png" id="2_qod2c"]
+[ext_resource type="Texture2D" path="res://assets/mirage/menu/layer-3.png" id="3_yetc7"]
+[ext_resource type="Texture2D" path="res://assets/mirage/menu/layer-4.png" id="4_ve836"]
+[ext_resource type="FontFile" path="res://assets/mirage/ui/defaultfont.fnt" id="5_u5vx6"]
+[ext_resource type="Texture2D" path="res://assets/mirage/sprites/sprite-2.png" id="6_2jbmh"]
+[ext_resource type="Texture2D" path="res://assets/mirage/sprites/sprite-0.png" id="7_lit1a"]
+[ext_resource type="Texture2D" path="res://assets/mirage/sprites/sprite-4.png" id="8_pukwr"]
+[ext_resource type="Texture2D" path="res://assets/mirage/sprites/sprite-3.png" id="9_focna"]
+[ext_resource type="Texture2D" path="res://assets/mirage/sprites/sprite-81.png" id="10_t68b3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0dci8"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.16, 0.16, 0.16, 0.86)
+border_color = Color(1, 1, 1, 0)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vlyvh"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.24, 0.25, 0.25, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.10980392, 0.10980392, 0.10980392, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l0eg0"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0.6862745, 0.6862745, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jejr7"]
+atlas = ExtResource("6_2jbmh")
+region = Rect2(54, 0, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u13cc"]
+atlas = ExtResource("7_lit1a")
+region = Rect2(54, 0, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ffg8"]
+atlas = ExtResource("8_pukwr")
+region = Rect2(54, 0, 18, 18)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7unbj"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxvyn"]
+atlas = ExtResource("9_focna")
+region = Rect2(54, 0, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mt8c4"]
+atlas = ExtResource("7_lit1a")
+region = Rect2(54, 0, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bk7ln"]
+atlas = ExtResource("10_t68b3")
+region = Rect2(54, 0, 18, 18)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6vpp"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r6eca"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.16, 0.16, 0.16, 0.86)
+border_color = Color(1, 1, 1, 0)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mncmp"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6264706, 0.6264706, 0.6264706, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fj1u1"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.4266667, 0.4266667, 0.4266667, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6264706, 0.6264706, 0.6264706, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fyulm"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.5617255, 0.5617255, 0.5617255, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.67627454, 0.67627454, 0.67627454, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7nb7w"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.14117648, 0.54901963, 0.14117648, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35588235, 0.66176474, 0.35588235, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5hyq4"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.12000001, 0.4666667, 0.12000001, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35588235, 0.66176474, 0.35588235, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2glx"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2442353, 0.60313725, 0.2442353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4417647, 0.70686275, 0.4417647, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="HeroSelectionScreen" type="Control" unique_id=146180881]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1365.0
+offset_bottom = 768.0
+theme = ExtResource("1_dn631")
+
+[node name="Background" type="Control" parent="." unique_id=482783623]
+anchors_preset = 0
+offset_right = 682.5
+offset_bottom = 384.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="Sky" type="ColorRect" parent="Background" unique_id=1750464339]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.31, 0.55, 0.67, 1)
+
+[node name="Landscape" type="TextureRect" parent="Background" unique_id=1468588786]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_qod2c")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Cliff" type="TextureRect" parent="Background" unique_id=1082515149]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_yetc7")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Foreground" type="TextureRect" parent="Background" unique_id=1805644035]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_ve836")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="Background" unique_id=1743651415]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.12)
+
+[node name="Screens" type="Control" parent="." unique_id=1776107442]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Screens" unique_id=1599802510]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="Screens/VBoxContainer" unique_id=1981863634]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0dci8")
+
+[node name="Label" type="Label" parent="Screens/VBoxContainer/PanelContainer" unique_id=753873321]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("5_u5vx6")
+theme_override_font_sizes/font_size = 24
+text = "Hero Selection"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="Screens/VBoxContainer" unique_id=252037441]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Screens/VBoxContainer/CenterContainer" unique_id=1954793830]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer" unique_id=303017951]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlyvh")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer" unique_id=762322451]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PanelContainer" type="PanelContainer" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1362527117]
+custom_minimum_size = Vector2(200, 230)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_l0eg0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer" unique_id=228016141]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1963762722]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647, 0, 1)
+theme_override_fonts/font = ExtResource("5_u5vx6")
+theme_override_font_sizes/font_size = 20
+text = "Vijaypal Singh Brara"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=740515008]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer/VBoxContainer/CenterContainer" unique_id=2003638132]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer/VBoxContainer/CenterContainer/Control" unique_id=2143122063]
+modulate = Color(0.37254903, 0.37254903, 0.37254903, 1)
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_jejr7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer/VBoxContainer/CenterContainer/Control" unique_id=1969957842]
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_u13cc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer/VBoxContainer/CenterContainer/Control" unique_id=21253341]
+modulate = Color(0.7058824, 0.42352942, 0.015686275, 1)
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_1ffg8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1135449875]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_u5vx6")
+theme_override_font_sizes/font_size = 20
+text = "Level 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=674630740]
+custom_minimum_size = Vector2(200, 230)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7unbj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer2" unique_id=2134437182]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer2/VBoxContainer" unique_id=1776845611]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.412, 0.706, 1)
+theme_override_fonts/font = ExtResource("5_u5vx6")
+theme_override_font_sizes/font_size = 20
+text = "Maria Alfrida Manek"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer2/VBoxContainer" unique_id=222735752]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer2/VBoxContainer/CenterContainer" unique_id=1620963956]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer2/VBoxContainer/CenterContainer/Control" unique_id=1568878094]
+modulate = Color(0.02745098, 0.7647059, 0.18431373, 1)
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_kxvyn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer2/VBoxContainer/CenterContainer/Control" unique_id=409947700]
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_mt8c4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer2/VBoxContainer/CenterContainer/Control" unique_id=865924619]
+modulate = Color(0.7058824, 0.42352942, 0.015686275, 1)
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_bk7ln")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer2/VBoxContainer" unique_id=995394479]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_u5vx6")
+theme_override_font_sizes/font_size = 20
+text = "Level 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer3" type="PanelContainer" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1513120026]
+custom_minimum_size = Vector2(200, 230)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s6vpp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer3" unique_id=370951626]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer/PanelContainer/HBoxContainer/PanelContainer3/VBoxContainer" unique_id=2113236990]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_u5vx6")
+theme_override_font_sizes/font_size = 22
+text = "Create Character"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Screens/VBoxContainer/CenterContainer/VBoxContainer" unique_id=380735261]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_u5vx6")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="Screens/VBoxContainer" unique_id=858138020]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r6eca")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Screens/VBoxContainer/PanelContainer2" unique_id=624357112]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Screens/VBoxContainer/PanelContainer2/HBoxContainer" unique_id=1666957207]
+custom_minimum_size = Vector2(180, 60)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_u5vx6")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_mncmp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fj1u1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fyulm")
+text = "Logout"
+
+[node name="Control" type="Control" parent="Screens/VBoxContainer/PanelContainer2/HBoxContainer" unique_id=1061924990]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button2" type="Button" parent="Screens/VBoxContainer/PanelContainer2/HBoxContainer" unique_id=1748465786]
+custom_minimum_size = Vector2(180, 60)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_u5vx6")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_7nb7w")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5hyq4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_r2glx")
+text = "Enter Realm"

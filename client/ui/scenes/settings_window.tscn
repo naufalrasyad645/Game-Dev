@@ -1,0 +1,618 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://client/ui/scenes/mirage_theme.tres" id="1_klqo4"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/check-on.png" id="2_jldnp"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/close.png" id="3_awi4l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xv4j2"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.43137255, 0.43137255, 0.43137255, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5o4mh"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.16862746, 0.16470589, 0.16470589, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0cvnb"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.20392157, 0.19607843, 0.19607843, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sgl6l"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3137255, 0.23529412, 0.23529412, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_axtgy"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.05882353, 0.28627452, 0.28627452, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3h71o"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.05882353, 0.28627452, 0.28627452, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tq2sk"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.05882353, 0.28627452, 0.28627452, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ewkqj"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.05882353, 0.28627452, 0.28627452, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ls8mj"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.05882353, 0.28627452, 0.28627452, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aomcf"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.05882353, 0.28627452, 0.28627452, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[node name="SettingsWindow" type="PanelContainer" unique_id=1156300690]
+custom_minimum_size = Vector2(404, 0)
+offset_right = 420.0
+offset_bottom = 524.0
+theme = ExtResource("1_klqo4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_xv4j2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2031297941]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=644675786]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5o4mh")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=1290974014]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1531494812]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_jldnp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1713679232]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "Settings"
+
+[node name="Label2" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1964154699]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "/ Esc"
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=520807539]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=835214306]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_0cvnb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sgl6l")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sgl6l")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_0cvnb")
+theme_override_styles/focus = SubResource("StyleBoxFlat_0cvnb")
+icon = ExtResource("3_awi4l")
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1560820254]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=959524357]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1764372922]
+custom_minimum_size = Vector2(380, 430)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=2127148810]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1396533067]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_axtgy")
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer" unique_id=446276347]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+text = "Video"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2104304155]
+custom_minimum_size = Vector2(364, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "The camera can be zoomed out to show more of the game world - this has a performance impact, especially on older devices. In addition, the lighting quality can be reduced to increase performance on old devices."
+autowrap_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=146394358]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1522626414]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Camera Zoom"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=1828377007]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+selected = 3
+item_count = 5
+popup/item_0/text = "Default"
+popup/item_0/id = 0
+popup/item_1/text = "-1"
+popup/item_1/id = 1
+popup/item_2/text = "-2"
+popup/item_2/id = 2
+popup/item_3/text = "-3"
+popup/item_3/id = 3
+popup/item_4/text = "-4"
+popup/item_4/id = 4
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=530661736]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2" unique_id=777877454]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Lighting"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2" unique_id=2128204864]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+selected = 0
+item_count = 8
+popup/item_0/text = "Highest Quality"
+popup/item_0/id = 0
+popup/item_1/text = "High Quality"
+popup/item_1/id = 1
+popup/item_2/text = "Medium Quality"
+popup/item_2/id = 2
+popup/item_3/text = "Low Quality"
+popup/item_3/id = 3
+popup/item_4/text = "Very Low Quality"
+popup/item_4/id = 4
+popup/item_5/text = "Nokia 3310 Quality"
+popup/item_5/id = 5
+popup/item_6/text = "Toaster Quality"
+popup/item_6/id = 6
+popup/item_7/text = "Give Up :("
+popup/item_7/id = 7
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1928072012]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer3" unique_id=1299984884]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Fullscreen"
+
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer3" unique_id=1169797875]
+layout_mode = 2
+focus_mode = 0
+button_pressed = true
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1387763395]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3h71o")
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer2" unique_id=550202701]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+text = "Nameplates"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=478016178]
+custom_minimum_size = Vector2(364, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "This is the name and health bar that appear over the heads of players and creatures in the game world."
+autowrap_mode = 3
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1177269946]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer4" unique_id=1762409693]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Show names for"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer4" unique_id=878584053]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+selected = 0
+item_count = 3
+popup/item_0/text = "Everyone"
+popup/item_0/id = 0
+popup/item_1/text = "Current Target"
+popup/item_1/id = 1
+popup/item_2/text = "Monsters and Target"
+popup/item_2/id = 2
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2146396017]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer5" unique_id=534780077]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Show health bars for"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer5" unique_id=1639737662]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+selected = 0
+item_count = 3
+popup/item_0/text = "Everyone"
+popup/item_0/id = 0
+popup/item_1/text = "Current Target"
+popup/item_1/id = 1
+popup/item_2/text = "Injured Creatures"
+popup/item_2/id = 2
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2020793035]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer6" unique_id=202302931]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Health bar size"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer6" unique_id=877451041]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+selected = 3
+item_count = 6
+popup/item_0/text = "Biggerer"
+popup/item_0/id = 0
+popup/item_1/text = "Bigger"
+popup/item_1/id = 1
+popup/item_2/text = "Big"
+popup/item_2/id = 2
+popup/item_3/text = "Standard"
+popup/item_3/id = 3
+popup/item_4/text = "Small"
+popup/item_4/id = 4
+popup/item_5/text = "Tiny"
+popup/item_5/id = 5
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=303384284]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer7" unique_id=1887812300]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Show my name"
+
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer7" unique_id=2109096442]
+layout_mode = 2
+focus_mode = 0
+
+[node name="HBoxContainer8" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=508368626]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer8" unique_id=379142286]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Show my HP bar"
+
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer8" unique_id=2136928370]
+layout_mode = 2
+focus_mode = 0
+
+[node name="PanelContainer3" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2144792821]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tq2sk")
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer3" unique_id=1205907134]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+text = "Chat"
+
+[node name="Label3" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=48623164]
+custom_minimum_size = Vector2(364, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "These settings will affect the behaviour of the chatrooms."
+autowrap_mode = 3
+
+[node name="HBoxContainer9" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1072675424]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer9" unique_id=366394347]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Show player levels"
+
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer9" unique_id=1793668826]
+layout_mode = 2
+focus_mode = 0
+button_pressed = true
+
+[node name="PanelContainer4" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=702655571]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ewkqj")
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer4" unique_id=1384366861]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+text = "HUD Text"
+
+[node name="Label4" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=197670134]
+custom_minimum_size = Vector2(364, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "This is text that appears in the game world, like names, sounds, experience points or damage numbers. On very old devices, showing only your own damage can improve performance."
+autowrap_mode = 3
+
+[node name="HBoxContainer10" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=595940837]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer10" unique_id=828390880]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Font scale"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer10" unique_id=968191697]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+selected = 0
+item_count = 4
+popup/item_0/text = "1"
+popup/item_0/id = 0
+popup/item_1/text = "2"
+popup/item_1/id = 1
+popup/item_2/text = "3"
+popup/item_2/id = 2
+popup/item_3/text = "4"
+popup/item_3/id = 3
+
+[node name="HBoxContainer11" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=135921938]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer11" unique_id=60391790]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Show local messages"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer11" unique_id=67803413]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+selected = 1
+item_count = 4
+popup/item_0/text = "Off"
+popup/item_0/id = 0
+popup/item_1/text = "Class coloured names"
+popup/item_1/id = 1
+popup/item_2/text = "Neutral names"
+popup/item_2/id = 2
+popup/item_3/text = "All yellow"
+popup/item_3/id = 3
+
+[node name="HBoxContainer12" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1167558192]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer12" unique_id=269581460]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Show damage for"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer12" unique_id=284404920]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+selected = 0
+item_count = 2
+popup/item_0/text = "Everyone"
+popup/item_0/id = 0
+popup/item_1/text = "Only You"
+popup/item_1/id = 1
+
+[node name="HBoxContainer13" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1203437643]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer13" unique_id=1989031146]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Show noises for"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer13" unique_id=1923743048]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+selected = 0
+item_count = 2
+popup/item_0/text = "Everyone"
+popup/item_0/id = 0
+popup/item_1/text = "Only You"
+popup/item_1/id = 1
+
+[node name="PanelContainer5" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1018099337]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ls8mj")
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/PanelContainer5" unique_id=1140070635]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+text = "User Interface"
+
+[node name="Label5" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=956002220]
+custom_minimum_size = Vector2(364, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "These settings will affect the appearance of the UI, but should not impact performance."
+autowrap_mode = 3
+
+[node name="HBoxContainer14" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=228896547]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer14" unique_id=1078415086]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Spell hotkeys layout"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer14" unique_id=54927666]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+selected = 0
+item_count = 2
+popup/item_0/text = "Q, E, R"
+popup/item_0/id = 0
+popup/item_1/text = "F1, F2, F3"
+popup/item_1/id = 1
+
+[node name="HBoxContainer15" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1906973292]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer15" unique_id=10298701]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "Show vitals labels"
+
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer15" unique_id=1528072789]
+layout_mode = 2
+focus_mode = 0
+button_pressed = true
+
+[node name="HBoxContainer16" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=333052321]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer16" unique_id=942459144]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9411765, 0.4627451, 1)
+text = "UI scale"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer16" unique_id=206230232]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+selected = 0
+item_count = 5
+popup/item_0/text = "100%"
+popup/item_0/id = 0
+popup/item_1/text = "125%"
+popup/item_1/id = 1
+popup/item_2/text = "150%"
+popup/item_2/id = 2
+popup/item_3/text = "175%"
+popup/item_3/id = 3
+popup/item_4/text = "200%"
+popup/item_4/id = 4
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer" unique_id=629761056]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aomcf")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer2" unique_id=1819731546]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/PanelContainer2/HBoxContainer" unique_id=1055659598]
+layout_mode = 2
+focus_mode = 0
+text = "Logout"

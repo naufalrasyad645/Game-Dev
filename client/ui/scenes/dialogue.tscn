@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://client/ui/scenes/mirage_theme.tres" id="1_6oolj"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/tooltip-pane.png" id="2_8nuu0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ttnu8"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("2_8nuu0")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[node name="Dialogue" type="PanelContainer" unique_id=1203774171]
+custom_minimum_size = Vector2(520, 0)
+offset_right = 520.0
+offset_bottom = 126.0
+theme = ExtResource("1_6oolj")
+theme_override_styles/panel = SubResource("StyleBoxTexture_ttnu8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2009537568]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1736478634]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=648907317]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Char"
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=891743539]
+layout_mode = 2
+focus_mode = 0
+text = "x"
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1593829180]
+custom_minimum_size = Vector2(496, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Health, mana and soul potions, and blank runes for your conjuring."
+autowrap_mode = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=616160314]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=878385456]
+layout_mode = 2
+focus_mode = 0
+text = "Browse wares"
+
+[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1440670968]
+layout_mode = 2
+focus_mode = 0
+text = "Goodbye"

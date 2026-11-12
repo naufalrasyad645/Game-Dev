@@ -1,0 +1,366 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://client/ui/scenes/mirage_theme.tres" id="1_3wxf5"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/loot.png" id="2_ih5df"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/close.png" id="3_m17e2"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/square-button-selection.png" id="4_0henb"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/square-button.png" id="5_llww5"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/food-0.png" id="6_l7v85"]
+[ext_resource type="FontFile" path="res://assets/mirage/ui/defaultfont.fnt" id="7_2kc7f"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/material-29.png" id="8_ttnq2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0qho"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5882353, 0.43137255, 0.23529412, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jrd7n"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.16862746, 0.16470589, 0.16470589, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mka62"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.20392157, 0.19607843, 0.19607843, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ub4c1"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3137255, 0.23529412, 0.23529412, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_satpr"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_0henb")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4bjj3"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_0henb")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uedor"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_llww5")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_5kpso"]
+font = ExtResource("7_2kc7f")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_noola"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_0henb")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0oteg"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_0henb")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j2oom"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_llww5")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_3gxy2"]
+font = ExtResource("7_2kc7f")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nqm6q"]
+bg_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sq04m"]
+bg_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_35v3f"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.16862746, 0.16470589, 0.16470589, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[node name="LootWindow" type="PanelContainer" unique_id=1334919963]
+offset_right = 244.0
+offset_bottom = 186.0
+theme = ExtResource("1_3wxf5")
+theme_override_styles/panel = SubResource("StyleBoxFlat_n0qho")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=116673323]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1751386562]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jrd7n")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=574722499]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=2027161927]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_ih5df")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1921752221]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Loot"
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=157706546]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1775399190]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_mka62")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ub4c1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ub4c1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_mka62")
+theme_override_styles/focus = SubResource("StyleBoxFlat_mka62")
+icon = ExtResource("3_m17e2")
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=777588832]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=505869655]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1067950769]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer" unique_id=547177589]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/HBoxContainer" unique_id=1782465900]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Apple
+Food
+Nourishment +2
+Weight 0.9  Worth 25c"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_satpr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_satpr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4bjj3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_uedor")
+theme_override_styles/focus = SubResource("StyleBoxTexture_4bjj3")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/HBoxContainer/Button" unique_id=1515258646]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("6_l7v85")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/HBoxContainer/Button" unique_id=1120296094]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/HBoxContainer/Button" unique_id=642798779]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "3"
+label_settings = SubResource("LabelSettings_5kpso")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/HBoxContainer/Button" unique_id=1555979907]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_5kpso")
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/HBoxContainer" unique_id=1151657250]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Troll Fur
+Material
+Weight 2.0  Worth 5c"
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_noola")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_noola")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0oteg")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_j2oom")
+theme_override_styles/focus = SubResource("StyleBoxTexture_0oteg")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/HBoxContainer/Button2" unique_id=256479371]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("8_ttnq2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/HBoxContainer/Button2" unique_id=819961026]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/HBoxContainer/Button2" unique_id=949911451]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "2"
+label_settings = SubResource("LabelSettings_3gxy2")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/CenterContainer/HBoxContainer/Button2" unique_id=1232093282]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_3gxy2")
+
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1815970648]
+custom_minimum_size = Vector2(220, 10)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_nqm6q")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sq04m")
+max_value = 3200.0
+value = 1340.4
+show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=117891207]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "1340.4 / 3200 cap"
+horizontal_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer" unique_id=1735391976]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_35v3f")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer2" unique_id=1176448044]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Button" type="Button" parent="VBoxContainer/PanelContainer2/HBoxContainer" unique_id=1031167941]
+layout_mode = 2
+focus_mode = 0
+text = "Close"
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer2/HBoxContainer" unique_id=890218568]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button2" type="Button" parent="VBoxContainer/PanelContainer2/HBoxContainer" unique_id=934584595]
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+text = "Take Selected"

@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://client/ui/scenes/mirage_theme.tres" id="1_t3vc6"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/translucent-pane.png" id="2_snug4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3h5pk"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_snug4")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[node name="DeathPanel" type="PanelContainer" unique_id=376462744]
+custom_minimum_size = Vector2(240, 0)
+offset_right = 240.0
+offset_bottom = 84.0
+theme = ExtResource("1_t3vc6")
+theme_override_styles/panel = SubResource("StyleBoxTexture_3h5pk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=266650030]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1327483452]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "You are dead."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=489914020]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/CenterContainer" unique_id=1139638004]
+layout_mode = 2
+focus_mode = 0
+text = "Respawn"

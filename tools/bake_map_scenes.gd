@@ -3,6 +3,7 @@ extends Node
 ## Tile tiap scene mulai dari (0,0); posisi dunianya ada di maps/index.json.
 ## Run: godot --headless --path . res://tools/bake_map_scenes.tscn
 ## Setelah ini scene map yang jadi sumber; jalankan ulang = edit di editor tertimpa.
+## Lalu jalankan tools/bake_world_atlas.tscn supaya maps/world_atlas.tscn ikut diperbarui.
 
 const OUT_DIR := "res://maps/"
 const TILESET_PATH := World.ART_DIR + "tiles.tres"

@@ -1,0 +1,1288 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://maps/_rest_start_0.tscn" id="1_jdoqi"]
+[ext_resource type="FontFile" path="res://assets/mirage/ui/defaultfont.fnt" id="2_vhsn7"]
+[ext_resource type="PackedScene" path="res://maps/bastion_of_lost_souls.tscn" id="3_gvgf0"]
+[ext_resource type="PackedScene" path="res://maps/bastion_of_lost_souls_west.tscn" id="4_84km6"]
+[ext_resource type="PackedScene" path="res://maps/braconis.tscn" id="5_munf7"]
+[ext_resource type="PackedScene" path="res://maps/carlislian_fields.tscn" id="6_qphav"]
+[ext_resource type="PackedScene" path="res://maps/castle_wolverton.tscn" id="7_cmbrb"]
+[ext_resource type="PackedScene" path="res://maps/cyclopian_lands.tscn" id="8_u1wxh"]
+[ext_resource type="PackedScene" path="res://maps/emberton.tscn" id="9_yr2n8"]
+[ext_resource type="PackedScene" path="res://maps/farthing_wood.tscn" id="10_i08cm"]
+[ext_resource type="PackedScene" path="res://maps/ghostlands.tscn" id="11_7gtxb"]
+[ext_resource type="PackedScene" path="res://maps/gilead.tscn" id="12_xsnwy"]
+[ext_resource type="PackedScene" path="res://maps/hidden_grove.tscn" id="13_n3nfs"]
+[ext_resource type="PackedScene" path="res://maps/isle_of_conquest.tscn" id="14_indfv"]
+[ext_resource type="PackedScene" path="res://maps/jericho.tscn" id="15_lvetr"]
+[ext_resource type="PackedScene" path="res://maps/journeys_dawn.tscn" id="16_nflc5"]
+[ext_resource type="PackedScene" path="res://maps/kilrathi_wilds.tscn" id="17_i5m6h"]
+[ext_resource type="PackedScene" path="res://maps/kings_end.tscn" id="18_wwsd0"]
+[ext_resource type="PackedScene" path="res://maps/lorule_fortress.tscn" id="19_uxk5b"]
+[ext_resource type="PackedScene" path="res://maps/lowlands.tscn" id="20_snk5h"]
+[ext_resource type="PackedScene" path="res://maps/mossy_shelf.tscn" id="21_vhwfa"]
+[ext_resource type="PackedScene" path="res://maps/mossy_shelf_east.tscn" id="22_nqxgk"]
+[ext_resource type="PackedScene" path="res://maps/orcish_lands.tscn" id="23_pu1ha"]
+[ext_resource type="PackedScene" path="res://maps/trollbane.tscn" id="24_3geqe"]
+[ext_resource type="PackedScene" path="res://maps/widows_plateau.tscn" id="25_oa8f0"]
+[ext_resource type="PackedScene" path="res://maps/_rest_start_1.tscn" id="26_qjjqe"]
+[ext_resource type="PackedScene" path="res://maps/carlislian_b1.tscn" id="27_nu5w8"]
+[ext_resource type="PackedScene" path="res://maps/creeping_caverns.tscn" id="28_wdb8a"]
+[ext_resource type="PackedScene" path="res://maps/cuddle_corner.tscn" id="29_we00k"]
+[ext_resource type="PackedScene" path="res://maps/cyclopian_b1.tscn" id="30_l3ins"]
+[ext_resource type="PackedScene" path="res://maps/emberton_sewers.tscn" id="31_si6yv"]
+[ext_resource type="PackedScene" path="res://maps/ghostlands_b1.tscn" id="32_mc53t"]
+[ext_resource type="PackedScene" path="res://maps/giants_deep_passage.tscn" id="33_40e87"]
+[ext_resource type="PackedScene" path="res://maps/kings_end_b1.tscn" id="34_5fcdl"]
+[ext_resource type="PackedScene" path="res://maps/lowland_mines.tscn" id="35_4s4uk"]
+[ext_resource type="PackedScene" path="res://maps/outlaw_hideout_b1.tscn" id="36_ctx27"]
+[ext_resource type="PackedScene" path="res://maps/skittering_tunnel.tscn" id="37_bw8nh"]
+[ext_resource type="PackedScene" path="res://maps/trollbane_b1.tscn" id="38_15n5x"]
+[ext_resource type="PackedScene" path="res://maps/widows_plateau_b1.tscn" id="39_f3q1p"]
+[ext_resource type="PackedScene" path="res://maps/wolverton_b1.tscn" id="40_y5nsf"]
+[ext_resource type="PackedScene" path="res://maps/_rest_start_2.tscn" id="41_hnsp8"]
+[ext_resource type="PackedScene" path="res://maps/caverns_of_spite_b2.tscn" id="42_54u01"]
+[ext_resource type="PackedScene" path="res://maps/forgotten_temple.tscn" id="43_dvlko"]
+[ext_resource type="PackedScene" path="res://maps/ghostlands_b2.tscn" id="44_tlp3j"]
+[ext_resource type="PackedScene" path="res://maps/giants_deep.tscn" id="45_m5exh"]
+[ext_resource type="PackedScene" path="res://maps/halls_of_sorrow_b2.tscn" id="46_7yvcb"]
+[ext_resource type="PackedScene" path="res://maps/kings_end_b2.tscn" id="47_qoqrw"]
+[ext_resource type="PackedScene" path="res://maps/mordreds_lair.tscn" id="48_q7li4"]
+[ext_resource type="PackedScene" path="res://maps/outlaw_hideout_b2.tscn" id="49_873lu"]
+[ext_resource type="PackedScene" path="res://maps/the_underworld.tscn" id="50_pxao4"]
+[ext_resource type="PackedScene" path="res://maps/wolverton_b2.tscn" id="51_xr6qc"]
+[ext_resource type="PackedScene" path="res://maps/_rest_underworld_3.tscn" id="52_7ytue"]
+[ext_resource type="PackedScene" path="res://maps/burning_cauldron.tscn" id="53_jfc8x"]
+[ext_resource type="PackedScene" path="res://maps/caverns_of_spite_b3.tscn" id="54_feveo"]
+[ext_resource type="PackedScene" path="res://maps/ghostlands_b3.tscn" id="55_xqfqn"]
+[ext_resource type="PackedScene" path="res://maps/halls_of_sorrow_b3.tscn" id="56_rk772"]
+[ext_resource type="PackedScene" path="res://maps/kolasi.tscn" id="57_ccxg5"]
+[ext_resource type="PackedScene" path="res://maps/pit_of_suffering.tscn" id="58_vp3d2"]
+[ext_resource type="PackedScene" path="res://maps/stifling_outskirts.tscn" id="59_fooyg"]
+[ext_resource type="PackedScene" path="res://maps/tartarus.tscn" id="60_x7rc6"]
+[ext_resource type="PackedScene" path="res://maps/the_underworld_b3.tscn" id="61_rce0d"]
+[ext_resource type="PackedScene" path="res://maps/_rest_abyss_4.tscn" id="62_thydx"]
+[ext_resource type="PackedScene" path="res://maps/gates_of_asterion.tscn" id="63_0ueof"]
+[ext_resource type="PackedScene" path="res://maps/khazads_pass.tscn" id="64_8jvme"]
+[ext_resource type="PackedScene" path="res://maps/the_abyss.tscn" id="65_642tk"]
+[ext_resource type="PackedScene" path="res://maps/the_colosseum.tscn" id="66_3pch6"]
+[ext_resource type="PackedScene" path="res://maps/the_colosseum_grounds.tscn" id="67_ndtg6"]
+[ext_resource type="PackedScene" path="res://maps/_rest_abyss_5.tscn" id="68_2wvnf"]
+[ext_resource type="PackedScene" path="res://maps/the_abyss_b5.tscn" id="69_o41o8"]
+[ext_resource type="PackedScene" path="res://maps/realm_of_fury.tscn" id="70_7i5ux"]
+[ext_resource type="PackedScene" path="res://maps/realm_of_wrath.tscn" id="71_g4o72"]
+[ext_resource type="PackedScene" path="res://maps/realm_of_loss.tscn" id="72_ml0bj"]
+[ext_resource type="PackedScene" path="res://maps/data_realm.tscn" id="73_ti64a"]
+
+[node name="WorldAtlas" type="Node2D" unique_id=192527509]
+
+[node name="Start0" type="Node2D" parent="." unique_id=511443150]
+
+[node name="RestStart0" type="Node2D" parent="Start0" unique_id=1287202543 instance=ExtResource("1_jdoqi")]
+position = Vector2(3696, 3120)
+
+[node name="FloorLabel" type="Label" parent="Start0" unique_id=1458775753]
+z_index = 2
+offset_left = 3696.0
+offset_top = 2520.0
+offset_right = 3696.0
+offset_bottom = 2520.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 400
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Floor 0  (start_0)"
+
+[node name="BastionOfLostSouls" type="Node2D" parent="Start0" unique_id=1845788742 instance=ExtResource("3_gvgf0")]
+position = Vector2(8864, 9440)
+
+[node name="BastionOfLostSoulsLabel" type="Label" parent="Start0" unique_id=461735510]
+z_index = 2
+offset_left = 9224.0
+offset_top = 9448.0
+offset_right = 9224.0
+offset_bottom = 9448.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Bastion of Lost Souls"
+
+[node name="BastionOfLostSoulsWest" type="Node2D" parent="Start0" unique_id=1505987974 instance=ExtResource("4_84km6")]
+position = Vector2(8640, 9216)
+
+[node name="BastionOfLostSoulsWestLabel" type="Label" parent="Start0" unique_id=498059658]
+z_index = 2
+offset_left = 8752.0
+offset_top = 9328.0
+offset_right = 8752.0
+offset_bottom = 9328.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Bastion of Lost Souls"
+
+[node name="Braconis" type="Node2D" parent="Start0" unique_id=1157012554 instance=ExtResource("5_munf7")]
+position = Vector2(3776, 6512)
+
+[node name="BraconisLabel" type="Label" parent="Start0" unique_id=644147781]
+z_index = 2
+offset_left = 4776.0
+offset_top = 7584.0
+offset_right = 4776.0
+offset_bottom = 7584.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Braconis"
+
+[node name="CarlislianFields" type="Node2D" parent="Start0" unique_id=1555116131 instance=ExtResource("6_qphav")]
+position = Vector2(6032, 5312)
+
+[node name="CarlislianFieldsLabel" type="Label" parent="Start0" unique_id=772694257]
+z_index = 2
+offset_left = 7336.0
+offset_top = 5952.0
+offset_right = 7336.0
+offset_bottom = 5952.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Carlislian Fields"
+
+[node name="CastleWolverton" type="Node2D" parent="Start0" unique_id=1289833511 instance=ExtResource("7_cmbrb")]
+position = Vector2(8640, 6320)
+
+[node name="CastleWolvertonLabel" type="Label" parent="Start0" unique_id=35058136]
+z_index = 2
+offset_left = 9328.0
+offset_top = 7136.0
+offset_right = 9328.0
+offset_bottom = 7136.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Castle Wolverton"
+
+[node name="CyclopianLands" type="Node2D" parent="Start0" unique_id=1371759181 instance=ExtResource("8_u1wxh")]
+position = Vector2(5472, 6656)
+
+[node name="CyclopianLandsLabel" type="Label" parent="Start0" unique_id=1919001613]
+z_index = 2
+offset_left = 6336.0
+offset_top = 7624.0
+offset_right = 6336.0
+offset_bottom = 7624.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Cyclopian Lands"
+
+[node name="Emberton" type="Node2D" parent="Start0" unique_id=1005412516 instance=ExtResource("9_yr2n8")]
+position = Vector2(6080, 3344)
+
+[node name="EmbertonLabel" type="Label" parent="Start0" unique_id=1020897626]
+z_index = 2
+offset_left = 7400.0
+offset_top = 4264.0
+offset_right = 7400.0
+offset_bottom = 4264.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Emberton"
+
+[node name="FarthingWood" type="Node2D" parent="Start0" unique_id=1192764239 instance=ExtResource("10_i08cm")]
+position = Vector2(6992, 7888)
+
+[node name="FarthingWoodLabel" type="Label" parent="Start0" unique_id=184089815]
+z_index = 2
+offset_left = 7952.0
+offset_top = 8264.0
+offset_right = 7952.0
+offset_bottom = 8264.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Farthing Wood"
+
+[node name="Ghostlands" type="Node2D" parent="Start0" unique_id=1687117896 instance=ExtResource("11_7gtxb")]
+position = Vector2(10208, 8960)
+
+[node name="GhostlandsLabel" type="Label" parent="Start0" unique_id=1060138519]
+z_index = 2
+offset_left = 10904.0
+offset_top = 9368.0
+offset_right = 10904.0
+offset_bottom = 9368.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Ghostlands"
+
+[node name="Gilead" type="Node2D" parent="Start0" unique_id=253058120 instance=ExtResource("12_xsnwy")]
+position = Vector2(7680, 10624)
+
+[node name="GileadLabel" type="Label" parent="Start0" unique_id=1007132616]
+z_index = 2
+offset_left = 8808.0
+offset_top = 11288.0
+offset_right = 8808.0
+offset_bottom = 11288.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Gilead"
+
+[node name="HiddenGrove" type="Node2D" parent="Start0" unique_id=726104316 instance=ExtResource("13_n3nfs")]
+position = Vector2(7072, 5568)
+
+[node name="HiddenGroveLabel" type="Label" parent="Start0" unique_id=1517716644]
+z_index = 2
+offset_left = 7440.0
+offset_top = 5744.0
+offset_right = 7440.0
+offset_bottom = 5744.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Hidden Grove"
+
+[node name="IsleOfConquest" type="Node2D" parent="Start0" unique_id=1720112024 instance=ExtResource("14_indfv")]
+position = Vector2(7184, 3184)
+
+[node name="IsleOfConquestLabel" type="Label" parent="Start0" unique_id=1025715866]
+z_index = 2
+offset_left = 7392.0
+offset_top = 3296.0
+offset_right = 7392.0
+offset_bottom = 3296.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Isle of Conquest"
+
+[node name="Jericho" type="Node2D" parent="Start0" unique_id=174170407 instance=ExtResource("15_lvetr")]
+position = Vector2(8480, 5120)
+
+[node name="JerichoLabel" type="Label" parent="Start0" unique_id=1733751932]
+z_index = 2
+offset_left = 9248.0
+offset_top = 5656.0
+offset_right = 9248.0
+offset_bottom = 5656.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Jericho"
+
+[node name="JourneysDawn" type="Node2D" parent="Start0" unique_id=1152169484 instance=ExtResource("16_nflc5")]
+position = Vector2(6240, 4768)
+
+[node name="JourneysDawnLabel" type="Label" parent="Start0" unique_id=1425965367]
+z_index = 2
+offset_left = 6496.0
+offset_top = 5024.0
+offset_right = 6496.0
+offset_bottom = 5024.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Journey's Dawn"
+
+[node name="KilrathiWilds" type="Node2D" parent="Start0" unique_id=467235614 instance=ExtResource("17_i5m6h")]
+position = Vector2(10208, 8640)
+
+[node name="KilrathiWildsLabel" type="Label" parent="Start0" unique_id=2024855481]
+z_index = 2
+offset_left = 11064.0
+offset_top = 9720.0
+offset_right = 11064.0
+offset_bottom = 9720.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Kilrathi Wilds"
+
+[node name="KingsEnd" type="Node2D" parent="Start0" unique_id=325208745 instance=ExtResource("18_wwsd0")]
+position = Vector2(3936, 11552)
+
+[node name="KingsEndLabel" type="Label" parent="Start0" unique_id=1807507130]
+z_index = 2
+offset_left = 4392.0
+offset_top = 11960.0
+offset_right = 4392.0
+offset_bottom = 11960.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "King's End"
+
+[node name="LoruleFortress" type="Node2D" parent="Start0" unique_id=398436688 instance=ExtResource("19_uxk5b")]
+position = Vector2(4256, 9520)
+
+[node name="LoruleFortressLabel" type="Label" parent="Start0" unique_id=782788756]
+z_index = 2
+offset_left = 6024.0
+offset_top = 10872.0
+offset_right = 6024.0
+offset_bottom = 10872.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Lorule Fortress"
+
+[node name="Lowlands" type="Node2D" parent="Start0" unique_id=1035570082 instance=ExtResource("20_snk5h")]
+position = Vector2(7792, 8960)
+
+[node name="LowlandsLabel" type="Label" parent="Start0" unique_id=717184907]
+z_index = 2
+offset_left = 9000.0
+offset_top = 9976.0
+offset_right = 9000.0
+offset_bottom = 9976.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Lowlands"
+
+[node name="MossyShelf" type="Node2D" parent="Start0" unique_id=441696033 instance=ExtResource("21_vhwfa")]
+position = Vector2(7856, 8768)
+
+[node name="MossyShelfLabel" type="Label" parent="Start0" unique_id=296047115]
+z_index = 2
+offset_left = 8360.0
+offset_top = 8928.0
+offset_right = 8360.0
+offset_bottom = 8928.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Mossy Shelf"
+
+[node name="MossyShelfEast" type="Node2D" parent="Start0" unique_id=1487407194 instance=ExtResource("22_nqxgk")]
+position = Vector2(8864, 8848)
+
+[node name="MossyShelfEastLabel" type="Label" parent="Start0" unique_id=350943574]
+z_index = 2
+offset_left = 9448.0
+offset_top = 9080.0
+offset_right = 9448.0
+offset_bottom = 9080.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Mossy Shelf"
+
+[node name="OrcishLands" type="Node2D" parent="Start0" unique_id=1494765636 instance=ExtResource("23_pu1ha")]
+position = Vector2(5840, 8768)
+
+[node name="OrcishLandsLabel" type="Label" parent="Start0" unique_id=826576216]
+z_index = 2
+offset_left = 6840.0
+offset_top = 9432.0
+offset_right = 6840.0
+offset_bottom = 9432.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Orcish Lands"
+
+[node name="Trollbane" type="Node2D" parent="Start0" unique_id=1947725848 instance=ExtResource("24_3geqe")]
+position = Vector2(8864, 7952)
+
+[node name="TrollbaneLabel" type="Label" parent="Start0" unique_id=1742810821]
+z_index = 2
+offset_left = 9560.0
+offset_top = 8392.0
+offset_right = 9560.0
+offset_bottom = 8392.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Trollbane"
+
+[node name="WidowsPlateau" type="Node2D" parent="Start0" unique_id=1106515830 instance=ExtResource("25_oa8f0")]
+position = Vector2(7200, 6720)
+
+[node name="WidowsPlateauLabel" type="Label" parent="Start0" unique_id=491157954]
+z_index = 2
+offset_left = 7920.0
+offset_top = 7336.0
+offset_right = 7920.0
+offset_bottom = 7336.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Widow's Plateau"
+
+[node name="Start1" type="Node2D" parent="." unique_id=436806071]
+
+[node name="RestStart1" type="Node2D" parent="Start1" unique_id=1130222195 instance=ExtResource("26_qjjqe")]
+position = Vector2(18832, 3376)
+
+[node name="FloorLabel" type="Label" parent="Start1" unique_id=1403766378]
+z_index = 2
+offset_left = 18832.0
+offset_top = 2744.0
+offset_right = 18832.0
+offset_bottom = 2744.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 400
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Floor -1  (start_1)"
+
+[node name="CarlislianB1" type="Node2D" parent="Start1" unique_id=2028480714 instance=ExtResource("27_nu5w8")]
+position = Vector2(23040, 5600)
+
+[node name="CarlislianB1Label" type="Label" parent="Start1" unique_id=1783730972]
+z_index = 2
+offset_left = 23744.0
+offset_top = 6376.0
+offset_right = 23744.0
+offset_bottom = 6376.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Carlislian Fields (B1)"
+
+[node name="CreepingCaverns" type="Node2D" parent="Start1" unique_id=1708497319 instance=ExtResource("28_wdb8a")]
+position = Vector2(22992, 9264)
+
+[node name="CreepingCavernsLabel" type="Label" parent="Start1" unique_id=877400622]
+z_index = 2
+offset_left = 24584.0
+offset_top = 10488.0
+offset_right = 24584.0
+offset_bottom = 10488.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Creeping Caverns (B1)"
+
+[node name="CuddleCorner" type="Node2D" parent="Start1" unique_id=1519565646 instance=ExtResource("29_we00k")]
+position = Vector2(25632, 9728)
+
+[node name="CuddleCornerLabel" type="Label" parent="Start1" unique_id=1550976776]
+z_index = 2
+offset_left = 25840.0
+offset_top = 9848.0
+offset_right = 25840.0
+offset_bottom = 9848.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Cuddle Corner (B1)"
+
+[node name="CyclopianB1" type="Node2D" parent="Start1" unique_id=959447176 instance=ExtResource("30_l3ins")]
+position = Vector2(21328, 5600)
+
+[node name="CyclopianB1Label" type="Label" parent="Start1" unique_id=862357533]
+z_index = 2
+offset_left = 22248.0
+offset_top = 7200.0
+offset_right = 22248.0
+offset_bottom = 7200.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Cyclopian Lands (B1)"
+
+[node name="EmbertonSewers" type="Node2D" parent="Start1" unique_id=1257623124 instance=ExtResource("31_si6yv")]
+position = Vector2(22080, 3344)
+
+[node name="EmbertonSewersLabel" type="Label" parent="Start1" unique_id=1293936823]
+z_index = 2
+offset_left = 23400.0
+offset_top = 4408.0
+offset_right = 23400.0
+offset_bottom = 4408.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Emberton Sewers (B1)"
+
+[node name="GhostlandsB1" type="Node2D" parent="Start1" unique_id=844837275 instance=ExtResource("32_mc53t")]
+position = Vector2(27136, 7904)
+
+[node name="GhostlandsB1Label" type="Label" parent="Start1" unique_id=1795465685]
+z_index = 2
+offset_left = 28176.0
+offset_top = 8976.0
+offset_right = 28176.0
+offset_bottom = 8976.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Ghostlands (B1)"
+
+[node name="GiantsDeepPassage" type="Node2D" parent="Start1" unique_id=895214694 instance=ExtResource("33_40e87")]
+position = Vector2(22144, 9472)
+
+[node name="GiantsDeepPassageLabel" type="Label" parent="Start1" unique_id=1871612695]
+z_index = 2
+offset_left = 22288.0
+offset_top = 9560.0
+offset_right = 22288.0
+offset_bottom = 9560.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Giant's Deep (B1)"
+
+[node name="KingsEndB1" type="Node2D" parent="Start1" unique_id=1309796101 instance=ExtResource("34_5fcdl")]
+position = Vector2(18896, 10736)
+
+[node name="KingsEndB1Label" type="Label" parent="Start1" unique_id=628843635]
+z_index = 2
+offset_left = 19688.0
+offset_top = 11488.0
+offset_right = 19688.0
+offset_bottom = 11488.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "King's End (B1)"
+
+[node name="LowlandMines" type="Node2D" parent="Start1" unique_id=1787990393 instance=ExtResource("35_4s4uk")]
+position = Vector2(26048, 8960)
+
+[node name="LowlandMinesLabel" type="Label" parent="Start1" unique_id=45233380]
+z_index = 2
+offset_left = 26592.0
+offset_top = 9504.0
+offset_right = 26592.0
+offset_bottom = 9504.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Lowland Mines (B1)"
+
+[node name="OutlawHideoutB1" type="Node2D" parent="Start1" unique_id=281792190 instance=ExtResource("36_ctx27")]
+position = Vector2(21520, 9760)
+
+[node name="OutlawHideoutB1Label" type="Label" parent="Start1" unique_id=1705850445]
+z_index = 2
+offset_left = 22304.0
+offset_top = 10568.0
+offset_right = 22304.0
+offset_bottom = 10568.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Outlaw Hideout (B1)"
+
+[node name="SkitteringTunnel" type="Node2D" parent="Start1" unique_id=1527558263 instance=ExtResource("37_bw8nh")]
+position = Vector2(25296, 5040)
+
+[node name="SkitteringTunnelLabel" type="Label" parent="Start1" unique_id=2080189968]
+z_index = 2
+offset_left = 26256.0
+offset_top = 5920.0
+offset_right = 26256.0
+offset_bottom = 5920.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Skittering Tunnel (B1)"
+
+[node name="TrollbaneB1" type="Node2D" parent="Start1" unique_id=459792603 instance=ExtResource("38_15n5x")]
+position = Vector2(24464, 8080)
+
+[node name="TrollbaneB1Label" type="Label" parent="Start1" unique_id=139579056]
+z_index = 2
+offset_left = 25680.0
+offset_top = 8608.0
+offset_right = 25680.0
+offset_bottom = 8608.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Trollbane (B1)"
+
+[node name="WidowsPlateauB1" type="Node2D" parent="Start1" unique_id=569853444 instance=ExtResource("39_f3q1p")]
+position = Vector2(22960, 7280)
+
+[node name="WidowsPlateauB1Label" type="Label" parent="Start1" unique_id=2008979496]
+z_index = 2
+offset_left = 23704.0
+offset_top = 7616.0
+offset_right = 23704.0
+offset_bottom = 7616.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Widow's Plateau (B1)"
+
+[node name="WolvertonB1" type="Node2D" parent="Start1" unique_id=300946053 instance=ExtResource("40_y5nsf")]
+position = Vector2(24448, 6240)
+
+[node name="WolvertonB1Label" type="Label" parent="Start1" unique_id=1282586860]
+z_index = 2
+offset_left = 25232.0
+offset_top = 7096.0
+offset_right = 25232.0
+offset_bottom = 7096.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Castle Wolverton (B1)"
+
+[node name="Start2" type="Node2D" parent="." unique_id=1514911853]
+
+[node name="RestStart2" type="Node2D" parent="Start2" unique_id=1122242238 instance=ExtResource("41_hnsp8")]
+position = Vector2(34384, 4320)
+
+[node name="FloorLabel" type="Label" parent="Start2" unique_id=1149762488]
+z_index = 2
+offset_left = 34384.0
+offset_top = 3720.0
+offset_right = 34384.0
+offset_bottom = 3720.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 400
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Floor -2  (start_2)"
+
+[node name="CavernsOfSpiteB2" type="Node2D" parent="Start2" unique_id=785271802 instance=ExtResource("42_54u01")]
+position = Vector2(34448, 9536)
+
+[node name="CavernsOfSpiteB2Label" type="Label" parent="Start2" unique_id=511621326]
+z_index = 2
+offset_left = 35520.0
+offset_top = 10288.0
+offset_right = 35520.0
+offset_bottom = 10288.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Caverns of Spite (B2)"
+
+[node name="ForgottenTemple" type="Node2D" parent="Start2" unique_id=1201924820 instance=ExtResource("43_dvlko")]
+position = Vector2(40112, 9920)
+
+[node name="ForgottenTempleLabel" type="Label" parent="Start2" unique_id=791654345]
+z_index = 2
+offset_left = 41640.0
+offset_top = 11384.0
+offset_right = 41640.0
+offset_bottom = 11384.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Forgotten Temple (B2)"
+
+[node name="GhostlandsB2" type="Node2D" parent="Start2" unique_id=481600716 instance=ExtResource("44_tlp3j")]
+position = Vector2(42848, 9312)
+
+[node name="GhostlandsB2Label" type="Label" parent="Start2" unique_id=329192846]
+z_index = 2
+offset_left = 43904.0
+offset_top = 10304.0
+offset_right = 43904.0
+offset_bottom = 10304.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Ghostlands (B2)"
+
+[node name="GiantsDeep" type="Node2D" parent="Start2" unique_id=788064878 instance=ExtResource("45_m5exh")]
+position = Vector2(36528, 8256)
+
+[node name="GiantsDeepLabel" type="Label" parent="Start2" unique_id=1873254952]
+z_index = 2
+offset_left = 38136.0
+offset_top = 9496.0
+offset_right = 38136.0
+offset_bottom = 9496.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Giant's Deep (B2)"
+
+[node name="HallsOfSorrowB2" type="Node2D" parent="Start2" unique_id=110668437 instance=ExtResource("46_7yvcb")]
+position = Vector2(38112, 10864)
+
+[node name="HallsOfSorrowB2Label" type="Label" parent="Start2" unique_id=565103970]
+z_index = 2
+offset_left = 38920.0
+offset_top = 11568.0
+offset_right = 38920.0
+offset_bottom = 11568.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Halls of Sorrow (B2)"
+
+[node name="KingsEndB2" type="Node2D" parent="Start2" unique_id=1260103621 instance=ExtResource("47_qoqrw")]
+position = Vector2(35008, 11504)
+
+[node name="KingsEndB2Label" type="Label" parent="Start2" unique_id=1381437893]
+z_index = 2
+offset_left = 35800.0
+offset_top = 12224.0
+offset_right = 35800.0
+offset_bottom = 12224.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "King's End (B2)"
+
+[node name="MordredsLair" type="Node2D" parent="Start2" unique_id=784037588 instance=ExtResource("48_q7li4")]
+position = Vector2(38080, 4320)
+
+[node name="MordredsLairLabel" type="Label" parent="Start2" unique_id=323770450]
+z_index = 2
+offset_left = 40568.0
+offset_top = 6552.0
+offset_right = 40568.0
+offset_bottom = 6552.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Mordred's Lair (B2)"
+
+[node name="OutlawHideoutB2" type="Node2D" parent="Start2" unique_id=1350624402 instance=ExtResource("49_873lu")]
+position = Vector2(36640, 9840)
+
+[node name="OutlawHideoutB2Label" type="Label" parent="Start2" unique_id=2116794429]
+z_index = 2
+offset_left = 37432.0
+offset_top = 10816.0
+offset_right = 37432.0
+offset_bottom = 10816.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Outlaw Hideout (B2)"
+
+[node name="TheUnderworld" type="Node2D" parent="Start2" unique_id=1026491824 instance=ExtResource("50_pxao4")]
+position = Vector2(37712, 6640)
+
+[node name="TheUnderworldLabel" type="Label" parent="Start2" unique_id=1881081919]
+z_index = 2
+offset_left = 38496.0
+offset_top = 7384.0
+offset_right = 38496.0
+offset_bottom = 7384.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "The Underworld"
+
+[node name="WolvertonB2" type="Node2D" parent="Start2" unique_id=2065680702 instance=ExtResource("51_xr6qc")]
+position = Vector2(40240, 5600)
+
+[node name="WolvertonB2Label" type="Label" parent="Start2" unique_id=1787701358]
+z_index = 2
+offset_left = 41128.0
+offset_top = 6456.0
+offset_right = 41128.0
+offset_bottom = 6456.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Castle Wolverton (B2)"
+
+[node name="Underworld3" type="Node2D" parent="." unique_id=1616362814]
+
+[node name="RestUnderworld3" type="Node2D" parent="Underworld3" unique_id=1275810778 instance=ExtResource("52_7ytue")]
+position = Vector2(51712, 5152)
+
+[node name="FloorLabel" type="Label" parent="Underworld3" unique_id=697791883]
+z_index = 2
+offset_left = 51712.0
+offset_top = 4552.0
+offset_right = 51712.0
+offset_bottom = 4552.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 400
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Floor -3  (underworld_3)"
+
+[node name="BurningCauldron" type="Node2D" parent="Underworld3" unique_id=1807150171 instance=ExtResource("53_jfc8x")]
+position = Vector2(55648, 5168)
+
+[node name="BurningCauldronLabel" type="Label" parent="Underworld3" unique_id=1357206800]
+z_index = 2
+offset_left = 57584.0
+offset_top = 6432.0
+offset_right = 57584.0
+offset_bottom = 6432.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Burning Cauldron (B3)"
+
+[node name="CavernsOfSpiteB3" type="Node2D" parent="Underworld3" unique_id=379727156 instance=ExtResource("54_feveo")]
+position = Vector2(51776, 10912)
+
+[node name="CavernsOfSpiteB3Label" type="Label" parent="Underworld3" unique_id=293058465]
+z_index = 2
+offset_left = 52584.0
+offset_top = 11664.0
+offset_right = 52584.0
+offset_bottom = 11664.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Caverns of Spite (B3)"
+
+[node name="GhostlandsB3" type="Node2D" parent="Underworld3" unique_id=1992681921 instance=ExtResource("55_xqfqn")]
+position = Vector2(59344, 9984)
+
+[node name="GhostlandsB3Label" type="Label" parent="Underworld3" unique_id=1005190862]
+z_index = 2
+offset_left = 60528.0
+offset_top = 11104.0
+offset_right = 60528.0
+offset_bottom = 11104.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Ghostlands (B3)"
+
+[node name="HallsOfSorrowB3" type="Node2D" parent="Underworld3" unique_id=452960896 instance=ExtResource("56_rk772")]
+position = Vector2(53968, 10240)
+
+[node name="HallsOfSorrowB3Label" type="Label" parent="Underworld3" unique_id=1553770482]
+z_index = 2
+offset_left = 55448.0
+offset_top = 11440.0
+offset_right = 55448.0
+offset_bottom = 11440.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Halls of Sorrow (B3)"
+
+[node name="Kolasi" type="Node2D" parent="Underworld3" unique_id=284746478 instance=ExtResource("57_ccxg5")]
+position = Vector2(52384, 5312)
+
+[node name="KolasiLabel" type="Label" parent="Underworld3" unique_id=1983116193]
+z_index = 2
+offset_left = 54432.0
+offset_top = 7376.0
+offset_right = 54432.0
+offset_bottom = 7376.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Kolasi (B3)"
+
+[node name="PitOfSuffering" type="Node2D" parent="Underworld3" unique_id=1576329985 instance=ExtResource("58_vp3d2")]
+position = Vector2(53424, 9568)
+
+[node name="PitOfSufferingLabel" type="Label" parent="Underworld3" unique_id=1750048832]
+z_index = 2
+offset_left = 54848.0
+offset_top = 10320.0
+offset_right = 54848.0
+offset_bottom = 10320.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Pit of Suffering (B3)"
+
+[node name="StiflingOutskirts" type="Node2D" parent="Underworld3" unique_id=1025448555 instance=ExtResource("59_fooyg")]
+position = Vector2(54704, 6304)
+
+[node name="StiflingOutskirtsLabel" type="Label" parent="Underworld3" unique_id=208945284]
+z_index = 2
+offset_left = 55200.0
+offset_top = 6600.0
+offset_right = 55200.0
+offset_bottom = 6600.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Stifling Outskirts (B3)"
+
+[node name="Tartarus" type="Node2D" parent="Underworld3" unique_id=1843758026 instance=ExtResource("60_x7rc6")]
+position = Vector2(54784, 5376)
+
+[node name="TartarusLabel" type="Label" parent="Underworld3" unique_id=685998276]
+z_index = 2
+offset_left = 55248.0
+offset_top = 5832.0
+offset_right = 55248.0
+offset_bottom = 5832.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Tartarus"
+
+[node name="TheUnderworldB3" type="Node2D" parent="Underworld3" unique_id=378895230 instance=ExtResource("61_rce0d")]
+position = Vector2(53600, 5504)
+
+[node name="TheUnderworldB3Label" type="Label" parent="Underworld3" unique_id=1590597641]
+z_index = 2
+offset_left = 54736.0
+offset_top = 6800.0
+offset_right = 54736.0
+offset_bottom = 6800.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "The Underworld (B3)"
+
+[node name="Abyss4" type="Node2D" parent="." unique_id=614310328]
+
+[node name="RestAbyss4" type="Node2D" parent="Abyss4" unique_id=2008172194 instance=ExtResource("62_thydx")]
+position = Vector2(68096, 5632)
+
+[node name="FloorLabel" type="Label" parent="Abyss4" unique_id=1250516270]
+z_index = 2
+offset_left = 68096.0
+offset_top = 5032.0
+offset_right = 68096.0
+offset_bottom = 5032.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 400
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Floor -4  (abyss_4)"
+
+[node name="GatesOfAsterion" type="Node2D" parent="Abyss4" unique_id=1804986693 instance=ExtResource("63_0ueof")]
+position = Vector2(71280, 7344)
+
+[node name="GatesOfAsterionLabel" type="Label" parent="Abyss4" unique_id=1843791362]
+z_index = 2
+offset_left = 72096.0
+offset_top = 7984.0
+offset_right = 72096.0
+offset_bottom = 7984.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Gates of Asterion (B4)"
+
+[node name="KhazadsPass" type="Node2D" parent="Abyss4" unique_id=750182311 instance=ExtResource("64_8jvme")]
+position = Vector2(71504, 5696)
+
+[node name="KhazadsPassLabel" type="Label" parent="Abyss4" unique_id=923334525]
+z_index = 2
+offset_left = 71864.0
+offset_top = 5960.0
+offset_right = 71864.0
+offset_bottom = 5960.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Khazad's Pass (B4)"
+
+[node name="TheAbyss" type="Node2D" parent="Abyss4" unique_id=1027778725 instance=ExtResource("65_642tk")]
+position = Vector2(69600, 7296)
+
+[node name="TheAbyssLabel" type="Label" parent="Abyss4" unique_id=78977844]
+z_index = 2
+offset_left = 71184.0
+offset_top = 8792.0
+offset_right = 71184.0
+offset_bottom = 8792.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "The Abyss (B4)"
+
+[node name="TheColosseum" type="Node2D" parent="Abyss4" unique_id=690036378 instance=ExtResource("66_3pch6")]
+position = Vector2(68192, 8960)
+
+[node name="TheColosseumLabel" type="Label" parent="Abyss4" unique_id=488321653]
+z_index = 2
+offset_left = 69648.0
+offset_top = 10024.0
+offset_right = 69648.0
+offset_bottom = 10024.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "The Colosseum (B4)"
+
+[node name="TheColosseumGrounds" type="Node2D" parent="Abyss4" unique_id=993465515 instance=ExtResource("67_ndtg6")]
+position = Vector2(68192, 8208)
+
+[node name="TheColosseumGroundsLabel" type="Label" parent="Abyss4" unique_id=360290363]
+z_index = 2
+offset_left = 68896.0
+offset_top = 8520.0
+offset_right = 68896.0
+offset_bottom = 8520.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "The Colosseum (B4)"
+
+[node name="Abyss5" type="Node2D" parent="." unique_id=171986670]
+
+[node name="RestAbyss5" type="Node2D" parent="Abyss5" unique_id=1921699653 instance=ExtResource("68_2wvnf")]
+position = Vector2(85504, 6992)
+
+[node name="FloorLabel" type="Label" parent="Abyss5" unique_id=1497554941]
+z_index = 2
+offset_left = 85504.0
+offset_top = 6392.0
+offset_right = 85504.0
+offset_bottom = 6392.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 400
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Floor -5  (abyss_5)"
+
+[node name="TheAbyssB5" type="Node2D" parent="Abyss5" unique_id=520568125 instance=ExtResource("69_o41o8")]
+position = Vector2(85568, 7056)
+
+[node name="TheAbyssB5Label" type="Label" parent="Abyss5" unique_id=1116427312]
+z_index = 2
+offset_left = 86416.0
+offset_top = 7824.0
+offset_right = 86416.0
+offset_bottom = 7824.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "The Abyss (B5)"
+
+[node name="RealmFury" type="Node2D" parent="." unique_id=753118824]
+
+[node name="FloorLabel" type="Label" parent="RealmFury" unique_id=782744961]
+z_index = 2
+offset_left = 148000.0
+offset_top = 7448.0
+offset_right = 148000.0
+offset_bottom = 7448.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 400
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Floor -100  (realm_fury)"
+
+[node name="RealmOfFury" type="Node2D" parent="RealmFury" unique_id=1786155838 instance=ExtResource("70_7i5ux")]
+position = Vector2(148000, 8048)
+
+[node name="RealmOfFuryLabel" type="Label" parent="RealmFury" unique_id=1523999251]
+z_index = 2
+offset_left = 150104.0
+offset_top = 8896.0
+offset_right = 150104.0
+offset_bottom = 8896.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Realm of Fury"
+
+[node name="RealmWrath" type="Node2D" parent="." unique_id=300336282]
+
+[node name="FloorLabel" type="Label" parent="RealmWrath" unique_id=1828156570]
+z_index = 2
+offset_left = 150016.0
+offset_top = 5576.0
+offset_right = 150016.0
+offset_bottom = 5576.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 400
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Floor -100  (realm_wrath)"
+
+[node name="RealmOfWrath" type="Node2D" parent="RealmWrath" unique_id=1920781474 instance=ExtResource("71_g4o72")]
+position = Vector2(150016, 6176)
+
+[node name="RealmOfWrathLabel" type="Label" parent="RealmWrath" unique_id=384651115]
+z_index = 2
+offset_left = 152120.0
+offset_top = 7048.0
+offset_right = 152120.0
+offset_bottom = 7048.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Realm of Wrath"
+
+[node name="RealmLoss" type="Node2D" parent="." unique_id=2103212277]
+
+[node name="FloorLabel" type="Label" parent="RealmLoss" unique_id=712175601]
+z_index = 2
+offset_left = 148880.0
+offset_top = 3432.0
+offset_right = 148880.0
+offset_bottom = 3432.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 400
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Floor -100  (realm_loss)"
+
+[node name="RealmOfLoss" type="Node2D" parent="RealmLoss" unique_id=1693195755 instance=ExtResource("72_ml0bj")]
+position = Vector2(148880, 4032)
+
+[node name="RealmOfLossLabel" type="Label" parent="RealmLoss" unique_id=531229117]
+z_index = 2
+offset_left = 150984.0
+offset_top = 4912.0
+offset_right = 150984.0
+offset_bottom = 4912.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Realm of Loss"
+
+[node name="Other" type="Node2D" parent="." unique_id=2087164816]
+
+[node name="DataRealm" type="Node2D" parent="Other" unique_id=231677024 instance=ExtResource("73_ti64a")]
+position = Vector2(80000, 3200)
+
+[node name="DataRealmLabel" type="Label" parent="Other" unique_id=1756343471]
+z_index = 2
+offset_left = 80496.0
+offset_top = 3488.0
+offset_right = 80496.0
+offset_bottom = 3488.0
+theme_override_fonts/font = ExtResource("2_vhsn7")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+text = "Data Realm"

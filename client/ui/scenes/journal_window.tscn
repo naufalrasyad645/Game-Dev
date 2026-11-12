@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://client/ui/scenes/mirage_theme.tres" id="1_gfdhu"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/scroll.png" id="2_3rep6"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/close.png" id="3_7bcrd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nd0ls"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.6666667, 0.54901963, 0.3137255, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4x3ly"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.16862746, 0.16470589, 0.16470589, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25tth"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.20392157, 0.19607843, 0.19607843, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xylp1"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3137255, 0.23529412, 0.23529412, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="JournalWindow" type="PanelContainer" unique_id=1939618782]
+custom_minimum_size = Vector2(360, 0)
+offset_right = 360.0
+offset_bottom = 1811.0
+theme = ExtResource("1_gfdhu")
+theme_override_styles/panel = SubResource("StyleBoxFlat_nd0ls")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=47808800]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=521923917]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4x3ly")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=2001978154]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=803635648]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_3rep6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=513830929]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "Quests"
+
+[node name="Label2" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=284406239]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "/ J"
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=152458377]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=2010930171]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_25tth")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xylp1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xylp1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_25tth")
+theme_override_styles/focus = SubResource("StyleBoxFlat_25tth")
+icon = ExtResource("3_7bcrd")
+expand_icon = true
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1669199500]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=1005588420]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=105230277]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=1759517562]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=620264737]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=639054162]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Fragmentasi Arsip"
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=927302878]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843, 0, 1)
+text = "0 / 3"
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1506951313]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Bantu Penjaga Arsip Lyra di Emberton membagi tabel monster ke tiga node server."
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1178476669]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.647, 0, 1)
+text = "Reward: 1s, Health Vial"

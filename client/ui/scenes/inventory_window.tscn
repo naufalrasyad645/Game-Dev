@@ -1,0 +1,2576 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://client/ui/scenes/mirage_theme.tres" id="1_iynmr"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/backpack.png" id="2_kdr0u"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/close.png" id="3_cy0dn"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/gold.png" id="4_lrhfe"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/silver.png" id="5_iukmi"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/copper.png" id="6_4ic57"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/square-button.png" id="7_uki0s"]
+[ext_resource type="Texture2D" path="res://assets/mirage/ui/square-button-selection.png" id="8_wfh6g"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-4.png" id="9_msoy8"]
+[ext_resource type="FontFile" path="res://assets/mirage/ui/defaultfont.fnt" id="10_8cwgv"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-20.png" id="11_4s08b"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/potion-39.png" id="12_w20lm"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/rune-5.png" id="13_pqfy8"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/rune-8.png" id="14_fnolq"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/rune-11.png" id="15_2k2hx"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/rune-23.png" id="16_or5ki"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/rune-2.png" id="17_mc0dr"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/rune-17.png" id="18_yjl2l"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/blank-rune.png" id="19_1gcw3"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/staff-21.png" id="20_1cchg"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/rod-8.png" id="21_0of42"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/spellbook-9.png" id="22_flsnp"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/food-67.png" id="23_w3rrb"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/material-18.png" id="24_gf88f"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/food-0.png" id="25_whbif"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/material-34.png" id="26_25xeq"]
+[ext_resource type="Texture2D" path="res://assets/mirage/icons/shield-7.png" id="27_o7nwk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42is2"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3882353, 0.5294118, 0.5764706, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icim5"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.16862746, 0.16470589, 0.16470589, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eh1ms"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.20392157, 0.19607843, 0.19607843, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvy4v"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3137255, 0.23529412, 0.23529412, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inxa8"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.1764706, 0.24313726, 0.26666668, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_alkbs"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h5rlu"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ll4ou"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tf2fn"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nd1tq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_64p38"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j87gj"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7fmwp"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_cs17u"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6nr0x"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3qruv"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_8o6n0"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j7mwo"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l2n2b"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_wroub"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xanla"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_img8a"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ekkyl"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wykbr"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rtnba"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_iyjub"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3asqi"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vqayi"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_45twq"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rdbor"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sxj0p"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_aa6y1"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cku56"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5344t"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_lvbok"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_angbd"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aqyvk"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_46m45"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jjncd"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gms4l"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_njosa"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_axsyt"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3h2sg"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_de1yf"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gmpw2"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d4kig"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_jadgs"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vq2i2"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q774r"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_bqjv3"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_coeyo"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l0wl3"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ukvb4"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xdlag"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xo3i5"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_qy1rn"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eyhwm"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hetfn"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_rix5t"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tw6h4"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3kb6e"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_4wq4t"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wsaro"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cokjo"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_17up0"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u0paf"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vlkqa"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_80tr0"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wh7vi"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3oqun"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_c05v2"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3gyku"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4jbca"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_fg7m8"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eyfro"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0icf8"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_o2s8s"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t2xy0"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yll2j"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_n483g"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qn8t3"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ujgfq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_nlu0e"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0vb0l"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ob1er"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_t4eaf"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_llykd"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h484i"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_43avs"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1ids6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uxr7v"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_d8y04"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nff7k"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("7_uki0s")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d7af6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("8_wfh6g")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ic7pv"]
+font = ExtResource("10_8cwgv")
+font_size = 18
+shadow_color = Color(0, 0, 0, 0.9)
+
+[node name="InventoryWindow" type="PanelContainer" unique_id=284882553]
+offset_right = 422.0
+offset_bottom = 308.0
+theme = ExtResource("1_iynmr")
+theme_override_styles/panel = SubResource("StyleBoxFlat_42is2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1760070314]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1465286489]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_icim5")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=1430510581]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=143916762]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_kdr0u")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=2050647962]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.529, 0.808, 0.922, 1)
+text = "Inventory"
+
+[node name="Label2" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=242088266]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "/ I"
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1444402132]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1814363359]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_eh1ms")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jvy4v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jvy4v")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_eh1ms")
+theme_override_styles/focus = SubResource("StyleBoxFlat_eh1ms")
+icon = ExtResource("3_cy0dn")
+expand_icon = true
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer" unique_id=2079062537]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_inxa8")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer2" unique_id=1675382931]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/PanelContainer2/HBoxContainer" unique_id=793438602]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_lrhfe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer2/HBoxContainer" unique_id=1238917444]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.78431374, 0.15686275, 1)
+text = "2515"
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/PanelContainer2/HBoxContainer" unique_id=175948992]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("5_iukmi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="VBoxContainer/PanelContainer2/HBoxContainer" unique_id=389786182]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+text = "1"
+
+[node name="TextureRect3" type="TextureRect" parent="VBoxContainer/PanelContainer2/HBoxContainer" unique_id=710373549]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_4ic57")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label3" type="Label" parent="VBoxContainer/PanelContainer2/HBoxContainer" unique_id=690656341]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.47058824, 0.23529412, 1)
+text = "26"
+
+[node name="Control" type="Control" parent="VBoxContainer/PanelContainer2/HBoxContainer" unique_id=545364118]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label4" type="Label" parent="VBoxContainer/PanelContainer2/HBoxContainer" unique_id=921139649]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "1337.5 / 3200 cap"
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=639569284]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=1485290803]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1248846615]
+layout_mode = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 8
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=97276560]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Health Amphora
+Consumable
+Restores 1500 HP
+Weight 164.5  Worth 32s"
+theme_override_styles/normal = SubResource("StyleBoxTexture_alkbs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_alkbs")
+theme_override_styles/hover = SubResource("StyleBoxTexture_h5rlu")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_alkbs")
+theme_override_styles/focus = SubResource("StyleBoxTexture_h5rlu")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button" unique_id=1202931115]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("9_msoy8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button" unique_id=1896645113]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button" unique_id=195757666]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "47"
+label_settings = SubResource("LabelSettings_ll4ou")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button" unique_id=39883113]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_ll4ou")
+
+[node name="Button2" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1443918297]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Mana Amphora
+Consumable
+Restores 1500 mana
+Weight 350.0  Worth 32s"
+theme_override_styles/normal = SubResource("StyleBoxTexture_tf2fn")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tf2fn")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nd1tq")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_tf2fn")
+theme_override_styles/focus = SubResource("StyleBoxTexture_nd1tq")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button2" unique_id=691654689]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("11_4s08b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button2" unique_id=1318247241]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button2" unique_id=2115672497]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100"
+label_settings = SubResource("LabelSettings_64p38")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button2" unique_id=2020982909]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_64p38")
+
+[node name="Button3" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=901306092]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Soul Amphora
+Consumable
+Restores 1500 HP
+Restores 1500 mana
+Weight 87.5  Worth 80s"
+theme_override_styles/normal = SubResource("StyleBoxTexture_j87gj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_j87gj")
+theme_override_styles/hover = SubResource("StyleBoxTexture_7fmwp")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_j87gj")
+theme_override_styles/focus = SubResource("StyleBoxTexture_7fmwp")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button3" unique_id=758836052]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("12_w20lm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button3" unique_id=1095635897]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button3" unique_id=2109426535]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "25"
+label_settings = SubResource("LabelSettings_cs17u")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button3" unique_id=1240895082]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_cs17u")
+
+[node name="Button4" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1849022520]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Heavy Fire Missile
+Rune
+Fire rune, Magic 75
+Weight 100.0  Worth 4s"
+theme_override_styles/normal = SubResource("StyleBoxTexture_6nr0x")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6nr0x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3qruv")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_6nr0x")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3qruv")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button4" unique_id=1180493049]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("13_pqfy8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button4" unique_id=1636174358]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button4" unique_id=632383774]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100"
+label_settings = SubResource("LabelSettings_8o6n0")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button4" unique_id=19790994]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_8o6n0")
+
+[node name="Button5" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=332966720]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Heavy Ice Missile
+Rune
+Ice rune, Magic 75
+Weight 100.0  Worth 4s"
+theme_override_styles/normal = SubResource("StyleBoxTexture_j7mwo")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_j7mwo")
+theme_override_styles/hover = SubResource("StyleBoxTexture_l2n2b")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_j7mwo")
+theme_override_styles/focus = SubResource("StyleBoxTexture_l2n2b")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button5" unique_id=1673179997]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("14_fnolq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button5" unique_id=594873739]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button5" unique_id=1394102721]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100"
+label_settings = SubResource("LabelSettings_wroub")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button5" unique_id=873124400]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_wroub")
+
+[node name="Button6" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1392704035]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Heavy Energy Missile
+Rune
+Energy rune, Magic 75
+Weight 100.0  Worth 4s"
+theme_override_styles/normal = SubResource("StyleBoxTexture_xanla")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xanla")
+theme_override_styles/hover = SubResource("StyleBoxTexture_img8a")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xanla")
+theme_override_styles/focus = SubResource("StyleBoxTexture_img8a")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button6" unique_id=304022946]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("15_2k2hx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button6" unique_id=1714562577]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button6" unique_id=260599877]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100"
+label_settings = SubResource("LabelSettings_ekkyl")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button6" unique_id=1921447758]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_ekkyl")
+
+[node name="Button7" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1780309035]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Heavy Death Missile
+Rune
+Death rune, Magic 75
+Weight 100.0  Worth 4s"
+theme_override_styles/normal = SubResource("StyleBoxTexture_wykbr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wykbr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rtnba")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_wykbr")
+theme_override_styles/focus = SubResource("StyleBoxTexture_rtnba")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button7" unique_id=1850927195]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("16_or5ki")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button7" unique_id=1513030836]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button7" unique_id=1112879461]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100"
+label_settings = SubResource("LabelSettings_iyjub")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button7" unique_id=2064763648]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_iyjub")
+
+[node name="Button8" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1703646069]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Heavy Mana Missile
+Rune
+Mana rune, Magic 75
+Weight 100.0  Worth 4s"
+theme_override_styles/normal = SubResource("StyleBoxTexture_3asqi")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3asqi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vqayi")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3asqi")
+theme_override_styles/focus = SubResource("StyleBoxTexture_vqayi")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button8" unique_id=1819750911]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("17_mc0dr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button8" unique_id=1189700126]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button8" unique_id=97149394]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100"
+label_settings = SubResource("LabelSettings_45twq")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button8" unique_id=712495465]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_45twq")
+
+[node name="Button9" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1002313283]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Heavy Heal
+Rune
+Heal rune, Magic 70
+Weight 50.0  Worth 3s 80c"
+theme_override_styles/normal = SubResource("StyleBoxTexture_rdbor")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rdbor")
+theme_override_styles/hover = SubResource("StyleBoxTexture_sxj0p")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_rdbor")
+theme_override_styles/focus = SubResource("StyleBoxTexture_sxj0p")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button9" unique_id=2108784736]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("18_yjl2l")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button9" unique_id=431236241]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button9" unique_id=390815068]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "50"
+label_settings = SubResource("LabelSettings_aa6y1")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button9" unique_id=2128486473]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_aa6y1")
+
+[node name="Button10" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=2015042693]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Blank Rune
+Material
+Weight 19.8  Worth 10c"
+theme_override_styles/normal = SubResource("StyleBoxTexture_cku56")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cku56")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5344t")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_cku56")
+theme_override_styles/focus = SubResource("StyleBoxTexture_5344t")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button10" unique_id=913145175]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("19_1gcw3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button10" unique_id=1901156578]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button10" unique_id=2015352778]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "99"
+label_settings = SubResource("LabelSettings_lvbok")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button10" unique_id=599448197]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_lvbok")
+
+[node name="Button11" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1641949248]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Purity
+Staff Main Hand
+Attack 12 (Mana)
+Mana per shot 10
+Stamina 9
+Magic 90 required
++18 Magic
++18 Spirit
+Empowered
+Crit Chance
+Durability 220/220
+Weight 25.0  Worth 25s"
+theme_override_styles/normal = SubResource("StyleBoxTexture_angbd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_angbd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_aqyvk")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_angbd")
+theme_override_styles/focus = SubResource("StyleBoxTexture_aqyvk")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button11" unique_id=1027163620]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("20_1cchg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button11" unique_id=375667250]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button11" unique_id=1439620481]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_46m45")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button11" unique_id=1074239828]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_46m45")
+
+[node name="Button12" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1609853238]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Peace
+Rod Main Hand
+Attack 13 (Nature)
+Mana per shot 11
+Stamina 10
+Magic 100 required
++20 Spirit
++20 Stamina
+Empowered
++ Mana Regen
+Durability 240/240
+Weight 20.0  Worth 30s 25c"
+theme_override_styles/normal = SubResource("StyleBoxTexture_jjncd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jjncd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gms4l")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_jjncd")
+theme_override_styles/focus = SubResource("StyleBoxTexture_gms4l")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button12" unique_id=1108787253]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("21_0of42")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button12" unique_id=643221085]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button12" unique_id=731190026]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_njosa")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button12" unique_id=63206925]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_njosa")
+
+[node name="Button13" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1744430409]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Thunder Tome
+Tome Off Hand
+Stamina 12
+Magic 90 required
++24 Magic
++24 Spirit
+Empowered
+Crit Chance
+Durability 220/220
+Weight 1.0  Worth 42s 25c"
+theme_override_styles/normal = SubResource("StyleBoxTexture_axsyt")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_axsyt")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3h2sg")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_axsyt")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3h2sg")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button13" unique_id=1132981810]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("22_flsnp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button13" unique_id=521078920]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button13" unique_id=1346238880]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_de1yf")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button13" unique_id=40111615]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_de1yf")
+
+[node name="Button14" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1406133340]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Meat
+Food
+Nourishment +5
+Weight 35.0  Worth 25c"
+theme_override_styles/normal = SubResource("StyleBoxTexture_gmpw2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gmpw2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_d4kig")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_gmpw2")
+theme_override_styles/focus = SubResource("StyleBoxTexture_d4kig")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button14" unique_id=45025426]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("23_w3rrb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button14" unique_id=1215951823]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button14" unique_id=952664762]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "35"
+label_settings = SubResource("LabelSettings_jadgs")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button14" unique_id=2164823]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_jadgs")
+
+[node name="Button15" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1292252631]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Metal Plate
+Material
+Weight 5.0  Worth 5c"
+theme_override_styles/normal = SubResource("StyleBoxTexture_vq2i2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vq2i2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q774r")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_vq2i2")
+theme_override_styles/focus = SubResource("StyleBoxTexture_q774r")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button15" unique_id=277333693]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("24_gf88f")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button15" unique_id=715338067]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button15" unique_id=584938768]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "5"
+label_settings = SubResource("LabelSettings_bqjv3")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button15" unique_id=1954920129]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_bqjv3")
+
+[node name="Button16" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=254212560]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Apple
+Food
+Nourishment +2
+Weight 3.0  Worth 25c"
+theme_override_styles/normal = SubResource("StyleBoxTexture_coeyo")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_coeyo")
+theme_override_styles/hover = SubResource("StyleBoxTexture_l0wl3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_coeyo")
+theme_override_styles/focus = SubResource("StyleBoxTexture_l0wl3")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button16" unique_id=518817005]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("25_whbif")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button16" unique_id=587641175]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button16" unique_id=461884810]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "10"
+label_settings = SubResource("LabelSettings_ukvb4")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button16" unique_id=482189472]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_ukvb4")
+
+[node name="Button17" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=831921856]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Human Ear
+Material
+Weight 6.0  Worth 5c"
+theme_override_styles/normal = SubResource("StyleBoxTexture_xdlag")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xdlag")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xo3i5")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_xdlag")
+theme_override_styles/focus = SubResource("StyleBoxTexture_xo3i5")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button17" unique_id=1014512175]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("26_25xeq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button17" unique_id=1917200788]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button17" unique_id=1525607720]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "6"
+label_settings = SubResource("LabelSettings_qy1rn")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button17" unique_id=1218810661]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_qy1rn")
+
+[node name="Button18" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=597661530]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Emerald Shield
+Shield Off Hand
+Stamina 7
+Block 10%
+Defence 70 required
++8 Defence
++2 Spirit
++ HP Regen
+Fortified
+Durability 180/180
+Weight 25.0  Worth 16s"
+theme_override_styles/normal = SubResource("StyleBoxTexture_eyhwm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_eyhwm")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hetfn")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_eyhwm")
+theme_override_styles/focus = SubResource("StyleBoxTexture_hetfn")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button18" unique_id=1161205395]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("27_o7nwk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button18" unique_id=312435141]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button18" unique_id=39288251]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_rix5t")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button18" unique_id=484407012]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_rix5t")
+
+[node name="Button19" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1891173549]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_tw6h4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tw6h4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3kb6e")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_tw6h4")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3kb6e")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button19" unique_id=1494215785]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button19" unique_id=242332173]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button19" unique_id=1499172515]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_4wq4t")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button19" unique_id=1125461640]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_4wq4t")
+
+[node name="Button20" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=801535044]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_wsaro")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wsaro")
+theme_override_styles/hover = SubResource("StyleBoxTexture_cokjo")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_wsaro")
+theme_override_styles/focus = SubResource("StyleBoxTexture_cokjo")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button20" unique_id=1942791929]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button20" unique_id=141153771]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button20" unique_id=1985853902]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_17up0")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button20" unique_id=1688275893]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_17up0")
+
+[node name="Button21" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=604363072]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_u0paf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_u0paf")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vlkqa")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_u0paf")
+theme_override_styles/focus = SubResource("StyleBoxTexture_vlkqa")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button21" unique_id=680055322]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button21" unique_id=144236602]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button21" unique_id=1013017921]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_80tr0")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button21" unique_id=1405463373]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_80tr0")
+
+[node name="Button22" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1837692567]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_wh7vi")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wh7vi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3oqun")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_wh7vi")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3oqun")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button22" unique_id=890362223]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button22" unique_id=636978557]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button22" unique_id=1715861507]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_c05v2")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button22" unique_id=1523625198]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_c05v2")
+
+[node name="Button23" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1982052838]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_3gyku")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3gyku")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4jbca")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_3gyku")
+theme_override_styles/focus = SubResource("StyleBoxTexture_4jbca")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button23" unique_id=1457619892]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button23" unique_id=2035934011]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button23" unique_id=185003603]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_fg7m8")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button23" unique_id=322314962]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_fg7m8")
+
+[node name="Button24" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1545795290]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_eyfro")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_eyfro")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0icf8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_eyfro")
+theme_override_styles/focus = SubResource("StyleBoxTexture_0icf8")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button24" unique_id=1240515057]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button24" unique_id=202829412]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button24" unique_id=99632386]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_o2s8s")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button24" unique_id=894417296]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_o2s8s")
+
+[node name="Button25" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1180411795]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_t2xy0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_t2xy0")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yll2j")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_t2xy0")
+theme_override_styles/focus = SubResource("StyleBoxTexture_yll2j")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button25" unique_id=2110677637]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button25" unique_id=1754628114]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button25" unique_id=698518218]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_n483g")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button25" unique_id=447488432]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_n483g")
+
+[node name="Button26" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=327378661]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_qn8t3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qn8t3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ujgfq")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_qn8t3")
+theme_override_styles/focus = SubResource("StyleBoxTexture_ujgfq")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button26" unique_id=1946769287]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button26" unique_id=1066784142]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button26" unique_id=1926599693]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_nlu0e")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button26" unique_id=1523182443]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_nlu0e")
+
+[node name="Button27" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=834287691]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_0vb0l")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_0vb0l")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ob1er")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_0vb0l")
+theme_override_styles/focus = SubResource("StyleBoxTexture_ob1er")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button27" unique_id=1141662224]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button27" unique_id=1767174369]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button27" unique_id=1788357869]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_t4eaf")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button27" unique_id=1788709690]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_t4eaf")
+
+[node name="Button28" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1144064845]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_llykd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_llykd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_h484i")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_llykd")
+theme_override_styles/focus = SubResource("StyleBoxTexture_h484i")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button28" unique_id=1444057633]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button28" unique_id=2115538789]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button28" unique_id=836291262]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_43avs")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button28" unique_id=148007277]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_43avs")
+
+[node name="Button29" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=506927127]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_1ids6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1ids6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_uxr7v")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_1ids6")
+theme_override_styles/focus = SubResource("StyleBoxTexture_uxr7v")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button29" unique_id=419363590]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button29" unique_id=636572557]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button29" unique_id=432557752]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_d8y04")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button29" unique_id=442863801]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_d8y04")
+
+[node name="Button30" type="Button" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1551862074]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_nff7k")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_nff7k")
+theme_override_styles/hover = SubResource("StyleBoxTexture_d7af6")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_nff7k")
+theme_override_styles/focus = SubResource("StyleBoxTexture_d7af6")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button30" unique_id=2086220323]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button30" unique_id=1286020610]
+layout_mode = 0
+offset_right = 48.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button30" unique_id=1852032230]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -22.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_ic7pv")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/GridContainer/Button30" unique_id=1859560622]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 4.0
+label_settings = SubResource("LabelSettings_ic7pv")
+
+[node name="Label" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1341122798]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+text = "Click: use / equip. Shift: drop."
