@@ -16,6 +16,8 @@ enum Scope { VISIBLE, OWNER, ALL, LIST }
 ## Entity id ranges: players use network peer ids (>= 1), members -100.., NPCs -500.., monsters -1000...
 const NPC_ID_BASE := -500
 const MOB_ID_BASE := -1000
+## Radius cadangan saat tile tujuan masuk dunia penuh atau tidak bisa diinjak.
+const JOIN_SEARCH_RADIUS := 48
 const LIFE_NAMES: Array[String] = ["alive", "dead", "ghost"]
 ## Mirage creature emotes (client enum AHXnlQ8L2gWGxpmXW -> emote-N): one status icon beside the name.
 const EMOTES: Dictionary[String, int] = {
@@ -175,6 +177,11 @@ func join_player(id: int, data: Dictionary, fallback: Vector2i) -> SimEntity:
 		e.hp = e.max_hp()
 		e.mp = e.max_mp()
 	e.cell = Grid.find_free_cell(wanted)
+	# ramai/tile rusak: cari lebih jauh, lalu di spawn kuil; jangan pernah masuk di NO_CELL
+	if e.cell == Occupancy.NO_CELL:
+		e.cell = Grid.find_free_cell(wanted, JOIN_SEARCH_RADIUS)
+	if e.cell == Occupancy.NO_CELL:
+		e.cell = Grid.find_free_cell(Grid.spawn_of(e.home_temple), JOIN_SEARCH_RADIUS)
 	e.facing = SaveStore.saved_facing(save)
 	e.next_regen = tick + Constants.ticks(Constants.REGEN_INTERVAL_S)
 	add_entity(e)

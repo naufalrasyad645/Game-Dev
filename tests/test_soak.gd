@@ -9,6 +9,8 @@ const TICKS := 6000
 const AUDIT_EVERY := 50
 const REJOIN_EVERY := 700
 const PREFIX := "soak_save_"
+## Jumlah bot; argumen ketiga untuk uji kapasitas.
+var _bots := BOTS
 ## Where the bots start: Emberton (shops, bank, temple), a hunting field, Jericho (PvP).
 const STARTS: Array[Vector2i] = [Vector2i(507, 262), Vector2i(499, 355), Vector2i(570, 352)]
 const DIRS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
@@ -39,6 +41,7 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var ticks := int(args[0]) if args.size() > 0 else TICKS
 	_rng.seed = int(args[1]) if args.size() > 1 else 20261112
+	_bots = int(args[2]) if args.size() > 2 else BOTS
 	SaveStore.prefix = PREFIX
 	if FileAccess.file_exists(SocialDesk.GUILD_PATH):
 		_guilds_before = FileAccess.get_file_as_string(SocialDesk.GUILD_PATH)
@@ -58,23 +61,23 @@ func _ready() -> void:
 	for npc: SimEntity in Sim.entities.values():
 		if npc.is_npc() and npc.npc_type != "decorative" and not npc.npc_type.begins_with("db_"):
 			_service_npcs.append(npc)
-	for i in BOTS:
-		_heroes.append({"id": "soak%d" % i, "name": "Bot %s" % char(65 + i), "class": CLASSES[i % CLASSES.size()],
+	for i in _bots:
+		_heroes.append({"id": "soak%d" % i, "name": "Bot %s" % _tag(i), "class": CLASSES[i % CLASSES.size()],
 				"gender": "male" if i % 2 == 0 else "female", "member": -1})
 		_remove_save(i)
 		_join(i)
 	for item_id in _tracked:
 		_tracked_total[item_id] = _count_everywhere(item_id)
-	print("soak: %d bots, %d ticks, seed %d, tracked items %s" % [BOTS, ticks, _rng.seed, _tracked])
+	print("soak: %d bots, %d ticks, seed %d, tracked items %s" % [_bots, ticks, _rng.seed, _tracked])
 	var started := Time.get_ticks_msec()
 	for tick in ticks:
-		for i in BOTS:
+		for i in _bots:
 			_act(i)
 		Sim.advance()
 		if tick % AUDIT_EVERY == 0:
 			_audit()
 		if tick % REJOIN_EVERY == REJOIN_EVERY - 1:
-			_rejoin(_rng.randi() % BOTS)
+			_rejoin(_rng.randi() % _bots)
 	_audit()
 	print("soak: %.1f ms/tick, %d entities, %d parties, %d trades open" % [
 			float(Time.get_ticks_msec() - started) / ticks, Sim.entities.size(), Sim.social._parties.size(),
@@ -85,7 +88,7 @@ func _ready() -> void:
 		covered.append("%s %d" % [event_name, int(_seen.get(event_name, 0))])
 	print("soak: events ", ", ".join(covered))
 	Sim.stop()
-	for i in BOTS:
+	for i in _bots:
 		_remove_save(i)
 	if FileAccess.file_exists(SocialDesk.GUILD_PATH):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(SocialDesk.GUILD_PATH))
@@ -108,7 +111,7 @@ func _join(index: int) -> void:
 	if e.inventory.count(_tracked[0]) == 0 and not SaveStore.load_save(_heroes[index].id).has("inventory"):
 		# A rich, strong character, so shops, the bank, trades and fights all get exercised.
 		e.money = 500000
-		e.level = 2 + index * 6
+		e.level = mini(2 + index * 6, Constants.LEVEL_CAP)
 		for skill_name: String in e.skills:
 			e.skills[skill_name].level = 40
 		e.rebuild_gear()
@@ -220,7 +223,7 @@ func _plausible(kind: StringName, e: SimEntity) -> Array:
 ## An entity id: usually something close (a monster or NPC when `any_kind`, else a player), sometimes far.
 func _someone(e: SimEntity, any_kind: bool) -> int:
 	if _rng.randf() < 0.1:
-		return _rng.randi_range(-1200, BOTS + 2)
+		return _rng.randi_range(-1200, _bots + 2)
 	var best := 0
 	var best_distance := 12
 	for other: SimEntity in (Sim.entities.values() if any_kind else Sim.players):
@@ -228,7 +231,7 @@ func _someone(e: SimEntity, any_kind: bool) -> int:
 		if other != e and distance < best_distance and _rng.randf() < 0.7:
 			best = other.id
 			best_distance = distance
-	return best if best != 0 else _id(_rng.randi() % BOTS)
+	return best if best != 0 else _id(_rng.randi() % _bots)
 
 
 func _a_bag(e: SimEntity) -> int:
@@ -239,7 +242,7 @@ func _a_bag(e: SimEntity) -> int:
 
 
 func _chat_line() -> String:
-	var bot := "Bot %s" % char(65 + _rng.randi() % BOTS)
+	var bot := "Bot %s" % _tag(_rng.randi() % _bots)
 	var lines: Array[String] = [
 		"hello", "/g hi all", "/p together", "/gc hi", "/party", "/invite " + bot, "/accept", "/decline", "/leave",
 		"/kick " + bot, "/promote " + bot, "/trade " + bot, "/w %s psst" % bot, "/w", "/", "/who", "/help",
@@ -347,3 +350,8 @@ func _unobtainable() -> Array[String]:
 				picked.append(item_id)
 				break
 	return picked
+
+
+## Nama bot: A..Z, lalu AA, BA, ... untuk lebih dari 26 bot.
+func _tag(i: int) -> String:
+	return char(65 + i % 26) + ("" if i < 26 else char(65 + i / 26 - 1))

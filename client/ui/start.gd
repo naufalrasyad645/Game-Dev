@@ -12,8 +12,8 @@ const MENU_FRAMES: Array[Texture2D] = [
 	preload("res://assets/mirage/menu/layer-2-6.png"),
 ]
 const WATERFALL_FRAME_TIME := 0.14
-## The team's game server (Positron VM, systemd mirage-server).
-const DEFAULT_ADDRESS := "40.81.215.35"
+## The team's game server (AWS EC2 Jakarta, systemd mirage-server).
+const DEFAULT_ADDRESS := "108.136.201.88"
 const ICON_PATH := "res://assets/mirage/icons/%s.png"
 ## [vocation, ikon senjata, deskripsi]; vocation kosong = belum tersedia (abu-abu, seperti di Mirage).
 const VOCATIONS: Array[Array] = [
