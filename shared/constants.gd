@@ -35,6 +35,8 @@ const LOCK_CAST := 3
 const LOCK_HIT := 2
 const LOCK_WARP := 8
 const SNAPSHOT_HZ := 10
+## Entri per paket snapshot: ~40 B per entri, jadi 24 tetap di bawah MTU ENet (1392 B).
+const SNAPSHOT_CHUNK := 24
 const CARD_FADE := 0.15
 const UNPIN_COOLDOWN := 0.20
 const CHAT_BUBBLE_TIME := 4.0
@@ -225,7 +227,7 @@ const CARD_FACE_SCALE := 2
 const PANEL_FACE_SCALE := 4
 
 const PORT := 24680
-const MAX_CLIENTS := 8
+const MAX_CLIENTS := 64
 ## A server accepts an intent this many ticks early to absorb network jitter.
 const STEP_TICK_TOLERANCE := 1
 

@@ -17,6 +17,8 @@ signal connected_to_host
 enum Mode { OFFLINE, HOST, CLIENT }
 
 const HOST_ID := 1
+## Langkah (intent/ack) punya channel ENet sendiri: event yang hilang dan dikirim ulang tidak menahan gerak.
+const MOVE_CHANNEL := 1
 ## DTLS: klien hanya percaya sertifikat ini, kunci privatnya hanya ada di mesin server.
 const CERT_PATH := "res://net/server.crt"
 const KEY_PATH := "user://server.key"
@@ -102,6 +104,9 @@ func host() -> Error:
 			return err
 	else:
 		push_warning("No %s: hosting without DTLS, clients will not connect" % KEY_PATH)
+	# Client hanya bicara ke server: relay hanya menyiarkan join/leave ke semua (N^2) dan
+	# mengirim ke peer yang sudah putus saat banyak yang lepas bersamaan.
+	(multiplayer as SceneMultiplayer).server_relay = false
 	multiplayer.multiplayer_peer = peer
 	if not multiplayer.peer_disconnected.is_connected(_on_peer_disconnected):
 		multiplayer.peer_disconnected.connect(_on_peer_disconnected)
@@ -210,12 +215,16 @@ func server_tick() -> void:
 		_process_peer(peer)
 	if mode == Mode.HOST and Sim.tick % Constants.ticks(1.0 / Constants.SNAPSHOT_HZ) == 0:
 		for viewer in _peers:
+			if not _is_live(viewer):
+				continue
 			var entries: Array = []
 			for id: int in _visible[viewer]:
 				var e: SimEntity = Sim.entities.get(id)
 				if e != null:
 					entries.append([id, e.cell, e.facing])
-			_snapshot.rpc_id(viewer, entries)
+			# Paket unreliable di atas MTU dipecah ENet dan lebih sering hilang: kirim per potongan.
+			for start in range(0, maxi(entries.size(), 1), Constants.SNAPSHOT_CHUNK):
+				_snapshot.rpc_id(viewer, entries.slice(start, start + Constants.SNAPSHOT_CHUNK))
 
 
 ## Menu akun: online ke server, offline ke AccountStore di PC ini. Jawaban lewat account_replied.
@@ -257,7 +266,7 @@ func _account_reply(kind: StringName, reply: Dictionary) -> void:
 	account_replied.emit(kind, reply)
 
 
-@rpc("any_peer", "call_remote", "reliable")
+@rpc("any_peer", "call_remote", "reliable", MOVE_CHANNEL)
 func _intents(batch: Array) -> void:
 	if mode != Mode.HOST:
 		return
@@ -298,7 +307,7 @@ func _snapshot(entries: Array) -> void:
 			own_corrected.emit(entry[1], entry[2])
 
 
-@rpc("authority", "call_remote", "reliable")
+@rpc("authority", "call_remote", "reliable", MOVE_CHANNEL)
 func _ack(seq: int, cell: Vector2i, facing: Vector2i) -> void:
 	var predicted := Occupancy.NO_CELL
 	while not _pending.is_empty() and int(_pending[0].seq) <= seq:
@@ -425,7 +434,7 @@ func _queue_intent(peer: int, seq: int, dir: Vector2i, run: bool) -> void:
 	var queue: Array = p.queue
 	if queue.size() < Constants.INTENT_QUEUE:
 		queue.append([seq, dir, run])
-	elif peer != HOST_ID:
+	elif peer != HOST_ID and _is_live(peer):
 		# Overflow is a refusal: the client's prediction for this seq gets corrected.
 		_ack.rpc_id(peer, seq, Occupancy.cell_of(peer), Sim.entities[peer].facing)
 
@@ -441,7 +450,7 @@ func _process_peer(peer: int) -> void:
 		print("SRV t%d peer %d seq %d %s -> %s %s" % [Sim.tick, peer, intent[0], from, to, "ok" if to != from else "REFUSED"])
 	if to == from:
 		queue.clear()
-	if peer != HOST_ID and Sim.entities.has(peer):
+	if peer != HOST_ID and Sim.entities.has(peer) and _is_live(peer):
 		_ack.rpc_id(peer, int(intent[0]), Occupancy.cell_of(peer), Sim.entities[peer].facing)
 
 
@@ -482,8 +491,18 @@ func _on_sim_event(name: StringName, args: Array, scope: int, subject: int, reci
 func _send(viewer: int, name: StringName, args: Array) -> void:
 	if mode == Mode.OFFLINE:
 		event_received.emit(name, args)
-	else:
+	elif _is_live(viewer):
 		_ev.rpc_id(viewer, name, args)
+
+
+## Saat beberapa client putus dalam satu poll, ENet sudah me-reset peer lain sebelum sinyal mereka
+## sampai; kirim ke peer itu hanya menghasilkan error "max channels: 0".
+func _is_live(peer: int) -> bool:
+	var enet := multiplayer.multiplayer_peer as ENetMultiplayerPeer
+	if peer == HOST_ID or enet == null:
+		return true
+	var packet_peer := enet.get_peer(peer)
+	return packet_peer != null and packet_peer.get_state() == ENetPacketPeer.STATE_CONNECTED
 
 
 func _route(name: StringName, args: Array, scope: int, subject: int, recipients: Array) -> void:
