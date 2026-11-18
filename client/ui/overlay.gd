@@ -239,10 +239,13 @@ func _process(delta: float) -> void:
 		var head := to_screen * (actor.global_position + Vector2(0, -Actor.HEAD_HEIGHT))
 		var bar: ProgressBar = _bars.get(actor)
 		var bar_room := bar.size.y + 2.0 if bar != null else 0.0
-		var rect := Rect2((head - Vector2(tag.size.x * 0.5, tag.size.y + GAP + bar_room)).round(), tag.size)
+		# The tag and its HP bar move as one block, so a bar never covers a neighbour's name.
+		var block_size := Vector2(maxf(tag.size.x, bar.size.x if bar != null else 0.0), tag.size.y + bar_room)
+		var block := Rect2((head - Vector2(block_size.x * 0.5, block_size.y + GAP)).round(), block_size)
 		if tag.visible:
-			rect = _unstacked(rect, placed)
-			placed.append(rect)
+			block = _unstacked(block, placed)
+			placed.append(block)
+		var rect := Rect2(Vector2(roundf(block.get_center().x - tag.size.x * 0.5), block.position.y), tag.size)
 		tag.position = rect.position
 		if _emotes.has(actor):
 			var emote := _emotes[actor]
@@ -281,22 +284,17 @@ func _update_popups(delta: float, to_screen: Transform2D) -> void:
 			_popups.erase(popup_entry)
 
 
-## Slides a name tag sideways, away from tags already placed this frame, so neighbours on one row
-## stay readable without climbing into the card above. Falls back to stacking upwards.
+## Mirage pins every name over its own creature and lets them overlap; here a name block (tag and HP bar)
+## that would touch one already placed this frame climbs straight above it instead, still centred on its
+## own creature, so side-by-side monsters read as a staircase of names rather than one run-on line.
 func _unstacked(rect: Rect2, placed: Array[Rect2]) -> Rect2:
-	const MAX_PASSES := 8
+	const MAX_PASSES := 12
 	for pass_index in MAX_PASSES:
 		var overlap: Variant = _first_overlap(rect, placed)
 		if overlap == null:
 			return rect
 		var other: Rect2 = overlap
-		if pass_index < MAX_PASSES / 2:
-			if rect.get_center().x <= other.get_center().x:
-				rect.position.x = other.position.x - TAG_SPACING - rect.size.x
-			else:
-				rect.position.x = other.end.x + TAG_SPACING
-		else:
-			rect.position.y = other.position.y - rect.size.y - 1.0
+		rect.position.y = other.position.y - rect.size.y - 1.0
 	return rect
 
 

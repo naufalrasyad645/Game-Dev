@@ -3,7 +3,7 @@ extends Node
 ## Run: godot --path . res://tools/capture.tscn -- <scene> <out_dir> [member] [steps] [net] [wait_s] [hold_s]
 ##   steps: string of U/D/L/R (one step each), E (press interact), C (send a chat line), A (attack),
 ##          T (Tab: next target), S (sit), "." (wait 0.5 s), P (screenshot shot_<n>.png), Y (pick the first
-##          dialogue choice), B (lay a test loot bag beside the player and open it), O (wear a test outfit), ! (die), M (a Troll beside you; then T targets it, A attacks), K (kill a Cyclops beside you), N (night), G (game menu: Settings), @ (go to env CAPTURE_AT "x,y"), X (Target window), Q (Stack Selector), V (Friends with sample rows), F (Kel's dock); a lowercase letter or a digit presses that key (i inventory, 1-0 hotbar). "-" for none.
+##          dialogue choice), B (lay a test loot bag beside the player and open it), O (wear a test outfit), ! (die), M (a Troll beside you; then T targets it, A attacks), K (kill a Cyclops beside you), N (night), G (game menu: Settings), @ (go to env CAPTURE_AT "x,y"), X (Target window), Q (Stack Selector), V (Friends with sample rows), I (a row of imps above you), F (Kel's dock); a lowercase letter or a digit presses that key (i inventory, 1-0 hotbar). "-" for none.
 ##   net:   offline | host | join (join connects to 127.0.0.1).
 ##   wait_s: seconds to wait before walking (lets the other instance connect).
 ##   hold_s: seconds to stay alive after walking (lets another instance reconnect), then held.png.
@@ -129,6 +129,15 @@ func _ready() -> void:
 				if lighting:
 					lighting.set_realm_time(23 * 3600000, true)
 				await get_tree().create_timer(0.3).timeout
+				continue
+			if letter == "I":
+				# A row of imps side by side above the player, to check that name tags never collide.
+				var watcher: SimEntity = Sim.entities.get(Net.my_id())
+				if watcher != null:
+					var row: Array[String] = ["imp_knight", "imp", "imp_knight", "imp_ranger"]
+					for i in row.size():
+						Sim.brains.spawn(row[i], Grid.find_free_cell(watcher.cell + Vector2i(i - 1, -2)), -1)
+				await get_tree().create_timer(0.6).timeout
 				continue
 			if letter == "M":
 				# A Troll beside the player, targeted and attacked (to see hit effects).
