@@ -87,6 +87,9 @@ var cooldowns: Dictionary = {}
 var quest_log: Dictionary = {}
 var party := 0
 var guild := ""
+## Hero names on this character's Friends and Ignore lists (SocialDesk), saved with the character.
+var friends: Array[String] = []
+var ignored: Array[String] = []
 ## Mirage appearance (shared/outfits.gd): male/female and the four-layer look.
 var gender := "male"
 var look: Dictionary = {}

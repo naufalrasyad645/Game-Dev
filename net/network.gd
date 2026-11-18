@@ -33,6 +33,7 @@ const CLIENT_ACTIONS: Array[StringName] = [
 	&"close_npc", &"party_invite", &"trade_request", &"guild_invite", &"accept", &"party_leave", &"trade_offer",
 	&"party_start", &"party_join", &"party_decline", &"party_revoke", &"party_promote", &"party_kick",
 	&"trade_money", &"trade_confirm", &"trade_cancel", &"open_bag", &"take_loot",
+	&"friend_add", &"friend_remove", &"ignore_add", &"ignore_remove",
 ]
 
 var mode := Mode.OFFLINE

@@ -7,6 +7,8 @@ extends RefCounted
 ## hit the monster (max 25%), and every member rolls loot. Party members cannot hurt each other.
 ## Trade: two-party window (max 10 items a side), both confirm, atomic swap, cancelled after 10 s idle.
 ## Guild: name, 4-character tag, ranks member / officer / leader, guild chat; saved by the server.
+## Friends and Ignore (Mirage Friends pane, Character Details "Add Friend" / "Ignore"): hero names saved with
+## the character. Friends show who is online; nothing an ignored hero says or offers reaches you.
 
 const GUILD_PATH := "user://guilds.json"
 const INVITE_S := 30.0
@@ -57,9 +59,12 @@ func on_join(e: SimEntity) -> void:
 		if (_guilds[guild_name].members as Dictionary).has(e.member_id):
 			e.guild = guild_name
 	send_guild(e)
+	send_lists(e)
+	_tell_friends_of(e)
 
 
 func on_leave(e: SimEntity) -> void:
+	_tell_friends_of(e, e)
 	_invites.erase(e.id)
 	if _trade_of.has(e.id):
 		_close_trade(_trade_of[e.id], "Trade cancelled: %s left." % e.display_name)
@@ -135,13 +140,22 @@ func chat(e: SimEntity, text: String) -> void:
 				names.append("%s (Lv %d)" % [other.display_name, other.level])
 			_sim.system(e.id, "Online: %s" % ", ".join(names))
 		"/help":
-			_sim.system(e.id, "/g /p /w name /gc  /party /invite name /accept /decline /leave /kick name /promote name  /trade name  /guild create Name TAG|invite|leave|promote|demote|info")
+			_sim.system(e.id, "/g /p /w name /gc  /party /invite name /accept /decline /leave /kick name /promote name  /trade name  /guild create Name TAG|invite|leave|promote|demote|info  /friend /unfriend /ignore /unignore name")
+		"/friend":
+			add_friend(e, rest)
+		"/unfriend":
+			remove_friend(e, rest)
+		"/ignore":
+			add_ignored(e, rest)
+		"/unignore":
+			remove_ignored(e, rest)
 		_:
 			_sim.system(e.id, "Unknown command %s. Try /help." % command)
 
 
 func _send_chat(e: SimEntity, channel: String, text: String, recipients: Array) -> void:
-	_sim.emit_event(&"chat", [e.id, channel, e.display_name, text], Sim.Scope.LIST, e.id, recipients)
+	var listening := recipients.filter(func(id: int) -> bool: return not ignores(_sim.entities.get(id), e))
+	_sim.emit_event(&"chat", [e.id, channel, e.display_name, text], Sim.Scope.LIST, e.id, listening)
 
 
 func _whisper(e: SimEntity, rest: String) -> void:
@@ -151,7 +165,9 @@ func _whisper(e: SimEntity, rest: String) -> void:
 	if target == null or message.is_empty():
 		_sim.system(e.id, "Usage: /w name message")
 		return
-	_sim.emit_event(&"chat", [e.id, "whisper", "From %s" % e.display_name, message], Sim.Scope.OWNER, target.id)
+	# Ignored: the whisper is dropped without telling the sender.
+	if not ignores(target, e):
+		_sim.emit_event(&"chat", [e.id, "whisper", "From %s" % e.display_name, message], Sim.Scope.OWNER, target.id)
 	_sim.emit_event(&"chat", [e.id, "whisper", "To %s" % target.display_name, message], Sim.Scope.OWNER, e.id)
 
 
@@ -181,6 +197,8 @@ func _with_player(e: SimEntity, text: String, action: Callable) -> void:
 
 
 func _invite(e: SimEntity, target: SimEntity, kind: String, what: String) -> void:
+	if _refuses(target, e):
+		return
 	_invites[target.id] = {"kind": kind, "from": e.id, "until": _sim.tick + Constants.ticks(INVITE_S)}
 	_sim.emit_event(&"invite", [kind, e.display_name], Sim.Scope.OWNER, target.id)
 	_sim.system(target.id, "%s invites you to %s. Type /accept or /decline." % [e.display_name, what])
@@ -203,6 +221,138 @@ func accept(e: SimEntity) -> void:
 			_join_guild(e, from)
 		"trade":
 			_open_trade(from, e)
+
+
+# --- friends and ignore ---
+
+func load_from(e: SimEntity, save: Dictionary) -> void:
+	e.friends = _names(save.get("friends", []), Constants.FRIENDS_MAX)
+	e.ignored = _names(save.get("ignored", []), Constants.IGNORED_MAX)
+
+
+func save_into(e: SimEntity) -> Dictionary:
+	return {"friends": e.friends.duplicate(), "ignored": e.ignored.duplicate()}
+
+
+## Saved names, kept only if they could be hero names, without duplicates.
+static func _names(saved: Variant, most: int) -> Array[String]:
+	var names: Array[String] = []
+	if saved is Array:
+		for entry: Variant in saved:
+			if entry is String and AccountStore.check_name(entry).is_empty() and _index_of(names, entry) < 0 \
+					and names.size() < most:
+				names.append(entry)
+	return names
+
+
+static func _index_of(names: Array[String], hero_name: String) -> int:
+	var wanted := hero_name.to_lower()
+	for i in names.size():
+		if names[i].to_lower() == wanted:
+			return i
+	return -1
+
+
+## Whether `listener` has `speaker` on their Ignore list.
+func ignores(listener: SimEntity, speaker: SimEntity) -> bool:
+	return listener != null and speaker != null and _index_of(listener.ignored, speaker.display_name) >= 0
+
+
+## Invitations from an ignored hero go nowhere; the sender is told they were not taken.
+func _refuses(target: SimEntity, from: SimEntity) -> bool:
+	if not ignores(target, from):
+		return false
+	_sim.system(from.id, "%s is not taking invitations from you." % target.display_name)
+	return true
+
+
+## Mirage "Add New Friend": the hero must be online to be found ("Hero not found :(" otherwise).
+func add_friend(e: SimEntity, hero_name: String) -> void:
+	var other := _online_named(hero_name)
+	if other == null:
+		_sim.system(e.id, "Hero not found :(")
+	elif other == e:
+		_sim.system(e.id, "That's you.")
+	elif _index_of(e.friends, other.display_name) >= 0:
+		_sim.system(e.id, "%s is already your friend." % other.display_name)
+	elif e.friends.size() >= Constants.FRIENDS_MAX:
+		_sim.system(e.id, "Too many friends :(")
+	else:
+		_remove_name(e.ignored, other.display_name)
+		e.friends.append(other.display_name)
+		_sim.system(e.id, "%s is now your friend :)" % other.display_name)
+		_lists_changed(e)
+
+
+func remove_friend(e: SimEntity, hero_name: String) -> void:
+	if _remove_name(e.friends, hero_name):
+		_lists_changed(e)
+
+
+## Ignoring a friend takes them off the Friends list; the name must be someone online, as with friends.
+func add_ignored(e: SimEntity, hero_name: String) -> void:
+	var other := _online_named(hero_name)
+	if other == null:
+		_sim.system(e.id, "Hero not found :(")
+	elif other == e:
+		_sim.system(e.id, "That's you.")
+	elif _index_of(e.ignored, other.display_name) >= 0:
+		_sim.system(e.id, "%s is already ignored." % other.display_name)
+	elif e.ignored.size() >= Constants.IGNORED_MAX:
+		_sim.system(e.id, "Your ignore list is full.")
+	else:
+		_remove_name(e.friends, other.display_name)
+		e.ignored.append(other.display_name)
+		if int(_invites.get(e.id, {}).get("from", 0)) == other.id:
+			_invites.erase(e.id)
+		_sim.system(e.id, "You are now ignoring %s." % other.display_name)
+		_lists_changed(e)
+
+
+func remove_ignored(e: SimEntity, hero_name: String) -> void:
+	if _remove_name(e.ignored, hero_name):
+		_sim.system(e.id, "You no longer ignore %s." % hero_name)
+		_lists_changed(e)
+
+
+func _remove_name(names: Array[String], hero_name: String) -> bool:
+	var index := _index_of(names, hero_name)
+	if index < 0:
+		return false
+	names.remove_at(index)
+	return true
+
+
+## An online hero whose full name this is, case-insensitive.
+func _online_named(hero_name: String) -> SimEntity:
+	var wanted := hero_name.strip_edges().to_lower()
+	for other: SimEntity in _sim.players:
+		if other.display_name.to_lower() == wanted:
+			return other
+	return null
+
+
+func _lists_changed(e: SimEntity) -> void:
+	send_lists(e)
+	_sim.save_player(e)
+
+
+## The Friends pane: each friend with whether they are online (and their level then), and the Ignore list.
+## `gone` is a player on their way out, shown offline.
+func send_lists(e: SimEntity, gone: SimEntity = null) -> void:
+	var rows: Array = []
+	for friend_name in e.friends:
+		var other := _online_named(friend_name)
+		var online := other != null and other != gone
+		rows.append({"name": friend_name, "online": online, "level": other.level if online else 0})
+	_sim.emit_event(&"friends", [rows, e.ignored.duplicate()], Sim.Scope.OWNER, e.id)
+
+
+## Everyone who lists `e` as a friend sees them come online or go.
+func _tell_friends_of(e: SimEntity, gone: SimEntity = null) -> void:
+	for other: SimEntity in _sim.players:
+		if other != e and _index_of(other.friends, e.display_name) >= 0:
+			send_lists(other, gone)
 
 
 # --- party (Mirage client: Party pane and the Character Details menu; texts are the client's) ---
@@ -232,6 +382,8 @@ func invite_party_named(e: SimEntity, player_name: String) -> void:
 
 ## Inviting without a party starts one. Invitations stay open until joined, declined or revoked.
 func invite_party(e: SimEntity, target: SimEntity) -> void:
+	if _refuses(target, e):
+		return
 	if target.party != 0:
 		_sim.system(e.id, "They are already in a party :(")
 		return

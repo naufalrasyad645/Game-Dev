@@ -407,7 +407,7 @@ func _build_corner_labels() -> void:
 	_fps.add_theme_color_override("font_color", MirageSkin.WHITE)
 	_fps.add_theme_color_override("font_shadow_color", Color.BLACK)
 	add_child(_fps)
-	_hint.text = "WASD move  Ctrl+WASD turn  Space attack  Tab target  G talk, loot  1-8 items  QERF spells  ICZKJLP windows  Esc settings  Enter chat"
+	_hint.text = "WASD move  Ctrl+WASD turn  Space attack  Tab target  G talk, loot  1-8 items  QERF spells  ICZKJLPO windows  Esc settings  Enter chat"
 	_hint.position = Vector2(4.0 + PORTRAIT + 8.0, 62)
 	_hint.add_theme_color_override("font_color", MirageSkin.LIGHT_GRAY)
 	_hint.add_theme_color_override("font_shadow_color", Color.BLACK)

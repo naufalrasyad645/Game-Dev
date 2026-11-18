@@ -62,6 +62,7 @@ func _ready() -> void:
 	_test_emotes()
 	_test_chat_and_party()
 	_test_trade()
+	_test_friends()
 	_test_guild()
 	_test_save_round_trip()
 	_test_accounts()
@@ -257,8 +258,9 @@ func _parked_paths() -> Array[String]:
 	return paths
 
 
-func _record(name: StringName, args: Array, _scope: int, _subject: int, _recipients: Array) -> void:
-	_events.append([name, args])
+## [name, args, scope, subject, recipients]
+func _record(name: StringName, args: Array, scope: int, subject: int, recipients: Array) -> void:
+	_events.append([name, args, scope, subject, recipients])
 
 
 func _named(name: StringName) -> Array[Array]:
@@ -1356,6 +1358,55 @@ func _test_trade() -> void:
 	Sim.social.confirm_trade(a)
 	_check("swapping another item into an offered slot cancels the trade",
 			a.inventory.count("health_vial") == 1 and b.inventory.count("health_vial") == 0 and b.inventory.count("apple") == 3)
+
+
+## Mirage Friends pane and Character Details "Add Friend" / "Ignore".
+func _test_friends() -> void:
+	var a := _fresh(MAGE, FIELD)
+	var b := Sim.join_player(2, Members.hero(RANGER), FIELD + Vector2i(2, 0))
+	_events.clear()
+	Sim.action(PLAYER, &"friend_add", [b.display_name.to_upper()])
+	_check("a friend is added by full name, any case", a.friends == [b.display_name])
+	var rows: Array = _named(&"friends")[-1][1][0]
+	_check("the Friends pane shows them online with their level", rows.size() == 1 and rows[0].online and int(rows[0].level) == b.level)
+	Sim.action(PLAYER, &"friend_add", ["Nobody Here"])
+	Sim.action(PLAYER, &"friend_add", [a.display_name])
+	Sim.action(PLAYER, &"friend_add", [42])
+	Sim.action(PLAYER, &"friend_add", [b.display_name.get_slice(" ", 0) + "x"])
+	_check("unknown, own, malformed and partial names are refused", a.friends.size() == 1)
+	_events.clear()
+	Sim.leave_player(2)
+	rows = _named(&"friends")[-1][1][0]
+	_check("a friend going offline updates the pane", _named(&"friends")[-1][3] == PLAYER and not rows[0].online)
+	b = Sim.join_player(2, Members.hero(RANGER), FIELD + Vector2i(2, 0))
+	_check("and coming back online too", _named(&"friends")[-1][1][0][0].online)
+	Sim.save_player(a)
+	var saved: Dictionary = SaveStore.load_save(a.member_id)
+	_check("spec §13: the lists are saved with the character", saved.get("friends", []) == [b.display_name])
+
+	Sim.action(2, &"ignore_add", [a.display_name])
+	_check("ignore takes a name", b.ignored == [a.display_name])
+	_events.clear()
+	Sim.social.chat(a, "hello")
+	Sim.social.chat(a, "/g hi all")
+	_check("chat from an ignored hero never reaches the ignorer",
+			_named(&"chat").size() == 2 and _named(&"chat").all(func(ev: Array) -> bool: return not (ev[4] as Array).has(2)))
+	_events.clear()
+	Sim.social.chat(a, "/w %s psst" % b.display_name)
+	_check("nor does a whisper (the sender still sees theirs)", _named(&"chat").size() == 1 and _named(&"chat")[0][3] == PLAYER)
+	Sim.action(PLAYER, &"party_invite", [2])
+	Sim.action(PLAYER, &"trade_request", [2])
+	_check("nor party or trade invitations", Sim.social.party_invites_of(b).is_empty() and not Sim.social._invites.has(2))
+	Sim.action(2, &"friend_add", [a.display_name])
+	_check("adding an ignored hero as a friend unignores them", b.friends == [a.display_name] and b.ignored.is_empty())
+	Sim.action(PLAYER, &"ignore_add", [b.display_name])
+	_check("ignoring a friend takes them off the Friends list", a.friends.is_empty() and a.ignored == [b.display_name])
+	Sim.action(PLAYER, &"ignore_remove", [b.display_name.to_lower()])
+	Sim.action(PLAYER, &"friend_remove", ["Nobody Here"])
+	_check("unignore by name, any case", a.ignored.is_empty())
+	var loaded := SimEntity.new()
+	Sim.social.load_from(loaded, {"friends": ["Ok Name", "ok name", 7, "Bad!", "x"], "ignored": "nope"})
+	_check("a tampered save keeps only valid, unique names", loaded.friends == ["Ok Name"] and loaded.ignored.is_empty())
 
 
 func _test_guild() -> void:

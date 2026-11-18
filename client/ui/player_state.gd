@@ -21,6 +21,9 @@ var party: Dictionary = {}
 var party_invites: Array = []
 var trade: Dictionary = {}
 var guild: Dictionary = {}
+## SocialDesk.send_lists: friends as {name, online, level}, and the ignored hero names.
+var friends: Array = []
+var ignored: Array = []
 ## Which NPC service window is open: "", "shop", "bank".
 var service := ""
 var service_npc := 0
@@ -72,6 +75,21 @@ func set_part(part: StringName, value: Variant) -> void:
 		&"guild":
 			guild = value
 	changed.emit(part)
+
+
+func set_friends(rows: Array, names: Array) -> void:
+	friends = rows
+	ignored = names
+	changed.emit(&"friends")
+
+
+## Whether a hero (by name) is on the Friends or the Ignore list.
+func is_friend(hero_name: String) -> bool:
+	return friends.any(func(f: Dictionary) -> bool: return str(f.name).to_lower() == hero_name.to_lower())
+
+
+func is_ignored(hero_name: String) -> bool:
+	return ignored.any(func(n: String) -> bool: return n.to_lower() == hero_name.to_lower())
 
 
 func set_skills(learned: Array, bar: Array, cooldown_left: Dictionary) -> void:

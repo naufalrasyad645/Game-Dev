@@ -160,6 +160,7 @@ func join_player(id: int, data: Dictionary, fallback: Vector2i) -> SimEntity:
 		spells.setup_new(e)
 	quests.load_from(e, save)
 	pvp.load_from(e, save)
+	social.load_from(e, save)
 	e.gender = str(data.get("gender", "male"))
 	var home := str(save.get("home", e.home_temple))
 	e.home_temple = home if not Grid.map_by_id(home).is_empty() else e.home_temple
@@ -369,6 +370,7 @@ func save_player(e: SimEntity) -> void:
 	data.merge(spells.save_into(e))
 	data.merge(quests.save_into(e))
 	data.merge(pvp.save_into(e))
+	data.merge(social.save_into(e))
 	SaveStore.write(e.member_id, e.cell, e.facing, e.playtime_s, data)
 
 
@@ -782,6 +784,18 @@ func action(id: int, kind: StringName, args: Array) -> void:
 			social.accept(e)
 		&"party_leave":
 			social.leave_party(e)
+		&"friend_add":
+			if _strings(args, 1):
+				social.add_friend(e, args[0])
+		&"friend_remove":
+			if _strings(args, 1):
+				social.remove_friend(e, args[0])
+		&"ignore_add":
+			if _strings(args, 1):
+				social.add_ignored(e, args[0])
+		&"ignore_remove":
+			if _strings(args, 1):
+				social.remove_ignored(e, args[0])
 		&"trade_offer":
 			if _with_amount(args, 1):
 				social.offer_item(e, args[0], _amount_of(args, 1))

@@ -192,6 +192,9 @@ func _plausible(kind: StringName, e: SimEntity) -> Array:
 			return [_someone(e, kind in [&"attack", &"target", &"talk"])]
 		&"party_join", &"party_decline":
 			return [_rng.randi_range(0, Sim.social._next_party)]
+		&"friend_add", &"friend_remove", &"ignore_add", &"ignore_remove":
+			var names: Array[String] = ["Bot %s" % _tag(_rng.randi() % _bots), e.display_name, "", "x".repeat(300)]
+			return [names[_rng.randi() % names.size()]]
 		&"chat":
 			return [_chat_line()]
 		&"cast":
@@ -257,6 +260,7 @@ func _chat_line() -> String:
 		"/kick " + bot, "/promote " + bot, "/trade " + bot, "/w %s psst" % bot, "/w", "/", "/who", "/help",
 		"/guild create Soakers %d S%d" % [_rng.randi() % 4, _rng.randi() % 4], "/guild invite " + bot, "/guild leave",
 		"/guild promote " + bot, "/guild demote " + bot, "/guild", "/tp emberton", "/level 300", "/give gold 5",
+		"/friend " + bot, "/unfriend " + bot, "/ignore " + bot, "/unignore " + bot,
 		_words[_rng.randi() % _words.size()], "x".repeat(300),
 	]
 	return lines[_rng.randi() % lines.size()]

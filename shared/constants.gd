@@ -187,6 +187,9 @@ const SILVER_PER_GOLD := 100
 
 const LOCAL_CHAT_TILES := 20
 const PARTY_MAX := 6
+## Friends and Ignore list sizes (assumption: Mirage sells "50 more Friend slots", so 50 to start).
+const FRIENDS_MAX := 50
+const IGNORED_MAX := 50
 const PARTY_XP_TILES := 20
 ## Mirage Party pane: 5% bonus experience per other member involved in the kill, up to 25%.
 const PARTY_XP_BONUS := 0.05

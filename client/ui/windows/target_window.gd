@@ -3,8 +3,8 @@ extends MenuPage
 ## Mirage's Target window (click your current target again): the creature's name and picture, then
 ## "Resistances": every element it does not take normally, its icon and the percentage, green where it
 ## takes extra damage and red where it resists (client CzFlqirRObv). For another player it is the client's
-## Character Details instead: Trade, Whisper and the party action that fits (Invite to Party, Revoke
-## Invite, Join Party or Kick from Party).
+## Character Details instead: Trade, Whisper, the party action that fits (Invite to Party, Revoke
+## Invite, Join Party or Kick from Party), then Add Friend and Ignore (or their undo).
 
 ## Whisper needs a message typed: the game scene opens the chat line holding this text.
 signal chat_wanted(text: String)
@@ -42,7 +42,7 @@ func _init(state: PlayerState) -> void:
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
 	actions.add_child(MenuPage.button("Close", close))
 	state.changed.connect(func(part: StringName) -> void:
-		if visible and part in [&"party", &"party_invites"]:
+		if visible and part in [&"party", &"party_invites", &"friends"]:
 			_fill_actions())
 
 
@@ -116,5 +116,13 @@ func _fill_actions() -> void:
 		_actions.add_child(MenuPage.button("Join Party", func() -> void: Net.send_action(&"party_join", [party_id])))
 	elif leading or not _state.in_party():
 		_actions.add_child(MenuPage.button("Invite to Party", func() -> void: Net.send_action(&"party_invite", [id])))
+	if _state.is_friend(hero_name):
+		_actions.add_child(MenuPage.button("Remove Friend", func() -> void: Net.send_action(&"friend_remove", [hero_name])))
+	else:
+		_actions.add_child(MenuPage.button("Add Friend", func() -> void: Net.send_action(&"friend_add", [hero_name])))
+	if _state.is_ignored(hero_name):
+		_actions.add_child(MenuPage.button("Unignore", func() -> void: Net.send_action(&"ignore_remove", [hero_name])))
+	else:
+		_actions.add_child(MenuPage.button("Ignore", func() -> void: Net.send_action(&"ignore_add", [hero_name])))
 	if visible:
 		reset_size.call_deferred()

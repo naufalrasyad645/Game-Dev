@@ -14,7 +14,7 @@ signal chat_wanted(text: String)
 
 const TOGGLE_KEYS: Dictionary[Key, String] = {
 	KEY_I: "inventory", KEY_C: "character", KEY_Z: "stats", KEY_K: "skills", KEY_J: "journal", KEY_L: "appearance",
-	KEY_P: "party",
+	KEY_P: "party", KEY_O: "friends",
 }
 ## Mirage v0.9 hotkeys, in hotbar slot order: items on 1-8, spells on Q E R F (Ctrl adds four more).
 const ITEM_KEYS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8]
@@ -63,6 +63,7 @@ func _init() -> void:
 		"settings": SettingsWindow.new(),
 		"target": TargetWindow.new(state),
 		"party": PartyWindow.new(state),
+		"friends": FriendsWindow.new(state),
 		"shop": _shop,
 		"bank": _bank,
 		"loot": _loot,
@@ -73,7 +74,7 @@ func _init() -> void:
 	}
 	for window: MenuPage in _windows.values():
 		add_child(window)
-	for asking: String in ["target", "party"]:
+	for asking: String in ["target", "party", "friends"]:
 		_windows[asking].connect(&"chat_wanted", func(text: String) -> void: chat_wanted.emit(text))
 	_windows.settings.logout.connect(func() -> void: logout_requested.emit())
 	_windows.inventory.visibility_changed.connect(func() -> void: inventory_toggled.emit(_windows.inventory.visible))
@@ -96,6 +97,7 @@ func _init() -> void:
 		&"quests": func(list: Array) -> void: state.set_part(&"quests", list),
 		&"party": func(party: Dictionary) -> void: state.set_part(&"party", party),
 		&"party_invites": func(invites: Array) -> void: state.set_part(&"party_invites", invites),
+		&"friends": state.set_friends,
 		&"trade": _on_trade,
 		&"invite": _request.show_request,
 		&"guild": func(guild: Dictionary) -> void: state.set_part(&"guild", guild),
