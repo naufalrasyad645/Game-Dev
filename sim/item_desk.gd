@@ -431,24 +431,25 @@ func unequip(e: SimEntity, slot: String) -> void:
 	_gear_changed(e)
 
 
-func drop(e: SimEntity, index: int) -> void:
+## `amount` -1 is the whole stack; Sim has already refused anything below 1.
+func drop(e: SimEntity, index: int, amount: int = -1) -> void:
 	var instance: Variant = e.inventory.at(index)
 	if not instance is Dictionary:
 		return
 	if instance.get("soulbound", false) or Items.category(instance.id) == "quest":
 		_sim.system(e.id, "That is bound to you.")
 		return
-	spawn_ground(e.cell, e.inventory.take_at(index), 0)
+	spawn_ground(e.cell, e.inventory.take_at(index, amount), 0)
 	inventory_changed(e)
 
 
-func split(e: SimEntity, index: int) -> void:
-	if e.inventory.split(index):
+func split(e: SimEntity, index: int, amount: int = -1) -> void:
+	if e.inventory.split(index, amount):
 		send_inventory(e)
 
 
-func move(e: SimEntity, from: int, to: int) -> void:
-	if e.inventory.move(from, to):
+func move(e: SimEntity, from: int, to: int, amount: int = -1) -> void:
+	if e.inventory.move(from, to, amount):
 		send_inventory(e)
 
 

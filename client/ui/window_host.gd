@@ -33,6 +33,7 @@ var _bank: BankWindow
 var _loot := LootWindow.new()
 var _trade: TradeWindow
 var _request := RequestWindow.new()
+var _stack := StackWindow.new()
 ## Set while the server, not the player, closes an NPC pane, so no close_npc goes back.
 var _quiet := false
 var _handlers: Dictionary[StringName, Callable] = {}
@@ -49,11 +50,11 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hotbar = Hotbar.new(state)
 	add_child(hotbar)
-	_shop = ShopWindow.new(state)
-	_bank = BankWindow.new(state)
+	_shop = ShopWindow.new(state, _stack)
+	_bank = BankWindow.new(state, _stack)
 	_trade = TradeWindow.new(state)
 	_windows = {
-		"inventory": InventoryWindow.new(state),
+		"inventory": InventoryWindow.new(state, _stack),
 		"character": CharacterWindow.new(state),
 		"stats": StatsWindow.new(state),
 		"skills": SkillsWindow.new(state),
@@ -67,6 +68,8 @@ func _init() -> void:
 		"loot": _loot,
 		"trade": _trade,
 		"request": _request,
+		# Last, so the Stack Selector opens above the window that asked.
+		"stack": _stack,
 	}
 	for window: MenuPage in _windows.values():
 		add_child(window)
@@ -162,6 +165,7 @@ func close_npc_windows() -> void:
 	for pane: Control in [_dialogue, _shop, _bank]:
 		_close_quiet(pane)
 	_loot.close()
+	_stack.close()
 	_set_service("", 0)
 
 

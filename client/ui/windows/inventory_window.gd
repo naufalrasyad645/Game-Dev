@@ -3,7 +3,8 @@ extends MenuPage
 ## Inventory / I (Mirage v0.9): the currency strip (gold, silver, copper) with carried / max cap on the
 ## right, then the 30 backpack slots. Click does what the context calls for: sell while a shop is open,
 ## deposit at the bank, offer in a trade, otherwise use or equip. Shift drops the item. Drag a slot onto
-## another to move or merge it, or onto a hotkey to bind it.
+## another to move or merge it (Shift while dropping moves only part of it), or onto a hotkey to bind it.
+## Selling, depositing, offering and dropping a stack ask how many first (Stack Selector).
 
 const COLUMNS := 8
 const GOLD_TEXT := Color8(240, 200, 40)
@@ -11,15 +12,17 @@ const SILVER_TEXT := Color8(200, 200, 200)
 const COPPER_TEXT := Color8(232, 120, 60)
 
 var _state: PlayerState
+var _stack: StackWindow
 var _slots: Array[ItemSlot] = []
 var _coins: Array[Label] = []
 var _cap := MenuPage.label("")
 var _hint := MenuPage.label("", MirageSkin.LIGHT_GRAY)
 
 
-func _init(state: PlayerState) -> void:
+func _init(state: PlayerState, stack: StackWindow) -> void:
 	super("inventory", "Inventory", "I")
 	_state = state
+	_stack = stack
 	var strip := add_strip(MirageSkin.CURRENCY_STRIP)
 	_box.move_child(strip.get_parent(), 1)
 	for coin: Array in [["gold", GOLD_TEXT], ["silver", SILVER_TEXT], ["copper", COPPER_TEXT]]:
@@ -39,7 +42,7 @@ func _init(state: PlayerState) -> void:
 	for i in Constants.INV_SLOTS:
 		var slot := ItemSlot.new("inventory", i)
 		slot.activated.connect(_on_activated)
-		slot.alternate.connect(func(s: ItemSlot) -> void: Net.send_action(&"drop", [s.index]))
+		slot.alternate.connect(_on_drop)
 		slot.dropped_on.connect(_on_dropped)
 		grid.add_child(slot)
 		_slots.append(slot)
@@ -71,23 +74,54 @@ func refresh() -> void:
 func _on_activated(slot: ItemSlot) -> void:
 	if not slot.payload is Dictionary:
 		return
+	var index := int(slot.index)
+	var item: Dictionary = slot.payload
 	if not _state.trade.is_empty():
-		Net.send_action(&"trade_offer", [slot.index])
+		if _offered(index):
+			Net.send_action(&"trade_offer", [index])
+		else:
+			_stack.ask_stack("Trade", "Select amount to trade", "OK", item,
+					func(n: int) -> void: Net.send_action(&"trade_offer", [index, n]))
 	elif _state.service == "shop":
-		Net.send_action(&"sell", [slot.index, int(slot.payload.get("count", 1))])
+		_stack.ask_stack("Sell", "Select amount to sell", "Sell", item,
+				func(n: int) -> void: Net.send_action(&"sell", [index, n]),
+				func(n: int) -> String: return "Pays %s" % Rules.money_text(
+						Rules.shop_buy_price(Items.price(item.id), n, Items.bundle(item.id))))
 	elif _state.service == "bank":
-		Net.send_action(&"deposit", [slot.index])
+		_stack.ask_stack("Deposit", "Confirm Deposit", "Deposit", item,
+				func(n: int) -> void: Net.send_action(&"deposit", [index, n]))
 	elif Items.is_equipment(slot.payload.id):
 		Net.send_action(&"equip", [slot.index])
 	else:
 		Net.send_action(&"use_item", [slot.index])
 
 
+func _on_drop(slot: ItemSlot) -> void:
+	if not slot.payload is Dictionary:
+		return
+	var index := int(slot.index)
+	_stack.ask_stack("Drop", "Drop how many?", "Drop", slot.payload,
+			func(n: int) -> void: Net.send_action(&"drop", [index, n]))
+
+
+## Whether a backpack slot is already in the trade (clicking it again takes it back).
+func _offered(index: int) -> bool:
+	return (_state.trade.get("mine", []) as Array).any(func(o: Dictionary) -> bool: return int(o.index) == index)
+
+
 func _on_dropped(slot: ItemSlot, data: Dictionary) -> void:
+	var from: Variant = data.index
+	var to := int(slot.index)
 	match str(data.source):
 		"inventory":
-			Net.send_action(&"move_item", [int(data.index), int(slot.index)])
+			if Input.is_key_pressed(KEY_SHIFT) and data.payload is Dictionary:
+				_stack.ask_stack("Split", "Move how many?", "Move", data.payload,
+						func(n: int) -> void: Net.send_action(&"move_item", [int(from), to, n]))
+			else:
+				Net.send_action(&"move_item", [int(from), to])
 		"equipment":
-			Net.send_action(&"unequip", [str(data.index)])
+			Net.send_action(&"unequip", [str(from)])
 		"bank":
-			Net.send_action(&"withdraw", [int(data.index)])
+			if data.payload is Dictionary:
+				_stack.ask_stack("Withdraw", "Confirm Withdrawal", "Withdraw", data.payload,
+						func(n: int) -> void: Net.send_action(&"withdraw", [int(from), n]))

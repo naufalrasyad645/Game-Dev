@@ -17,7 +17,7 @@ const DIRS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector
 const CLASSES: Array[String] = ["knight", "ranger", "mage", "shaman"]
 ## Arguments no honest client sends.
 const GARBAGE: Array = [[], [null], ["x"], [-1], [999999], [1.5], [[1, 2]], [{"a": 1}], [1, 2, 3], ["a", "b"],
-		[Vector2i(1, 0)], [-7, -7], [0, "x"], ["x", 0], [true]]
+		[Vector2i(1, 0)], [-7, -7], [0, "x"], ["x", 0], [true], [0, 0], [0, -1], [0, 1.5], [0, 1, 2, 3]]
 ## Stock every bot gets and nothing in the game hands out: the totals may only ever go down.
 const TRACKED_PER_BOT := 40
 
@@ -173,6 +173,13 @@ func _visit(e: SimEntity) -> void:
 			Sim.action(e.id, kind, _plausible(kind, e))
 
 
+## Stack Selector actions: half the time an amount follows, from nonsense (0, negative) to past any stack.
+func _maybe_amount(args: Array) -> Array:
+	if _rng.randf() < 0.5:
+		args.append(_rng.randi_range(-3, 1200))
+	return args
+
+
 ## Arguments of the right shape for an action, pointed at whatever is nearby.
 func _plausible(kind: StringName, e: SimEntity) -> Array:
 	var slot := _rng.randi_range(-1, Constants.INV_SLOTS)
@@ -189,12 +196,14 @@ func _plausible(kind: StringName, e: SimEntity) -> Array:
 			return [_chat_line()]
 		&"cast":
 			return [_spells[_rng.randi() % _spells.size()]]
-		&"use_item", &"equip", &"drop", &"split", &"deposit", &"trade_offer", &"choose":
+		&"use_item", &"equip", &"choose":
 			return [slot]
+		&"drop", &"split", &"deposit", &"trade_offer":
+			return _maybe_amount([slot])
 		&"withdraw":
-			return [_rng.randi_range(-1, Constants.BANK_SLOTS)]
+			return _maybe_amount([_rng.randi_range(-1, Constants.BANK_SLOTS)])
 		&"move_item":
-			return [slot, _rng.randi_range(-1, Constants.INV_SLOTS)]
+			return _maybe_amount([slot, _rng.randi_range(-1, Constants.INV_SLOTS)])
 		&"sell":
 			return [slot, _rng.randi_range(-5, 200)]
 		&"buy":

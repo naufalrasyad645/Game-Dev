@@ -3,7 +3,7 @@ extends Node
 ## Run: godot --path . res://tools/capture.tscn -- <scene> <out_dir> [member] [steps] [net] [wait_s] [hold_s]
 ##   steps: string of U/D/L/R (one step each), E (press interact), C (send a chat line), A (attack),
 ##          T (Tab: next target), S (sit), "." (wait 0.5 s), P (screenshot shot_<n>.png), Y (pick the first
-##          dialogue choice), B (lay a test loot bag beside the player and open it), O (wear a test outfit), ! (die), M (a Troll beside you; then T targets it, A attacks), K (kill a Cyclops beside you), N (night), G (game menu: Settings), @ (go to env CAPTURE_AT "x,y"), X (Target window), F (Kel's dock); a lowercase letter or a digit presses that key (i inventory, 1-0 hotbar). "-" for none.
+##          dialogue choice), B (lay a test loot bag beside the player and open it), O (wear a test outfit), ! (die), M (a Troll beside you; then T targets it, A attacks), K (kill a Cyclops beside you), N (night), G (game menu: Settings), @ (go to env CAPTURE_AT "x,y"), X (Target window), Q (Stack Selector), F (Kel's dock); a lowercase letter or a digit presses that key (i inventory, 1-0 hotbar). "-" for none.
 ##   net:   offline | host | join (join connects to 127.0.0.1).
 ##   wait_s: seconds to wait before walking (lets the other instance connect).
 ##   hold_s: seconds to stay alive after walking (lets another instance reconnect), then held.png.
@@ -93,6 +93,13 @@ func _ready() -> void:
 				var picked: Variant = scene.get("_actors").get(scene.get("_target"))
 				if picked != null:
 					(scene.find_child("Windows", true, false) as WindowHost).show_target(picked)
+				await get_tree().create_timer(0.3).timeout
+				continue
+			if letter == "Q":
+				# The Stack Selector over a stack, as depositing one at the bank asks.
+				var host := scene.find_child("Windows", true, false) as WindowHost
+				(host.get("_stack") as StackWindow).ask("Deposit", "Confirm Deposit", "Deposit",
+						Items.make("health_vial", 37), 37, func(_n: int) -> void: pass)
 				await get_tree().create_timer(0.3).timeout
 				continue
 			if letter == "G":

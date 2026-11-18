@@ -1,8 +1,8 @@
 class_name ShopWindow
 extends MenuPage
 ## NPC shop (wiki stock and prices) as Mirage cards: icon, name and bundle size, price, stock left and a
-## Buy button that takes one bundle (arrows by the 100, food by 6); Shift buys five. Backpack clicks
-## sell while the shop is open (the inventory page sits beside it).
+## Buy button that asks how many bundles (arrows by the 100, food by 6) in the Stack Selector; Shift buys
+## five at once. Backpack clicks sell while the shop is open (the inventory page sits beside it).
 
 const SOLD_OUT_ALPHA := 0.45
 const SHIFT_BUNDLES := 5
@@ -10,14 +10,16 @@ const LIST_SIZE := Vector2(360, 360)
 
 var npc := 0
 var _state: PlayerState
+var _stack: StackWindow
 var _money := MenuPage.label("", MirageSkin.GOLD)
 var _list := VBoxContainer.new()
 var _repair := MenuPage.label("", MirageSkin.LIGHT_GRAY)
 
 
-func _init(state: PlayerState) -> void:
+func _init(state: PlayerState, stack: StackWindow) -> void:
 	super("shop", "Shop", "", "shop", 380.0)
 	_state = state
+	_stack = stack
 	_money.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	content.add_child(_money)
 	_list.add_theme_constant_override("separation", 6)
@@ -64,7 +66,14 @@ func _card(item_id: String, left: int, price: int, bundle: int) -> PanelContaine
 	text.add_child(line)
 	row.add_child(text)
 	var buy := MenuPage.button("Buy", func() -> void:
-		Net.send_action(&"buy", [item_id, SHIFT_BUNDLES if Input.is_key_pressed(KEY_SHIFT) else 1]))
+		if Input.is_key_pressed(KEY_SHIFT):
+			Net.send_action(&"buy", [item_id, SHIFT_BUNDLES])
+		elif left <= 1:
+			Net.send_action(&"buy", [item_id, 1])
+		else:
+			_stack.ask("Buy", "Select amount to buy", "Buy", Items.make(item_id, bundle), left,
+					func(n: int) -> void: Net.send_action(&"buy", [item_id, n]),
+					func(n: int) -> String: return "%d for %s" % [n * bundle, Rules.money_text(price * n)]))
 	buy.disabled = left <= 0
 	buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(buy)

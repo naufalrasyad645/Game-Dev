@@ -464,7 +464,9 @@ func _touch(trade_id: int) -> void:
 
 
 ## Toggles a backpack slot in or out of the offer. Any change clears both confirmations.
-func offer_item(e: SimEntity, index: int) -> void:
+## `amount` (Stack Selector) offers part of a stack; -1 offers all of it. The whole slot is remembered as
+## seen, so any later change to it still fails the trade.
+func offer_item(e: SimEntity, index: int, amount: int = -1) -> void:
 	if not _trade_of.has(e.id) or not e.inventory.at(index) is Dictionary:
 		return
 	if e.inventory.at(index).get("soulbound", false):
@@ -478,7 +480,10 @@ func offer_item(e: SimEntity, index: int) -> void:
 		_sim.system(e.id, "You can offer %d items at most." % Constants.TRADE_MAX_ITEMS)
 		return
 	else:
-		items[index] = (e.inventory.at(index) as Dictionary).duplicate(true)
+		var slot: Dictionary = e.inventory.at(index)
+		var portion := slot.duplicate(true)
+		portion.count = int(slot.count) if amount < 0 else clampi(amount, 1, int(slot.count))
+		items[index] = {"seen": slot.duplicate(true), "item": portion}
 	_touch(trade_id)
 
 
@@ -536,15 +541,15 @@ func _execute_trade(trade_id: int) -> void:
 	_close_trade(trade_id, "Trade successful!")
 
 
-## The slots a side put up, or null when one is no longer exactly what the other side was shown (moved,
-## used, stacked onto or swapped after it was offered).
+## What a side put up, or null when a slot is no longer exactly what it was when offered (moved, used,
+## stacked onto or swapped since).
 func _offered(e: SimEntity, offer: Dictionary) -> Variant:
 	var list: Array = []
 	for index: int in offer.items:
 		var slot: Variant = e.inventory.at(index)
-		if not slot is Dictionary or slot != offer.items[index] or slot.get("soulbound", false):
+		if not slot is Dictionary or slot != offer.items[index].seen or slot.get("soulbound", false):
 			return null
-		list.append(slot)
+		list.append(offer.items[index].item)
 	return list
 
 
@@ -552,7 +557,7 @@ func _after_swap(e: SimEntity, offer: Dictionary, incoming: Array) -> Variant:
 	var copy := Inventory.new(e.inventory.size())
 	copy.slots = e.inventory.to_array()
 	for index: int in offer.items:
-		copy.take_at(index)
+		copy.take_at(index, int(offer.items[index].item.count))
 	for instance: Dictionary in incoming:
 		if copy.add(instance.duplicate(true)) > 0:
 			return null
@@ -588,7 +593,7 @@ func _send_trade(trade_id: int) -> void:
 func _offer_view(offer: Dictionary) -> Array:
 	var view: Array = []
 	for index: int in offer.items:
-		view.append({"index": index, "item": offer.items[index]})
+		view.append({"index": index, "item": offer.items[index].item})
 	return view
 
 

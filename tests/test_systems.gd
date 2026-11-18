@@ -49,6 +49,7 @@ func _ready() -> void:
 	_test_spells()
 	_test_runes()
 	_test_inventory()
+	_test_stack_selector()
 	_test_equipment()
 	_test_loot()
 	_test_quests()
@@ -849,6 +850,78 @@ func _test_inventory() -> void:
 	Sim.tick += Constants.ticks(Constants.LOOT_OWNER_S)
 	Sim.items.pickup(other)
 	_check("then anyone may take it", not Sim.items.ground.has(uid) and other.inventory.count("apple") == 2)
+
+
+## Mirage's Stack Selector: sell, buy, deposit, withdraw, drop, trade and split take an amount. The server
+## refuses amounts below 1 or of the wrong type and caps the rest at the stack.
+func _test_stack_selector() -> void:
+	var bag := Inventory.new(4)
+	bag.add(Items.make("health_vial", 7))
+	_check("split with an amount takes exactly that many", bag.split(0, 2) and int(bag.at(0).count) == 5 and int(bag.at(1).count) == 2)
+	_check("a split must leave something behind", not bag.split(0, 5) and not bag.split(0, 0) and int(bag.at(0).count) == 5)
+	_check("part of a stack moves onto an empty slot", bag.move(0, 2, 1) and int(bag.at(0).count) == 4 and int(bag.at(2).count) == 1)
+	_check("and merges onto an equal stack", bag.move(0, 1, 3) and int(bag.at(0).count) == 1 and int(bag.at(1).count) == 5)
+	bag.add(Items.make("apple", 3))
+	_check("part of a stack never swaps with another item", not bag.move(1, 3, 2) and bag.at(3).id == "apple" and int(bag.at(1).count) == 5)
+	_check("the whole stack still swaps", bag.move(1, 3, 5) and bag.at(3).id == "health_vial" and bag.at(1).id == "apple")
+
+	var e := _fresh(KNIGHT, TOWN)
+	e.inventory.add(Items.make("apple", 6))
+	var apples := _slot_of(e, "apple")
+	Sim.action(PLAYER, &"drop", [apples, 0])
+	Sim.action(PLAYER, &"drop", [apples, -4])
+	Sim.action(PLAYER, &"drop", [apples, 1.5])
+	Sim.action(PLAYER, &"drop", [apples, 1, 1])
+	_check("amounts below 1 or of the wrong type are refused", e.inventory.count("apple") == 6 and Sim.items.ground.is_empty())
+	Sim.action(PLAYER, &"drop", [apples, 2])
+	_check("drop leaves the rest of the stack", e.inventory.count("apple") == 4 and int(Sim.items.ground.values()[0].item.count) == 2)
+	Sim.action(PLAYER, &"split", [apples, 1])
+	_check("split with an amount through Sim", e.inventory.count("apple") == 4 and int(e.inventory.at(apples).count) == 3)
+	Sim.action(PLAYER, &"move_item", [apples, Constants.INV_SLOTS - 1, 2])
+	_check("move_item with an amount", int(e.inventory.at(apples).count) == 1 and int(e.inventory.at(Constants.INV_SLOTS - 1).count) == 2)
+
+	e.money = 1000
+	_talk_to(e, "marc")
+	_choose(e, "shop")
+	Sim.action(PLAYER, &"buy", ["stone_arrow", 3])
+	_check("buy takes the chosen number of bundles", e.inventory.count("stone_arrow") == 300 and e.money == 1000 - 75)
+	var money := e.money
+	Sim.action(PLAYER, &"sell", [_slot_of(e, "stone_arrow"), 40])
+	_check("sell takes part of a stack", e.inventory.count("stone_arrow") == 260 and e.money == money + Rules.shop_buy_price(25, 40, 100))
+	money = e.money
+	Sim.action(PLAYER, &"sell", [_slot_of(e, "stone_arrow"), 99999])
+	_check("an amount past the stack sells only the stack", e.inventory.count("stone_arrow") == 0
+			and e.money == money + Rules.shop_buy_price(25, 260, 100))
+
+	_talk_to(e, "banker")
+	_choose(e, "bank")
+	e.inventory.add(Items.make("health_vial", 10))
+	Sim.action(PLAYER, &"deposit", [_slot_of(e, "health_vial"), 4])
+	_check("deposit takes part of a stack", e.bank.count("health_vial") == 4 and e.inventory.count("health_vial") == 6)
+	Sim.action(PLAYER, &"withdraw", [0, 3])
+	_check("withdraw takes part of a stack", e.bank.count("health_vial") == 1 and e.inventory.count("health_vial") == 9)
+	Sim.action(PLAYER, &"withdraw", [0, 0])
+	_check("withdraw refuses 0", e.bank.count("health_vial") == 1)
+	Sim.action(PLAYER, &"withdraw", [0])
+	_check("withdraw without an amount takes the whole stack", e.bank.count("health_vial") == 0 and e.inventory.count("health_vial") == 10)
+
+	var a := _fresh(MAGE, FIELD)
+	var b := Sim.join_player(2, Members.hero(RANGER), FIELD + Vector2i(2, 0))
+	a.inventory.add(Items.make("apple", 5))
+	Sim.social.request_trade(a, b)
+	Sim.social.accept(b)
+	Sim.action(PLAYER, &"trade_offer", [_slot_of(a, "apple"), 2])
+	Sim.social.confirm_trade(a)
+	Sim.social.confirm_trade(b)
+	_check("trade moves only the amount offered", a.inventory.count("apple") == 3 and b.inventory.count("apple") == 2)
+	Sim.social.request_trade(a, b)
+	Sim.social.accept(b)
+	var offered := _slot_of(a, "apple")
+	Sim.action(PLAYER, &"trade_offer", [offered, 2])
+	Sim.social.confirm_trade(b)
+	Sim.items.drop(a, offered, 1)
+	Sim.social.confirm_trade(a)
+	_check("a partly offered stack that shrank still cancels the trade", a.inventory.count("apple") == 2 and b.inventory.count("apple") == 2)
 
 
 func _test_equipment() -> void:

@@ -374,11 +374,12 @@ func _at_banker(e: SimEntity) -> bool:
 	return npc != null and npc.npc_type == "banker"
 
 
-func bank_deposit(e: SimEntity, index: int) -> void:
+## `amount` -1 moves the whole stack (deposit and withdraw alike).
+func bank_deposit(e: SimEntity, index: int, amount: int = -1) -> void:
 	var instance: Variant = e.inventory.at(index)
 	if not _at_banker(e) or not instance is Dictionary:
 		return
-	var moved := e.inventory.take_at(index)
+	var moved := e.inventory.take_at(index, amount)
 	var left := e.bank.add(moved)
 	if left > 0:
 		moved.count = left
@@ -388,17 +389,19 @@ func bank_deposit(e: SimEntity, index: int) -> void:
 	_sim.items.inventory_changed(e)
 
 
-func bank_withdraw(e: SimEntity, index: int) -> void:
+func bank_withdraw(e: SimEntity, index: int, amount: int = -1) -> void:
 	var instance: Variant = e.bank.at(index)
 	if not _at_banker(e) or not instance is Dictionary:
 		return
-	if not e.inventory.can_fit(instance):
+	var portion: Dictionary = instance.duplicate(true)
+	portion.count = int(instance.count) if amount < 0 else clampi(amount, 1, int(instance.count))
+	if not e.inventory.can_fit(portion):
 		_sim.system(e.id, "No room in your bags.")
 		return
-	if not _sim.items.fits_cap(e, instance):
+	if not _sim.items.fits_cap(e, portion):
 		_sim.system(e.id, "That is too heavy to carry.")
 		return
-	e.inventory.add(e.bank.take_at(index))
+	e.inventory.add(e.bank.take_at(index, int(portion.count)))
 	_sim.items.send_bank(e)
 	_sim.items.inventory_changed(e)
 

@@ -710,14 +710,14 @@ func action(id: int, kind: StringName, args: Array) -> void:
 			if _strings(args, 1):
 				items.unequip(e, args[0])
 		&"drop":
-			if _ints(args, 1):
-				items.drop(e, args[0])
+			if _with_amount(args, 1):
+				items.drop(e, args[0], _amount_of(args, 1))
 		&"split":
-			if _ints(args, 1):
-				items.split(e, args[0])
+			if _with_amount(args, 1):
+				items.split(e, args[0], _amount_of(args, 1))
 		&"move_item":
-			if _ints(args, 2):
-				items.move(e, args[0], args[1])
+			if _with_amount(args, 2):
+				items.move(e, args[0], args[1], _amount_of(args, 2))
 		&"hotbar_set":
 			if args.size() == 2 and args[0] is int and args[1] is String:
 				spells.set_hotbar(e, args[0], args[1])
@@ -737,11 +737,11 @@ func action(id: int, kind: StringName, args: Array) -> void:
 			if _ints(args, 2):
 				npcs.sell(e, args[0], args[1])
 		&"deposit":
-			if _ints(args, 1):
-				npcs.bank_deposit(e, args[0])
+			if _with_amount(args, 1):
+				npcs.bank_deposit(e, args[0], _amount_of(args, 1))
 		&"withdraw":
-			if _ints(args, 1):
-				npcs.bank_withdraw(e, args[0])
+			if _with_amount(args, 1):
+				npcs.bank_withdraw(e, args[0], _amount_of(args, 1))
 		&"close_npc":
 			e.talking_to = 0
 			refresh_emote(e)
@@ -783,8 +783,8 @@ func action(id: int, kind: StringName, args: Array) -> void:
 		&"party_leave":
 			social.leave_party(e)
 		&"trade_offer":
-			if _ints(args, 1):
-				social.offer_item(e, args[0])
+			if _with_amount(args, 1):
+				social.offer_item(e, args[0], _amount_of(args, 1))
 		&"trade_money":
 			if _ints(args, 1):
 				social.offer_money(e, args[0])
@@ -796,6 +796,17 @@ func action(id: int, kind: StringName, args: Array) -> void:
 
 static func _ints(args: Array, count: int) -> bool:
 	return args.size() == count and args.all(func(a: Variant) -> bool: return a is int)
+
+
+## Stack Selector: `count` ints, optionally followed by how many of the stack (at least 1; the desks cap it
+## at the stack size).
+static func _with_amount(args: Array, count: int) -> bool:
+	return _ints(args, count) or (_ints(args, count + 1) and int(args[count]) >= 1)
+
+
+## The trailing amount, or -1 (the whole stack) when there is none.
+static func _amount_of(args: Array, count: int) -> int:
+	return int(args[count]) if args.size() > count else -1
 
 
 static func _strings(args: Array, count: int) -> bool:

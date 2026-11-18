@@ -94,26 +94,39 @@ func take_at(index: int, amount: int = -1) -> Dictionary:
 	return out
 
 
-## §7.3: splitting takes half, rounded down, into the first empty slot.
-func split(index: int) -> bool:
+## §7.3: splitting takes half, rounded down, into the first empty slot; with `amount` (Stack Selector)
+## exactly that many, which must leave at least one behind.
+func split(index: int, amount: int = -1) -> bool:
 	var slot: Variant = at(index)
 	var empty := slots.find(null)
 	if not slot is Dictionary or empty < 0 or int(slot.count) < 2:
 		return false
-	var halves := Rules.split_stack(int(slot.count))
-	slot.count = halves[0]
-	var half: Dictionary = slot.duplicate(true)
-	half.count = halves[1]
-	slots[empty] = half
+	var taken: int = Rules.split_stack(int(slot.count))[1] if amount < 0 else amount
+	if taken < 1 or taken >= int(slot.count):
+		return false
+	slots[empty] = take_at(index, taken)
 	return true
 
 
-## Moves a slot onto another: merges equal stacks, otherwise swaps.
-func move(from: int, to: int) -> bool:
+## Moves a slot onto another: merges equal stacks, otherwise swaps. With an `amount` below the stack
+## size only that many go, onto an empty slot or an equal stack; a part of a stack never swaps.
+func move(from: int, to: int, amount: int = -1) -> bool:
 	if from == to or at(from) == null or to < 0 or to >= slots.size():
 		return false
 	var a: Dictionary = slots[from]
 	var b: Variant = slots[to]
+	if amount >= 1 and amount < int(a.count):
+		if b == null:
+			slots[to] = take_at(from, amount)
+			return true
+		if not b is Dictionary or b.id != a.id:
+			return false
+		var part := mini(Items.max_stack(a.id) - int(b.count), amount)
+		if part <= 0:
+			return false
+		b.count = int(b.count) + part
+		a.count = int(a.count) - part
+		return true
 	if b is Dictionary and b.id == a.id and Items.max_stack(a.id) > 1:
 		var moved := mini(Items.max_stack(a.id) - int(b.count), int(a.count))
 		b.count = int(b.count) + moved
