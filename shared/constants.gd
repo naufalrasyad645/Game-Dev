@@ -230,6 +230,9 @@ const CARD_FACE_SCALE := 2
 const PANEL_FACE_SCALE := 4
 
 const PORT := 24680
+## Browser clients: WebSocket on localhost behind the server's TLS proxy, reached at WS_URL.
+const WS_PORT := 24681
+const WS_URL := "wss://108-136-201-88.sslip.io/mirage"
 const MAX_CLIENTS := 64
 ## A server accepts an intent this many ticks early to absorb network jitter.
 const STEP_TICK_TOLERANCE := 1

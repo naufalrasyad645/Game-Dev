@@ -91,8 +91,8 @@ func state_label() -> String:
 
 
 func host() -> Error:
-	var peer := ENetMultiplayerPeer.new()
-	var err := peer.create_server(Constants.PORT, Constants.MAX_CLIENTS)
+	var peer := DualPeer.new()
+	var err := peer.setup(Constants.PORT, Constants.WS_PORT, Constants.MAX_CLIENTS)
 	if err != OK:
 		return err
 	if FileAccess.file_exists(KEY_PATH):
@@ -100,7 +100,7 @@ func host() -> Error:
 		var cert := X509Certificate.new()
 		if key.load(KEY_PATH) != OK or cert.load(CERT_PATH) != OK:
 			return ERR_FILE_CORRUPT
-		err = peer.host.dtls_server_setup(TLSOptions.server(key, cert))
+		err = peer.enet.host.dtls_server_setup(TLSOptions.server(key, cert))
 		if err != OK:
 			return err
 	else:
@@ -116,6 +116,9 @@ func host() -> Error:
 
 
 func join(address: String) -> Error:
+	# browser tidak bisa UDP: lewat WebSocket + TLS proxy server
+	if OS.has_feature("web") or "--ws" in OS.get_cmdline_user_args():
+		return _join_ws(address)
 	var peer := ENetMultiplayerPeer.new()
 	var err := peer.create_client(address, Constants.PORT)
 	if err != OK:
@@ -128,13 +131,32 @@ func join(address: String) -> Error:
 	if err != OK:
 		peer.close()
 		return err
+	_start_client(peer, "%s:%d" % [address, Constants.PORT])
+	return OK
+
+
+## Desktop testing: `-- --ws` with an address joins ws://<address>:WS_PORT (no proxy, plain WebSocket).
+func _join_ws(address: String) -> Error:
+	var url := Constants.WS_URL
+	if not OS.has_feature("web") and not address.is_empty():
+		url = "ws://%s:%d" % [address, Constants.WS_PORT]
+	var peer := WebSocketMultiplayerPeer.new()
+	peer.inbound_buffer_size = DualPeer.BUFFER_SIZE
+	peer.outbound_buffer_size = DualPeer.BUFFER_SIZE
+	var err := peer.create_client(url)
+	if err != OK:
+		peer.close()
+		return err
+	_start_client(peer, url)
+	return OK
+
+
+func _start_client(peer: MultiplayerPeer, where: String) -> void:
 	multiplayer.multiplayer_peer = peer
 	multiplayer.connected_to_server.connect(_on_connected, CONNECT_ONE_SHOT)
-	multiplayer.connection_failed.connect(
-			_drop.bind("Could not reach %s:%d" % [address, Constants.PORT]), CONNECT_ONE_SHOT)
+	multiplayer.connection_failed.connect(_drop.bind("Could not reach %s" % where), CONNECT_ONE_SHOT)
 	multiplayer.server_disconnected.connect(_drop.bind("Host closed the game"), CONNECT_ONE_SHOT)
 	_reset(Mode.CLIENT)
-	return OK
 
 
 ## Called by the game scene once its map is loaded. The authority joins its own player at once; a client
@@ -499,11 +521,8 @@ func _send(viewer: int, name: StringName, args: Array) -> void:
 ## Saat beberapa client putus dalam satu poll, ENet sudah me-reset peer lain sebelum sinyal mereka
 ## sampai; kirim ke peer itu hanya menghasilkan error "max channels: 0".
 func _is_live(peer: int) -> bool:
-	var enet := multiplayer.multiplayer_peer as ENetMultiplayerPeer
-	if peer == HOST_ID or enet == null:
-		return true
-	var packet_peer := enet.get_peer(peer)
-	return packet_peer != null and packet_peer.get_state() == ENetPacketPeer.STATE_CONNECTED
+	var dual := multiplayer.multiplayer_peer as DualPeer
+	return peer == HOST_ID or dual == null or dual.is_live(peer)
 
 
 func _route(name: StringName, args: Array, scope: int, subject: int, recipients: Array) -> void:
