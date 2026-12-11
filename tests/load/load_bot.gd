@@ -1,6 +1,7 @@
 extends SceneTree
 ## Uji beban jaringan: N bot headless, masing-masing koneksi DTLS sendiri, signup -> create -> enter -> jalan.
-## Run: godot --headless --path . --script res://tests/load/load_bot.gd -- <address> <bots> <ramp_per_s> <seconds> [seed] [port]
+## Run: godot --headless --path . --script res://tests/load/load_bot.gd -- <address> <bots> <ramp_per_s> <seconds> [seed] [port] [mix]
+## mix: bot ganjil lewat WebSocket ws://<address>:WS_PORT (seperti klien browser).
 ## Hanya ke server bench (data user:// terpisah): setiap bot membuat akun baru.
 
 const BotNet := preload("res://tests/load/bot_net.gd")
@@ -36,6 +37,7 @@ var _all_rtts: Array[int] = []
 var _all_gaps: Array[int] = []
 var _peak_in_world := 0
 var _started := false
+var _mix := false
 
 
 func _initialize() -> void:
@@ -54,6 +56,7 @@ func _initialize() -> void:
 		_rng.randomize()
 	if args.size() >= 6:
 		_port = int(args[5])
+	_mix = args.size() >= 7 and args[6] == "mix"
 	# Akun bot harus baru tiap run, jadi id run dari jam, bukan dari seed.
 	_run = _letters(int(Time.get_unix_time_from_system()) % (26 * 26 * 26), 3)
 	print("LOAD: run %s -> %s:%d, %d bots, ramp %.1f/s, %.0fs" % [_run, _address, _port, _count, _ramp, _seconds])
@@ -89,6 +92,18 @@ func _spawn(i: int) -> void:
 	var bot := {"i": i, "holder": holder, "net": stub, "mp": mp, "stage": Stage.CONNECTING, "seq": 0,
 		"next_step": 0, "asked_at": 0, "peer": null, "kb_in": 0.0, "kb_out": 0.0}
 	_bots.append(bot)
+	var ws_url := _address if _address.begins_with("ws") else "ws://%s:%d" % [_address, Constants.WS_PORT]
+	if (_mix and i % 2 == 1) or _address.begins_with("ws"):
+		var ws := WebSocketMultiplayerPeer.new()
+		ws.inbound_buffer_size = DualPeer.BUFFER_SIZE
+		ws.outbound_buffer_size = DualPeer.BUFFER_SIZE
+		if ws.create_client(ws_url) != OK:
+			print("LOAD: bot %d ws setup failed" % i)
+			bot.stage = Stage.DEAD
+			_disconnects += 1
+			return
+		_attach(bot, mp, ws, stub)
+		return
 	var peer := ENetMultiplayerPeer.new()
 	var cert := X509Certificate.new()
 	var err := peer.create_client(_address, _port)
@@ -102,6 +117,10 @@ func _spawn(i: int) -> void:
 		_disconnects += 1
 		return
 	bot.peer = peer
+	_attach(bot, mp, peer, stub)
+
+
+func _attach(bot: Dictionary, mp: SceneMultiplayer, peer: MultiplayerPeer, stub: Node) -> void:
 	mp.multiplayer_peer = peer
 	mp.connected_to_server.connect(_on_connected.bind(bot), CONNECT_ONE_SHOT)
 	mp.connection_failed.connect(_on_lost.bind("connection failed", bot), CONNECT_ONE_SHOT)
